@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Grammaire N5" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Grammaire N5 — Mémos, Conjugaison &amp; Entraînement</title>
+
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23f43f5e'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='78' fill='white'%3EN5%3C/text%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Noto Sans JP', 'sans-serif'],
+            jp: ['Noto Sans JP', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans JP', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .pt-safe { padding-top: max(12px, var(--safe-top)); }
+    .pb-safe { padding-bottom: max(10px, var(--safe-bottom)); }
+    .main-pad-bottom { padding-bottom: calc(96px + var(--safe-bottom)); }
+    .tap-scale:active { transform: scale(0.97); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 antialiased selection:bg-rose-500/30">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-xl pt-safe px-4 pb-3">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-rose-700 flex items-center justify-center font-jp font-extrabold text-sm text-white shadow-lg shadow-rose-500/25 shrink-0">
+          N5
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">Grammaire N5</h1>
+          <p id="header-subtitle" class="text-[11px] text-zinc-400 truncate">Score 0 · Maîtrise 0%</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="audio-speed-btn" type="button" class="tap-scale px-2.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200 transition-all" title="Vitesse audio japonais">
+          1.0x
+        </button>
+        <button id="btn-open-sync" type="button" class="tap-scale px-2.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-rose-500/50 text-xs font-semibold text-rose-400 transition-colors">
+          Sync
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-zinc-800/95 border border-zinc-700 text-xs font-medium text-white shadow-2xl whitespace-nowrap"></div>
+
+  <!-- Main -->
+  <main class="flex-1 w-full max-w-xl mx-auto px-4 pt-4 main-pad-bottom space-y-4">
+
+    <!-- Global Progress Card -->
+    <section class="bg-zinc-900/80 border border-zinc-800/90 rounded-2xl p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-3">
+          <span class="font-bold text-white">Score : <strong id="stat-xp" class="text-emerald-400">0</strong></span>
+          <span class="text-zinc-400">Série : <strong id="stat-streak" class="text-amber-400">0</strong></span>
+        </div>
+        <span id="stat-mastery" class="text-[11px] font-semibold text-rose-400">Maîtrise SRS : 0%</span>
+      </div>
+      <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+        <div id="bar-mastery" class="h-full bg-gradient-to-r from-rose-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Global Scope & Session Mode Bar -->
+    <section class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1 bg-zinc-900 p-1 rounded-xl border border-zinc-800" role="group" aria-label="Périmètre">
+        <button data-scope="ALL" type="button" class="scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500 text-white transition-colors">Tous</button>
+        <button data-scope="SEEN" type="button" class="scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-colors">Déjà vu</button>
+        <button data-scope="BONUS" type="button" class="scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-colors">Bonus N5</button>
+      </div>
+
+      <div class="flex items-center gap-1 bg-zinc-900 p-1 rounded-xl border border-zinc-800" role="group" aria-label="Mode de session">
+        <button data-mode="FREE" type="button" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-white transition-colors">Libre</button>
+        <button data-mode="SPRINT" type="button" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-colors">Sprint 10</button>
+      </div>
+    </section>
+
+    <!-- Sprint Summary Card -->
+    <section id="sprint-summary" class="hidden bg-zinc-900 border border-rose-500/40 rounded-2xl p-6 text-center space-y-3">
+      <div class="text-4xl">🏁</div>
+      <h2 class="text-lg font-bold text-white">Sprint 10 terminé !</h2>
+      <p id="sprint-result-text" class="text-sm text-zinc-300">Score : 0 / 10</p>
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button id="btn-sprint-restart" type="button" class="tap-scale px-4 py-2.5 rounded-xl bg-rose-500 text-white text-xs font-bold">
+          Nouveau Sprint 10
+        </button>
+        <button id="btn-sprint-free" type="button" class="tap-scale px-4 py-2.5 rounded-xl bg-zinc-800 text-zinc-200 text-xs font-bold">
+          Passer en Libre
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: COURS (Grille + Mémo détaillé avec mini-dialogue audio)      -->
+    <!-- =================================================================== -->
+    <section id="tab-lessons" class="app-tab space-y-3">
+      <div id="lessons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <div id="lesson-reader" class="hidden space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <button id="btn-back-lessons" type="button" class="tap-scale inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200 hover:text-white">
+            ← Retour aux cours
+          </button>
+          <button id="btn-reader-test" type="button" class="tap-scale inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-xs font-bold text-white">
+            Tester ce point →
+          </button>
+        </div>
+
+        <article id="lesson-reader-content" class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 space-y-5"></article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: VERBES (Clavier uniquement, sans indice kana)                -->
+    <!-- =================================================================== -->
+    <section id="tab-verbs" class="app-tab hidden space-y-3">
+      <div class="flex items-center justify-between gap-2 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-2">
+        <button data-vmode="MASU" type="button" class="vmode-btn flex-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-rose-500 text-white transition-colors">
+          〜ます → Négatif / Passé
+        </button>
+        <button data-vmode="DICT" type="button" class="vmode-btn py-2 px-2.5 rounded-xl text-[10px] sm:text-[11px] font-medium text-zinc-400 hover:text-white transition-colors shrink-0">
+          Dictionnaire → 〜ます
+        </button>
+      </div>
+
+      <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="verb-scope-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Déjà vu</span>
+            <span id="verb-group-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">Groupe</span>
+          </div>
+          <span id="verb-sprint-badge" class="hidden text-[11px] font-bold text-rose-400">1 / 10</span>
+        </div>
+
+        <div class="text-center py-1 space-y-1.5">
+          <p id="verb-prompt-sub" class="text-[11px] uppercase tracking-wider text-zinc-400">Verbe de départ (〜ます)</p>
+          <div class="flex items-center justify-center gap-2">
+            <span id="verb-base" class="font-jp text-4xl font-bold text-white">たべます</span>
+            <button type="button" onclick="speakVerb()" class="tap-scale w-9 h-9 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-sm" title="Écouter">🔊</button>
+          </div>
+          <div id="verb-reading" class="font-jp text-sm text-zinc-400">食べます · manger</div>
+        </div>
+
+        <div id="verb-instruction-banner" class="rounded-2xl border-2 px-4 py-3 text-center bg-rose-500/15 border-rose-500/60 transition-colors">
+          <div id="verb-target-label" class="text-sm sm:text-base font-extrabold tracking-tight text-white">
+            CONSIGNE : NÉGATIF
+          </div>
+        </div>
+
+        <form id="verb-form" class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="verb-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Tape ta réponse en japonais..."
+            class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-base font-jp text-white placeholder:text-zinc-500 focus:outline-none focus:border-rose-500"
+          />
+          <button id="btn-verb-submit" type="submit" class="tap-scale px-5 py-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-bold shrink-0">
+            Valider
+          </button>
+        </form>
+
+        <div class="flex items-center justify-between gap-2">
+          <button id="btn-verb-hint" type="button" class="text-xs font-semibold text-amber-300 hover:text-amber-200">
+            Indice (règle)
+          </button>
+          <span class="text-[11px] text-zinc-500">Entrée = valider / suivant</span>
+        </div>
+
+        <div id="verb-hint-box" class="hidden bg-zinc-950 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-200 leading-relaxed"></div>
+        <div id="verb-feedback" class="hidden bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: ADJECTIFS (Clavier uniquement, Négatif / Passé / Passé nég.) -->
+    <!-- =================================================================== -->
+    <section id="tab-adj" class="app-tab hidden space-y-4">
+      <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="adj-scope-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Déjà vu</span>
+            <span id="adj-type-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">Type</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="adj-sprint-badge" class="hidden text-[11px] font-bold text-rose-400">1 / 10</span>
+            <label class="flex items-center gap-1.5 text-[11px] text-zinc-300 cursor-pointer select-none">
+              <input id="adj-traps-only" type="checkbox" class="w-3.5 h-3.5 rounded border-zinc-600 bg-zinc-950 text-rose-500 focus:ring-rose-500">
+              <span>Pièges seuls</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="text-center py-1 space-y-1.5">
+          <p class="text-[11px] uppercase tracking-wider text-zinc-400">Adjectif de base</p>
+          <div class="flex items-center justify-center gap-2">
+            <span id="adj-base" class="font-jp text-4xl font-bold text-white">いい</span>
+            <button type="button" onclick="speakAdj()" class="tap-scale w-9 h-9 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-sm" title="Écouter">🔊</button>
+          </div>
+          <div id="adj-reading" class="font-jp text-sm text-zinc-400">よい／いい · bon</div>
+        </div>
+
+        <div id="adj-instruction-banner" class="rounded-2xl border-2 px-4 py-3 text-center bg-rose-500/15 border-rose-500/60 transition-colors">
+          <div id="adj-target-label" class="text-sm sm:text-base font-extrabold tracking-tight text-white">
+            CONSIGNE : NÉGATIF
+          </div>
+        </div>
+
+        <form id="adj-form" class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="adj-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Tape ta réponse en japonais..."
+            class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-base font-jp text-white placeholder:text-zinc-500 focus:outline-none focus:border-rose-500"
+          />
+          <button id="btn-adj-submit" type="submit" class="tap-scale px-5 py-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-bold shrink-0">
+            Valider
+          </button>
+        </form>
+
+        <div class="flex items-center justify-between gap-2">
+          <button id="btn-adj-hint" type="button" class="text-xs font-semibold text-amber-300 hover:text-amber-200">
+            Indice (catégorie &amp; règle)
+          </button>
+          <span class="text-[11px] text-zinc-500">Entrée = valider / suivant</span>
+        </div>
+
+        <div id="adj-hint-box" class="hidden bg-zinc-950 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-200 leading-relaxed"></div>
+        <div id="adj-feedback" class="hidden bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: NOMBRES & HEURE (Clavier hiragana ou QCM)                    -->
+    <!-- =================================================================== -->
+    <section id="tab-numbers" class="app-tab hidden space-y-3">
+      <div class="flex items-center justify-between gap-2 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-2">
+        <button data-nmode="KEYBOARD" type="button" class="nmode-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold bg-rose-500 text-white transition-colors">
+          Clavier (hiragana)
+        </button>
+        <button data-nmode="QCM" type="button" class="nmode-btn flex-1 py-2 px-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-colors">
+          Mode QCM
+        </button>
+      </div>
+
+      <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="num-type-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Nombre</span>
+            <span id="num-trap-badge" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Piège ★</span>
+          </div>
+          <span id="num-sprint-badge" class="hidden text-[11px] font-bold text-rose-400">1 / 10</span>
+        </div>
+
+        <div class="text-center py-2 space-y-1.5">
+          <p id="num-sub" class="text-[11px] uppercase tracking-wider text-zinc-400">Écris en hiragana</p>
+          <div class="flex items-center justify-center gap-2">
+            <span id="num-prompt" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">3 600</span>
+            <button type="button" onclick="speakNum()" class="tap-scale w-9 h-9 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-sm" title="Écouter la réponse">🔊</button>
+          </div>
+        </div>
+
+        <!-- Keyboard view -->
+        <form id="num-form" class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="num-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Tape la lecture en hiragana..."
+            class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-base font-jp text-white placeholder:text-zinc-500 focus:outline-none focus:border-rose-500"
+          />
+          <button id="btn-num-submit" type="submit" class="tap-scale px-5 py-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-bold shrink-0">
+            Valider
+          </button>
+        </form>
+
+        <!-- Optional QCM view -->
+        <div id="num-qcm-options" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button id="btn-num-next" type="button" class="tap-scale hidden px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-bold">
+            Suivant →
+          </button>
+          <span id="num-enter-hint" class="text-[11px] text-zinc-500 ml-auto">Entrée = valider / suivant</span>
+        </div>
+
+        <div id="num-feedback" class="hidden bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: PARTICULES (Textes à trous dédiés)                           -->
+    <!-- =================================================================== -->
+    <section id="tab-particles" class="app-tab hidden space-y-4">
+      <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="part-scope-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Déjà vu</span>
+            <span id="part-topic-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">に / で</span>
+          </div>
+          <span id="part-sprint-badge" class="hidden text-[11px] font-bold text-rose-400">1 / 10</span>
+        </div>
+
+        <div class="space-y-2 text-center py-2">
+          <div id="part-cue" class="inline-block text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full">Contexte</div>
+          <div id="part-sentence" class="font-jp text-xl sm:text-2xl font-bold text-white leading-relaxed pt-1">学校（　） 行きます。</div>
+          <div id="part-translation" class="text-xs text-zinc-400">Traduction</div>
+        </div>
+
+        <div id="part-options" class="grid grid-cols-2 gap-2.5"></div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-zinc-800">
+          <div id="part-feedback" class="text-xs text-zinc-400 leading-snug">Choisis la bonne particule.</div>
+          <button id="btn-part-next" type="button" class="tap-scale hidden px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-bold shrink-0">
+            Suivant →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: QCM (Grand mix fourre-tout)                                  -->
+    <!-- =================================================================== -->
+    <section id="tab-qcm" class="app-tab hidden space-y-4">
+      <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="qcm-scope-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Déjà vu</span>
+            <span id="qcm-topic-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">Mix N5</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="qcm-sprint-badge" class="hidden text-[11px] font-bold text-rose-400">1 / 10</span>
+            <select id="qcm-topic-filter" class="bg-zinc-950 border border-zinc-700 rounded-xl px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-rose-500">
+              <option value="ALL">Tout mélangé</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-center py-2">
+          <div id="qcm-cue" class="inline-block text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full">Contexte</div>
+          <div id="qcm-sentence" class="font-jp text-xl sm:text-2xl font-bold text-white leading-relaxed pt-1">（　）は わたしの 本です。</div>
+          <div id="qcm-translation" class="text-xs text-zinc-400">Traduction</div>
+        </div>
+
+        <div id="qcm-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-zinc-800">
+          <div id="qcm-feedback" class="text-xs text-zinc-400 leading-snug">Choisis la bonne réponse.</div>
+          <button id="btn-qcm-next" type="button" class="tap-scale hidden px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-bold shrink-0">
+            Suivant →
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Tab Bar (6 compact scrollable tabs on small mobile) -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 border-t border-zinc-800/90 bg-zinc-950/95 backdrop-blur-xl pb-safe px-1 pt-2">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-0.5 overflow-x-auto no-scrollbar">
+      <button data-tab="verbs" type="button" class="nav-btn flex-1 min-w-[58px] flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 transition-colors">
+        <span class="text-base leading-none mb-0.5">⌨️</span>
+        <span class="text-[10px] font-semibold whitespace-nowrap">Verbes</span>
+      </button>
+      <button data-tab="adj" type="button" class="nav-btn flex-1 min-w-[58px] flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 transition-colors">
+        <span class="text-base leading-none mb-0.5">✨</span>
+        <span class="text-[10px] font-semibold whitespace-nowrap">Adjectifs</span>
+      </button>
+      <button data-tab="numbers" type="button" class="nav-btn flex-1 min-w-[66px] flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 transition-colors">
+        <span class="text-base leading-none mb-0.5">🕒</span>
+        <span class="text-[10px] font-semibold whitespace-nowrap">Nombres</span>
+      </button>
+      <button data-tab="particles" type="button" class="nav-btn flex-1 min-w-[64px] flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 transition-colors">
+        <span class="text-base leading-none mb-0.5">📍</span>
+        <span class="text-[10px] font-semibold whitespace-nowrap">Particules</span>
+      </button>
+      <button data-tab="qcm" type="button" class="nav-btn flex-1 min-w-[52px] flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 transition-colors">
+        <span class="text-base leading-none mb-0.5">🧩</span>
+        <span class="text-[10px] font-semibold whitespace-nowrap">QCM</span>
+      </button>
+      <button data-tab="lessons" type="button" class="nav-btn flex-1 min-w-[54px] flex flex-col items-center justify-center py-1.5 rounded-xl text-rose-400 transition-colors">
+        <span class="text-base leading-none mb-0.5">📘</span>
+        <span class="text-[10px] font-semibold whitespace-nowrap">Cours</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Sync Modal -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">Sync &amp; Statistiques</h2>
+        <button id="btn-close-sync" type="button" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-2.5">
+          <div id="sync-xp" class="text-lg font-extrabold text-emerald-400">0</div>
+          <div class="text-[10px] text-zinc-400">Score XP</div>
+        </div>
+        <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-2.5">
+          <div id="sync-accuracy" class="text-lg font-extrabold text-white">0%</div>
+          <div class="text-[10px] text-zinc-400">Précision</div>
+        </div>
+        <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-2.5">
+          <div id="sync-streak" class="text-lg font-extrabold text-amber-400">0</div>
+          <div class="text-[10px] text-zinc-400">Série max</div>
+        </div>
+      </div>
+
+      <div id="sync-modules" class="space-y-1.5 text-xs"></div>
+
+      <textarea id="sync-textarea" rows="4" class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-3 text-[11px] font-mono text-zinc-200 focus:outline-none focus:border-rose-500" placeholder='{"xp":0,...}'></textarea>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button id="btn-export-copy" type="button" class="tap-scale py-2.5 rounded-xl bg-zinc-800 border border-zinc-700 text-white text-xs font-bold">
+          Exporter
+        </button>
+        <button id="btn-import-apply" type="button" class="tap-scale py-2.5 rounded-xl bg-rose-500 text-white text-xs font-bold">
+          Importer
+        </button>
+        <button id="btn-reset-progress" type="button" class="tap-scale py-2.5 rounded-xl bg-rose-950/70 border border-rose-500/30 text-rose-300 text-xs font-bold">
+          Réinit.
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: 12 LESSON MEMOS (9 Déjà vu + 3 Bonus N5) — ULTRA-COMPLETE EDITION
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: 'numbers',
+        scope: 'SEEN',
+        icon: '🔢',
+        topic: 'Nombres',
+        title: 'Les nombres (0 à 90 000)',
+        short: 'Table 0-10 (doubles lectures), dizaines 11-99, 9 centaines, 9 milliers, 万 et 4 règles d’or.',
+        drillTab: 'numbers',
+        summary: 'Le système numérique japonais est 100 % logique : une fois les chiffres de 0 à 10 et les paliers 百 (100), 千 (1 000) et 万 (10 000) mémorisés, tous les nombres se construisent par simple juxtaposition de la plus grande unité vers la plus petite. Trois chiffres ont deux lectures : 4 (よん／し), 7 (なな／しち) et 9 (きゅう／く). Pour compter ou composer un grand nombre, on privilégie presque toujours よん, なな et きゅう.',
+        sections: [
+          {
+            heading: '1. Les chiffres de base (0 à 10) & règle des dizaines (11 à 99)',
+            body: 'Pour les dizaines, applique toujours la formule : [chiffre] + じゅう (10) + [unité]. On ne dit JAMAIS いちじゅう pour 10, simplement じゅう. Exemples : 11 = じゅういち · 23 = にじゅうさん · 47 = よんじゅうなな · 99 = きゅうじゅうきゅう.',
+            table: [
+              ['Chiffre', 'Kanji', 'Lecture', 'Chiffre', 'Kanji', 'Lecture'],
+              ['0', '零', 'れい / ゼロ', '6', '六', 'ろく'],
+              ['1', '一', 'いち', '7 ★', '七', 'なな / しち'],
+              ['2', '二', 'に', '8', '八', 'はち'],
+              ['3', '三', 'さん', '9 ★', '九', 'きゅう / く'],
+              ['4 ★', '四', 'よん / し / よ', '10', '十', 'じゅう'],
+              ['5', '五', 'ご', '100', '百', 'ひゃく'],
+            ],
+          },
+          {
+            heading: '2. Table complète des centaines (百), milliers (千) et dizaines de milliers (万)',
+            body: 'À partir de 100, certains chiffres entraînent une transformation phonétique (★). La série en まん (10 000) est 100 % régulière mais commence OBLIGATOIREMENT par いちまん.',
+            table: [
+              ['#', '百 (ひゃく)', '千 (せん)', '万 (まん)'],
+              ['1', 'ひゃく (100)', 'せん (1 000)', 'いちまん ★ (10 000)'],
+              ['2', 'にひゃく', 'にせん', 'にまん'],
+              ['3', 'さんびゃく ★', 'さんぜん ★', 'さんまん'],
+              ['4', 'よんひゃく', 'よんせん', 'よんまん'],
+              ['5', 'ごひゃく', 'ごせん', 'ごまん'],
+              ['6', 'ろっぴゃく ★', 'ろくせん', 'ろくまん'],
+              ['7', 'ななひゃく', 'ななせん', 'ななまん'],
+              ['8', 'はっぴゃく ★', 'はっせん ★', 'はちまん'],
+              ['9', 'きゅうひゃく', 'きゅうせん', 'きゅうまん'],
+            ],
+          },
+          {
+            heading: '3. Les 4 règles d’or pour ne jamais se tromper',
+            body: '① Pas de いち devant ひゃく (100) ni せん (1 000), mais OBLIGATOIRE devant いちまん (10 000).\n② Les 3 irrégularités des centaines : 300 (さんびゃく), 600 (ろっぴゃく), 800 (はっぴゃく).\n③ Les 2 irrégularités des milliers : 3 000 (さんぜん), 8 000 (はっせん).\n④ Composition gauche → droite : 1 350 = せんさんびゃくごじゅう · 28 600 = にまんはっせんろっぴゃく.',
+          },
+        ],
+        contrasts: [
+          { ok: '10 000 = いちまん', bad: 'まん', why: 'いち est obligatoire devant 万.' },
+          { ok: '300 = さんびゃく', bad: 'さんひゃく', why: 'Transformation phonétique en びゃく.' },
+          { ok: '600 = ろっぴゃく', bad: 'ろくひゃく', why: 'Petit っ + ぴゃく.' },
+          { ok: '8 000 = はっせん', bad: 'はちせん', why: 'Petit っ + せん.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'この ペンは いくらですか。', fr: 'Combien coûte ce stylo ?' },
+          { who: 'B', jp: 'さんびゃく えんです。', fr: 'Il coûte 300 yens.' },
+          { who: 'A', jp: 'じゃあ、その かばんは？', fr: 'Et ce sac près de vous ?' },
+          { who: 'B', jp: 'さんぜん ろっぴゃく えんです。', fr: 'Il coûte 3 600 yens.' },
+        ],
+      },
+      {
+        id: 'time',
+        scope: 'SEEN',
+        icon: '🕒',
+        topic: 'Heure',
+        title: 'Lire l’heure et les minutes (〜時・〜分)',
+        short: 'Table 1h-12h (よじ/しちじ/くじ), minutes 1-20 + dizaines, ふん/ぷん, はん et ごぜん/ごご.',
+        drillTab: 'numbers',
+        summary: 'En japonais, l’heure s’exprime en combinant les chiffres avec 〜時 (じ) pour les heures et 〜分 (ふん ou ぷん) pour les minutes, suivis de です. Pour demander l’heure : いま なんじですか？ (Quelle heure est-il ?).',
+        sections: [
+          {
+            heading: '1. Les heures de 1h à 12h (〜時)',
+            body: 'Trois heures sont irrégulières et doivent être mémorisées absolument (★) : 4h (よじ), 7h (しちじ) et 9h (くじ).',
+            table: [
+              ['Heure', 'Lecture', 'Heure', 'Lecture'],
+              ['1時', 'いちじ', '7時 ★', 'しちじ'],
+              ['2時', 'にじ', '8時', 'はちじ'],
+              ['3時', 'さんじ', '9時 ★', 'くじ'],
+              ['4時 ★', 'よじ', '10時', 'じゅうじ'],
+              ['5時', 'ごじ', '11時', 'じゅういちじ'],
+              ['6時', 'ろくじ', '12時', 'じゅうにじ'],
+            ],
+          },
+          {
+            heading: '2. Les minutes (〜分) : ふん vs ぷん',
+            body: 'Moyen mnémotechnique : les minutes finissant par 1, 3, 4, 6, 8, 10 (et dizaines 20, 30, 40, 50) prennent ぷん. Les autres (2, 5, 7, 9) restent régulières en ふん. Au-delà de 10 min, c’est toujours le dernier chiffre qui décide.',
+            table: [
+              ['1〜10 min', 'Lecture', '11〜20 / diz.', 'Lecture'],
+              ['1分 ★', 'いっぷん', '11分', 'じゅういっぷん'],
+              ['2分', 'にふん', '12分', 'じゅうにふん'],
+              ['3分 ★', 'さんぷん', '13分', 'じゅうさんぷん'],
+              ['4分 ★', 'よんぷん', '14分', 'じゅうよんぷん'],
+              ['5分', 'ごふん', '15分', 'じゅうごふん'],
+              ['6分 ★', 'ろっぷん', '16分', 'じゅうろっぷん'],
+              ['7分', 'ななふん', '17分', 'じゅうななふん'],
+              ['8分 ★', 'はっぷん / はちふん', '18分', 'じゅうはっぷん'],
+              ['9分', 'きゅうふん', '20分', 'にじゅっぷん'],
+              ['10分 ★', 'じゅっぷん (じっぷん)', '30/40/50分', 'はん / よんじゅっぷん / ごじゅっぷん'],
+            ],
+          },
+          {
+            heading: '3. Repères matin / après-midi et et demie',
+            body: '• はん (半) remplace très fréquemment さんじゅっぷん : さんじはんです (3h30).\n• ごぜん (午前) = matin (AM, avant midi) : ごぜんくじです (9h du matin).\n• ごご (午後) = après-midi / soir (PM) : ごごよじじゅうごふんです (16h15).',
+          },
+        ],
+        contrasts: [
+          { ok: '4h = よじ', bad: 'よんじ', why: 'Lecture raccourcie obligatoire pour 4h.' },
+          { ok: '9h = くじ', bad: 'きゅうじ', why: 'On utilise く uniquement pour 9h.' },
+          { ok: '1 min = いっぷん', bad: 'いちふん', why: 'Petit っ + ぷん sur 1, 6, 8, 10.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'すみません、いま なんじですか。', fr: 'Excusez-moi, quelle heure est-il maintenant ?' },
+          { who: 'B', jp: 'ごご よじはんです。', fr: 'Il est 4h30 de l’après-midi.' },
+          { who: 'A', jp: 'でんしゃは なんじに きますか。', fr: 'À quelle heure arrive le train ?' },
+          { who: 'B', jp: 'よじ よんじゅっぷんに きます。', fr: 'Il arrive à 4h40.' },
+        ],
+      },
+      {
+        id: 'demo',
+        scope: 'SEEN',
+        icon: '👉',
+        topic: 'Démonstratifs',
+        title: 'Démonstratifs & bases (こ・そ・あ・ど)',
+        short: 'Système complet, これ vs この, 4 piliers は/です/か, ordre des mots et salutations.',
+        drillTab: 'qcm',
+        drillTopic: 'Démonstratifs',
+        summary: 'En japonais, les démonstratifs suivent toujours la même logique spatiale en 4 syllabes : こ (près de moi), そ (près de toi), あ (loin de nous deux), ど (question). L’ordre des mots place toujours le verbe tout à la fin de la phrase.',
+        sections: [
+          {
+            heading: '1. Le système complet こ・そ・あ・ど',
+            body: 'Même logique pour les objets seuls (pronoms), devant un nom (déterminants) et les lieux.',
+            table: [
+              ['Distance', 'Objet seul (pronom)', 'Devant un nom (+名詞)', 'Lieu'],
+              ['Près de moi', 'これ (ceci)', 'この + nom (ce/cette)', 'ここ (ici)'],
+              ['Près de toi', 'それ (cela)', 'その + nom (ce/cette)', 'そこ (là)'],
+              ['Loin des deux', 'あれ (cela là-bas)', 'あの + nom (là-bas)', 'あそこ (là-bas)'],
+              ['Question', 'どれ (lequel ?)', 'どの + nom (quel ?)', 'どこ (où ?)'],
+            ],
+          },
+          {
+            heading: '2. Les 4 piliers de la phrase & salutations clés',
+            body: '• は (écrit は, prononcé « wa ») : marque le thème.\n• です : copule polie invariable (ne change pas selon je/tu/il).\n• か : marqueur de question en fin de phrase (sans changer l’ordre des mots).\n• Ordre : le verbe vient toujours à la fin (わたしは コーヒーを のみます).\n\nSalutations : はじめまして。(Enchanté) · よろしくおねがいします。(Ravi de vous rencontrer) · しゅみは おんがくです。(Mon passe-temps, c’est la musique).',
+          },
+        ],
+        contrasts: [
+          { ok: 'これは さいふです。', bad: 'このは さいふです。', why: 'これ s’emploie seul (pronom).' },
+          { ok: 'この りょうりは まずい。', bad: 'これ りょうりは まずい。', why: 'この exige un nom directement derrière.' },
+          { ok: 'その ペンは だれのですか。', bad: 'それ ペンは だれのですか。', why: 'Devant un nom → その.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'はじめまして。これは なんですか。', fr: 'Enchanté. Qu’est-ce que c’est ?' },
+          { who: 'B', jp: 'それは わたしの さいふです。', fr: 'C’est mon portefeuille.' },
+          { who: 'A', jp: 'あの ペンは だれのですか。', fr: 'À qui est ce stylo là-bas ?' },
+          { who: 'B', jp: 'たなかさんのです。', fr: 'C’est celui de M./Mme Tanaka.' },
+        ],
+      },
+      {
+        id: 'interrogatives',
+        scope: 'SEEN',
+        icon: '❓',
+        topic: 'Questions',
+        title: 'Mots interrogatifs (なん/なに・どこ・だれ)',
+        short: 'Élision なに→なん, tableau avec Kanji, どなた poli et ordre inchangé.',
+        drillTab: 'qcm',
+        drillTopic: 'Interrogatifs',
+        summary: 'Contrairement au français, l’ordre des mots ne change JAMAIS dans une question en japonais. On place simplement le mot interrogatif (なん, どこ, だれ) à la place exacte de la réponse et on ajoute la particule か à la fin.',
+        sections: [
+          {
+            heading: '1. Tableau comparatif et logique de réponse',
+            body: 'Face à un inconnu ou dans un cadre formel, remplace だれ par sa forme plus polie どなた (どなたですか？).',
+            table: [
+              ['Mot', 'Kanji', 'Cible', 'Question type', 'Réponse'],
+              ['なん (なに)', '何', 'Objet / chose', 'これはなんですか？', 'ほんです。'],
+              ['どこ', '何処', 'Lieu / endroit', 'えきはどこですか？', 'あそこです。'],
+              ['だれ / どなた', '誰', 'Personne', 'あのひとはだれですか？', 'たなかさんです。'],
+            ],
+          },
+          {
+            heading: '2. Pourquoi 「なに」 devient-il 「なん」 ?',
+            body: 'La forme de base est なに (nani). Lorsque le mot qui suit commence par les sons d, t ou n — notamment devant です / ですか / だ — la voyelle « i » s’élide pour rendre la prononciation plus fluide (comme « je ai » → « j’ai » en français) : なにですか？ → なんですか？.',
+          },
+        ],
+        contrasts: [
+          { ok: 'トイレは どこですか？', bad: 'トイレは どこはですか？', why: 'Jamais de は entre un mot interrogatif et ですか.' },
+          { ok: 'これは なんですか？', bad: 'これは なにですか？', why: 'Élision obligatoire devant d/t/n.' },
+          { ok: 'あのひとは どなたですか？', bad: 'あのひとは だれはですか？', why: 'どなた = poli, et pas de は derrière.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'すみません、うけつけは どこですか。', fr: 'Excusez-moi, où est l’accueil ?' },
+          { who: 'B', jp: 'あそこですよ。', fr: 'C’est là-bas, vous savez.' },
+          { who: 'A', jp: 'あのひとは どなたですか。', fr: 'Qui est cette personne là-bas ?' },
+          { who: 'B', jp: 'がっこうの せんせいです。', fr: 'C’est le professeur de l’école.' },
+        ],
+      },
+      {
+        id: 'ne-yo',
+        scope: 'SEEN',
+        icon: '💬',
+        topic: 'Particules finales',
+        title: 'Particules finales ね et よ',
+        short: 'Règle Miroir vs Projecteur, 3 rôles chacun, cas impossibles ✓/× et poli vs neutre.',
+        drillTab: 'particles',
+        summary: 'Les particules finales expriment l’attitude du locuteur par rapport à ce que sait déjà son interlocuteur. Pense à ね comme un MIROIR (tu reflètes une impression ou connaissance partagée) et à よ comme un PROJECTEUR (tu éclaires l’autre sur une info nouvelle).',
+        sections: [
+          {
+            heading: '1. Les 3 rôles de ね (Miroir) & les 3 rôles de よ (Projecteur)',
+            body: '• ね : ① Demander l’accord · ② Partager une émotion/sensation commune · ③ Confirmer une connaissance commune.\n• よ : ① Apporter une information nouvelle · ② Attirer l’attention / prévenir · ③ Renforcer son opinion.',
+            table: [
+              ['Critère', 'ね (Miroir)', 'よ (Projecteur)'],
+              ['Ce que sait l’autre', 'Il sait / ressent déjà la même chose', 'Il ne connaît pas encore l’info'],
+              ['Traduction naturelle', '« … n’est-ce pas ? », « … hein ? »', '« … tu sais », « … je te le dis »'],
+              ['Registre poli', '〜ですね / 〜ますね', '〜ですよ / 〜ますよ'],
+              ['Neutre (Nom / Adj-な)', '〜だね', '〜だよ'],
+              ['Neutre (Adj-い / Verbe)', '〜ね', '〜よ'],
+            ],
+          },
+        ],
+        contrasts: [
+          { ok: '今日、暑いですね。', bad: '誕生日は5月ですね。', why: 'ね est impossible si l’autre ignore ta date de naissance.' },
+          { ok: 'このケーキ、おいしいね！', bad: 'おいしいですよ。(en mangeant ensemble)', why: 'Si les deux goûtent la même chose, utilise ね.' },
+          { ok: 'この本は面白いですよ。', bad: '田中さんの家は駅から近いですね。(info nouvelle)', why: 'よ sert à informer de quelque chose d’inconnu.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'きょうは あついですね。', fr: 'Il fait chaud aujourd’hui, n’est-ce pas ?' },
+          { who: 'B', jp: 'そうですね。', fr: 'Oui, c’est vrai.' },
+          { who: 'A', jp: 'あしたは かさが いらないよ。', fr: 'Demain, tu n’auras pas besoin de parapluie tu sais.' },
+          { who: 'B', jp: 'ほんとう？ありがとう！', fr: 'Vraiment ? Merci !' },
+        ],
+      },
+      {
+        id: 'likes',
+        scope: 'SEEN',
+        icon: '❤️',
+        topic: 'Goûts',
+        title: 'Exprimer ses goûts & petit っ/ツ',
+        short: 'XはYがすきです, 5 degrés, わたし/ぼく/おれ et paires minimales du petit っ.',
+        drillTab: 'particles',
+        summary: 'En japonais, aimer / détester ne s’exprime pas par un verbe transitif mais par des adjectifs en な (すき, きらい). L’objet du goût est TOUJOURS marqué par が (jamais を).',
+        sections: [
+          {
+            heading: '1. Les 5 degrés d’appréciation',
+            body: 'Comme ce sont des adjectifs en な, la négation neutre se construit avec じゃないです.',
+            table: [
+              ['Expression', 'Sens', 'Nuance'],
+              ['だいすきです', 'J’adore', 'Degré maximal positif (大好き)'],
+              ['すきです', 'J’aime', 'Appréciation standard (好き)'],
+              ['すきじゃないです', 'Je n’aime pas', 'Négation neutre, plus douce'],
+              ['きらいです', 'Je déteste', 'Rejet affirmé (嫌い)'],
+              ['だいきらいです', 'Je déteste vraiment', 'Degré maximal négatif (大嫌い)'],
+            ],
+          },
+          {
+            heading: '2. Dire « je » & prononciation du petit っ / ツ',
+            body: 'Pronoms : わたし (neutre/poli, H/F) · ぼく (masculin, courant et doux) · おれ (masculin, très familier).\nLe petit っ (hiragana) ou ツ (katakana) redouble la consonne suivante et compte pour 1 temps rythmique complet (une more).',
+            table: [
+              ['Paire minimale', 'Temps', 'Sens'],
+              ['きて / きって', '2 vs 3 temps', 'viens / un timbre'],
+              ['さか / さっか', '2 vs 3 temps', 'une pente / un écrivain'],
+              ['きっぷ / ベッド / カップ', '3 temps chacun', 'billet / lit / tasse'],
+            ],
+          },
+        ],
+        contrasts: [
+          { ok: 'ラーメンが すきです。', bad: 'ラーメンを すきです。', why: 'Avec すき／きらい, l’objet prend が.' },
+          { ok: 'きって (3 temps)', bad: 'きて (2 temps)', why: 'Oublier le petit っ change totalement le sens.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'ぼくは にほんりょうりが すきです。', fr: 'J’aime la cuisine japonaise.' },
+          { who: 'B', jp: 'わたしも ラーメンが だいすきです。', fr: 'Moi aussi, j’adore les ramen.' },
+          { who: 'A', jp: 'ブロッコリーは どうですか。', fr: 'Et le brocoli ?' },
+          { who: 'B', jp: 'ブロッコリーが すきじゃないです。', fr: 'Je n’aime pas le brocoli.' },
+        ],
+      },
+      {
+        id: 'ni-de',
+        scope: 'SEEN',
+        icon: '📍',
+        topic: 'Lieu & Temps',
+        title: 'Particules に et で (Lieu & Temps)',
+        short: 'Contrastes sur le même lieu, autres emplois de で, 3 catégories temporelles et tableau de décision.',
+        drillTab: 'particles',
+        summary: 'Pour le lieu, c’est le VERBE qui décide : 「に」 indique la destination, la présence statique ou la résidence. 「で」 indique le cadre où se déroule une action active, le moyen de transport, l’outil/langue ou la manière.',
+        sections: [
+          {
+            heading: '1. Contrastes pièges : même lieu, verbe différent',
+            body: 'Regarde bien la nature du verbe pour ne plus confondre に et で.',
+            table: [
+              ['Cas', 'Avec に (statique / destination)', 'Avec で (action active)'],
+              ['À l’école', '学校に行きます (je vais à)', '学校で遊びます (je joue à)'],
+              ['À la maison', '父は家にいます (présence)', '家で本を読みます (action)'],
+              ['Positions', '机の上に本がある (statique)', '駅の前で友だちを待つ (action)'],
+              ['Vivre / trav.', '日本に住んでいます (état)', '会社で働いています (activité)'],
+            ],
+          },
+          {
+            heading: '2. Autres emplois essentiels de で & 3 cas temporels pour に',
+            body: 'Autres emplois de で : 電車で行きます (transport) · 日本語で話します (langue) · ペンで書きます (outil) · ひとりで勉強します (manière).',
+            table: [
+              ['Question à se poser', 'Réponse', 'Particule'],
+              ['Déplacement ou présence (ある・いる・住む) ?', 'Oui', 'に'],
+              ['Action active qui se passe à cet endroit ?', 'Oui', 'で'],
+              ['Mot de temps avec un chiffre (heure, date, mois, an) ?', 'Oui', 'に (obligatoire)'],
+              ['Repère relatif à maintenant (昨日・明日・毎朝・今) ?', 'Oui', '∅ (aucune)'],
+              ['Période nommée sans chiffre (日曜日・夜・夏休み) ?', 'Contexte', 'に (facultatif)'],
+            ],
+          },
+        ],
+        contrasts: [
+          { ok: '8時に 起きます。', bad: '8時 起きます。', why: 'Chiffre précis → に obligatoire.' },
+          { ok: '毎朝 コーヒーを 飲みます。', bad: '毎朝に コーヒーを 飲みます。', why: 'Jamais に après 毎〜, 昨日, 明日, 今.' },
+          { ok: '図書館で べんきょうします。', bad: '図書館に べんきょうします。', why: 'Étudier est une action active → で.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'あした どこに いきますか。', fr: 'Où vas-tu demain ?' },
+          { who: 'B', jp: 'とうきょうに いきます。', fr: 'Je vais à Tokyo.' },
+          { who: 'A', jp: 'でんしゃで いきますか。', fr: 'Tu y vas en train ?' },
+          { who: 'B', jp: 'はい、はちじに しゅっぱつします。', fr: 'Oui, je pars à 8 heures.' },
+        ],
+      },
+      {
+        id: 'verbs',
+        scope: 'SEEN',
+        icon: '⚙️',
+        topic: 'Conjugaison',
+        title: 'Le système verbal & les formes polies',
+        short: '4 formes de です, Ichidan, table Godan complète, 5 pièges, 〜ます, dérivés & Poli vs Neutre.',
+        drillTab: 'verbs',
+        summary: 'Une fois le radical 〜ます obtenu, la conjugaison est strictement identique pour tous les verbes japonais, sans exception. Le verbe ne s’accorde jamais selon la personne (je, tu, il, nous, vous, ils).',
+        sections: [
+          {
+            heading: '1. Les 4 formes de 「です」',
+            body: 'À l’oral poli, ではありません est très souvent remplacé par じゃありません (et じゃありませんでした).',
+            table: [
+              ['Polarité', 'Présent / Futur', 'Passé'],
+              ['Affirmatif', 'です (desu)', 'でした (deshita)'],
+              ['Négatif', 'ではありません / じゃありません', 'ではありませんでした'],
+            ],
+          },
+          {
+            heading: '2. Les 3 groupes : Ichidan, table Godan complète & Irréguliers',
+            body: '• G1 Ichidan (-eru/-iru) : retire る + ます (たべる→たべます, みる→みます, おきる→おきます, ねる→ねます).\n• G3 Irréguliers : する→します (べんきょうする→します), くる→きます.\n• G2 Godan : transforme la voyelle finale -u en -i :',
+            table: [
+              ['Fin', '→ -i', 'Exemple', 'Forme 〜ます', 'Sens'],
+              ['〜う', '〜い', 'かう', 'かいます', 'acheter'],
+              ['〜く', '〜き', 'きく', 'ききます', 'écouter'],
+              ['〜ぐ', '〜ぎ', 'およぐ', 'およぎます', 'nager'],
+              ['〜す', '〜し', 'はなす', 'はなします', 'parler'],
+              ['〜つ', '〜ち', 'まつ', 'まちます', 'attendre'],
+              ['〜ぬ', '〜に', 'しぬ', 'しにます', 'mourir'],
+              ['〜ぶ', '〜び', 'あそぶ', 'あそびます', 'jouer'],
+              ['〜む', '〜み', 'のむ', 'のみます', 'boire'],
+              ['〜る', '〜り', 'とる', 'とります', 'prendre'],
+            ],
+          },
+          {
+            heading: '3. Formes en 〜ます, dérivés & Poli vs Neutre',
+            body: 'Dérivés sur le radical : + ませんか (inviter poliment) · + ましょう (proposer avec entrain) · + たいです (envie, se conjugue comme un adj. en い).',
+            table: [
+              ['Forme', 'Poli (〜ます)', 'Neutre (たべる / いく)'],
+              ['Présent aff.', '〜ます', 'たべる / いく'],
+              ['Présent nég.', '〜ません', 'たべない / いかない'],
+              ['Passé aff.', '〜ました', 'たべた / いった'],
+              ['Passé nég.', '〜ませんでした', 'たべなかった / いかなかった'],
+            ],
+          },
+        ],
+        contrasts: [
+          { ok: 'かえる → かえります', bad: 'かえます', why: 'Piège Godan en -eru : rentrer prend り.' },
+          { ok: 'はいる → はいります', bad: 'はいます', why: 'Piège Godan en -iru : entrer prend り.' },
+          { ok: 'はしる → はしります', bad: 'はします', why: 'Piège Godan en -iru : courir prend り.' },
+          { ok: 'しる → しります / きる(couper) → きります', bad: 'します / きます', why: 'Ne pas confondre couper (Godan) et porter (Ichidan).' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'きのう、けんたさんは さんぽしましたか。', fr: 'Hier, Kenta, vous êtes-vous promené ?' },
+          { who: 'B', jp: 'いいえ、さんぽしませんでした。あめでした。', fr: 'Non, je ne me suis pas promené. Il pleuvait.' },
+          { who: 'A', jp: 'わたしは べんきょうしました。', fr: 'Moi, j’ai étudié.' },
+          { who: 'B', jp: 'いっしょに ちょっと やすみましょう。', fr: 'Reposons-nous un peu ensemble.' },
+        ],
+      },
+      {
+        id: 'adj',
+        scope: 'SEEN',
+        icon: '✨',
+        topic: 'Adjectifs',
+        title: 'Les adjectifs en い et な',
+        short: 'Tableau comparatif complet, épithète, exceptions いい/きれい/ゆうめい et registres.',
+        drillTab: 'adj',
+        summary: 'En japonais, les adjectifs se divisent en deux catégories : les adjectifs en い varient eux-mêmes directement. Les adjectifs en な restent invariables : c’est le mot qui les suit (です / だ) qui se conjugue.',
+        sections: [
+          {
+            heading: '1. Tableau comparatif complet (い vs な)',
+            body: 'Devant un nom (rôle épithète), les adjectifs en い s’accolent directement, tandis que les adjectifs en な exigent la liaison な.',
+            table: [
+              ['Forme', 'Adj. en い (たかい)', 'Adj. en な (しずか)'],
+              ['Devant un nom', 'たかい ビル', 'しずかな まち'],
+              ['Présent aff.', 'たかいです', 'しずかです'],
+              ['Présent nég.', 'たかくないです', 'しずかじゃないです'],
+              ['Passé aff.', 'たかかったです', 'しずかでした'],
+              ['Passé nég.', 'たかくなかったです', 'しずかじゃなかったです'],
+            ],
+          },
+          {
+            heading: '2. Registres de politesse (négatif)',
+            body: '• Adj. en な : 〜じゃないです (oral / standard) = 〜ではありません (soutenu / écrit).\n• Adj. en い : 〜くないです (standard) = 〜くありません (soutenu / écrit).',
+          },
+        ],
+        contrasts: [
+          { ok: 'きれいじゃないです', bad: 'きれくないです', why: 'Faux ami : きれい est un adjectif en な !' },
+          { ok: 'ゆうめいじゃないです', bad: 'ゆうめくないです', why: 'Faux ami : ゆうめい est un adjectif en な !' },
+          { ok: 'いい → よくないです / よかったです', bad: 'いくないです', why: 'Exception : いい se conjugue toujours sur よい.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'その ケーキは おいしかったですか。', fr: 'Ce gâteau était bon ?' },
+          { who: 'B', jp: 'はい、とても おいしかったです。', fr: 'Oui, il était très bon.' },
+          { who: 'A', jp: 'たかかったですか。', fr: 'Était-il cher ?' },
+          { who: 'B', jp: 'いいえ、たかくなかったですよ。', fr: 'Non, il n’était pas cher tu sais.' },
+        ],
+      },
+      {
+        id: 'bonus-particles',
+        scope: 'BONUS',
+        icon: '🧩',
+        topic: 'Bonus N5',
+        title: 'Autres particules essentielles (を・の・も・と・や・へ・から/まで)',
+        short: 'Les 7 particules indispensables du N5 pour compléter tes fiches PDF.',
+        drillTab: 'particles',
+        summary: 'Ce mémo regroupe les 7 particules N5 absentes de tes fiches de base. Prononciation spéciale à retenir : を se prononce « o » et へ se prononce « e » en fonction de particule.',
+        sections: [
+          {
+            heading: 'Tableau complet des 7 particules Bonus N5',
+            body: 'Compare bien と (liste complète / exhaustive) et や (exemples non exhaustifs).',
+            table: [
+              ['Particule', 'Rôle', 'Exemple'],
+              ['を (o)', 'COD du verbe', 'みずを のみます (je bois de l’eau)'],
+              ['の', 'Possession / lien entre noms', 'わたしの ほん (mon livre)'],
+              ['も', 'Aussi / également', 'わたしも いきます (moi aussi)'],
+              ['と', 'Avec / et (liste fermée)', 'ともだちと はなします'],
+              ['や', 'Et (entre autres, liste ouverte)', 'りんごや バナナ'],
+              ['へ (e)', 'Direction (plus vague que に)', 'とうきょうへ いきます'],
+              ['から / まで', 'Depuis ... jusqu’à ...', 'くじから ごじまで'],
+            ],
+          },
+        ],
+        contrasts: [
+          { ok: 'わたしも いきます。', bad: 'わたしはも いきます。', why: 'も remplace は / が.' },
+          { ok: 'りんごと バナナ (juste ces 2)', bad: 'りんごや バナナ (si liste fermée)', why: 'と = exhaustif, や = entre autres.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'まいにち なんじから はたらきますか。', fr: 'Tu travailles à partir de quelle heure chaque jour ?' },
+          { who: 'B', jp: 'くじから ごじまで はたらきます。', fr: 'Je travaille de 9h à 17h.' },
+          { who: 'A', jp: 'わたしも おなじです。', fr: 'Moi aussi, c’est pareil.' },
+          { who: 'B', jp: 'あした ともだちと ごはんを たべます。', fr: 'Demain je mange avec des amis.' },
+        ],
+      },
+      {
+        id: 'bonus-existence',
+        scope: 'BONUS',
+        icon: '🏠',
+        topic: 'Bonus N5',
+        title: 'Existence (あります vs います) & positions',
+        short: 'Inanimé vs animé, structure [Lieu]に[Sujet]が, négation/passé et mots de position.',
+        drillTab: 'qcm',
+        drillTopic: 'Bonus Existence & 〜て',
+        summary: 'Pour dire « il y a », le verbe dépend du sujet : あります pour les objets et plantes (inanimé), います pour les humains et animaux (animé). Structure type : [Lieu] に [Sujet] が あります／います.',
+        sections: [
+          {
+            heading: '1. Conjugaison rapide (あります vs います)',
+            body: 'Attention : la négation de あります est ありません (jamais あらない).',
+            table: [
+              ['Forme', 'Inanimé (あります)', 'Animé (います)'],
+              ['Présent aff.', 'あります', 'います'],
+              ['Présent nég.', 'ありません', 'いません'],
+              ['Passé aff.', 'ありました', 'いました'],
+              ['Passé nég.', 'ありませんでした', 'いませんでした'],
+            ],
+          },
+          {
+            heading: '2. Les 6 mots de position essentiels',
+            body: 'On les relie au nom avec の : つくえの うえに (sur le bureau).',
+            table: [
+              ['Japonais', 'Sens', 'Japonais', 'Sens'],
+              ['うえ (上)', 'sur / au-dessus', 'まえ (前)', 'devant'],
+              ['した (下)', 'sous / en dessous', 'うしろ (後ろ)', 'derrière'],
+              ['なか (中)', 'dans / à l’intérieur', 'となり (隣)', 'à côté de'],
+            ],
+          },
+        ],
+        contrasts: [
+          { ok: 'こうえんに いぬが います。', bad: 'こうえんに いぬが あります。', why: 'Un chien est animé → います.' },
+          { ok: 'つくえの うえに ほんが あります。', bad: 'つくえの うえに ほんが います。', why: 'Un livre est inanimé → あります.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'へやに ねこが いますか。', fr: 'Y a-t-il un chat dans la chambre ?' },
+          { who: 'B', jp: 'はい、つくえの したに いますよ。', fr: 'Oui, il est sous le bureau.' },
+          { who: 'A', jp: 'ほんは どこに ありますか。', fr: 'Où est le livre ?' },
+          { who: 'B', jp: 'つくえの うえに あります。', fr: 'Il est sur le bureau.' },
+        ],
+      },
+      {
+        id: 'bonus-te',
+        scope: 'BONUS',
+        icon: '🔗',
+        topic: 'Bonus N5',
+        title: 'La forme en 〜て et ses 4 emplois N5',
+        short: 'Table complète de formation (って/んで/いて/いで/して), ください, もいい, はいけない, います.',
+        drillTab: 'qcm',
+        drillTopic: 'Bonus Existence & 〜て',
+        summary: 'La forme en 〜て est la clé de voûte du N5 : elle sert à enchaîner des actions, demander poliment, demander une permission, exprimer une interdiction et décrire une action en cours ou un état.',
+        sections: [
+          {
+            heading: '1. Table complète de formation en 〜て',
+            body: '• Ichidan : retire る + て (たべる → たべて, みる → みて).\n• Irréguliers : する → して · くる → きて.\n• Godan :',
+            table: [
+              ['Terminaison', 'Règle', 'Exemple'],
+              ['〜う・〜つ・〜る', '→ って', 'かう→かって · まつ→まって'],
+              ['〜ぬ・〜ぶ・〜む', '→ んで', 'あそぶ→あそんで · のむ→のんで'],
+              ['〜く', '→ いて', 'きく→きいて (★ いく → いって)'],
+              ['〜ぐ', '→ いで', 'およぐ→およいで'],
+              ['〜す', '→ して', 'はなす→はなして'],
+            ],
+          },
+          {
+            heading: '2. Les 4 structures indispensables du N5',
+            body: 'Greffe directement ces terminaisons derrière la forme en 〜て :',
+            table: [
+              ['Structure', 'Sens / Usage', 'Exemple'],
+              ['〜てください', 'Demande polie (« SVP »)', 'かいて ください。'],
+              ['〜てもいいです', 'Permission (« vous pouvez »)', 'とっても いいですか。'],
+              ['〜てはいけません', 'Interdiction (« interdit de »)', 'はいっては いけません。'],
+              ['〜ています', 'Action en cours / état', 'にほんに すんでいます。'],
+            ],
+          },
+        ],
+        contrasts: [
+          { ok: 'いく → いって', bad: 'いいて', why: 'Seule exception Godan en 〜く.' },
+          { ok: 'しゃしんを とっても いいですか。', bad: 'しゃしんを とるも いいですか。', why: 'Toujours sur la forme en 〜て.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'すみません、しゃしんを とっても いいですか。', fr: 'Excusez-moi, puis-je prendre une photo ?' },
+          { who: 'B', jp: 'はい、いいですよ。', fr: 'Oui, bien sûr.' },
+          { who: 'A', jp: 'ここに すわっては いけませんか。', fr: 'Est-il interdit de s’asseoir ici ?' },
+          { who: 'B', jp: 'いいえ、すわって ください。', fr: 'Non, asseyez-vous je vous en prie.' },
+        ],
+      },
+    ];
+
+    // =========================================================================
+    // DATA: VERBS (Default mode: 〜ます -> Négatif / Passé / Passé négatif)
+    // =========================================================================
+    const VERB_ITEMS = [
+      { id: 'v1', dict: '食べる', dictHira: 'たべる', masu: 'たべます', masuKanji: '食べます', fr: 'manger', group: 'Ichidan (G1)', scope: 'SEEN', note: 'Ichidan (-eru) : retirer る + ます.', forms: { masu: ['たべます', '食べます'], masen: ['たべません', '食べません'], mashita: ['たべました', '食べました'], masendeshita: ['たべませんでした', '食べませんでした'] } },
+      { id: 'v2', dict: '見る', dictHira: 'みる', masu: 'みます', masuKanji: '見ます', fr: 'regarder', group: 'Ichidan (G1)', scope: 'SEEN', note: 'Ichidan (-iru) : retirer る + ます.', forms: { masu: ['みます', '見ます'], masen: ['みません', '見ません'], mashita: ['みました', '見ました'], masendeshita: ['みませんでした', '見ませんでした'] } },
+      { id: 'v3', dict: '起きる', dictHira: 'おきる', masu: 'おきます', masuKanji: '起きます', fr: 'se lever', group: 'Ichidan (G1)', scope: 'SEEN', note: 'Ichidan (-iru) : retirer る + ます.', forms: { masu: ['おきます', '起きます'], masen: ['おきません', '起きません'], mashita: ['おきました', '起きました'], masendeshita: ['おきませんでした', '起きませんでした'] } },
+      { id: 'v4', dict: '寝る', dictHira: 'ねる', masu: 'ねます', masuKanji: '寝ます', fr: 'dormir', group: 'Ichidan (G1)', scope: 'SEEN', note: 'Ichidan (-eru) : retirer る + ます.', forms: { masu: ['ねます', '寝ます'], masen: ['ねません', '寝ません'], mashita: ['ねました', '寝ました'], masendeshita: ['ねませんでした', '寝ませんでした'] } },
+      { id: 'v5', dict: '行く', dictHira: 'いく', masu: 'いきます', masuKanji: '行きます', fr: 'aller', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : く → き + ます.', forms: { masu: ['いきます', '行きます'], masen: ['いきません', '行きません'], mashita: ['いきました', '行きました'], masendeshita: ['いきませんでした', '行きませんでした'] } },
+      { id: 'v6', dict: '聞く', dictHira: 'きく', masu: 'ききます', masuKanji: '聞きます', fr: 'écouter', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : く → き + ます.', forms: { masu: ['ききます', '聞きます'], masen: ['ききません', '聞きません'], mashita: ['ききました', '聞きました'], masendeshita: ['ききませんでした', '聞きませんでした'] } },
+      { id: 'v7', dict: '飲む', dictHira: 'のむ', masu: 'のみます', masuKanji: '飲みます', fr: 'boire', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : む → み + ます.', forms: { masu: ['のみます', '飲みます'], masen: ['のみません', '飲みません'], mashita: ['のみました', '飲みました'], masendeshita: ['のみませんでした', '飲みませんでした'] } },
+      { id: 'v8', dict: '話す', dictHira: 'はなす', masu: 'はなします', masuKanji: '話します', fr: 'parler', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : す → し + ます.', forms: { masu: ['はなします', '話します'], masen: ['はなしません', '話しません'], mashita: ['はなしました', '話しました'], masendeshita: ['はなしませんでした', '話しませんでした'] } },
+      { id: 'v9', dict: '買う', dictHira: 'かう', masu: 'かいます', masuKanji: '買います', fr: 'acheter', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : う → い + ます.', forms: { masu: ['かいます', '買います'], masen: ['かいません', '買いません'], mashita: ['かいました', '買いました'], masendeshita: ['かいませんでした', '買いませんでした'] } },
+      { id: 'v10', dict: '帰る', dictHira: 'かえる', masu: 'かえります', masuKanji: '帰ります', fr: 'rentrer', group: 'Godan piège (G2)', scope: 'SEEN', note: 'Piège Godan en -eru : る → り !', forms: { masu: ['かえります', '帰ります'], masen: ['かえりません', '帰りません'], mashita: ['かえりました', '帰りました'], masendeshita: ['かえりませんでした', '帰りませんでした'] } },
+      { id: 'v11', dict: '入る', dictHira: 'はいる', masu: 'はいります', masuKanji: '入ります', fr: 'entrer', group: 'Godan piège (G2)', scope: 'SEEN', note: 'Piège Godan en -iru : る → り !', forms: { masu: ['はいります', '入ります'], masen: ['はいりません', '入りません'], mashita: ['はいりました', '入りました'], masendeshita: ['はいりませんでした', '入りませんでした'] } },
+      { id: 'v12', dict: '走る', dictHira: 'はしる', masu: 'はしります', masuKanji: '走ります', fr: 'courir', group: 'Godan piège (G2)', scope: 'SEEN', note: 'Piège Godan en -iru : る → り !', forms: { masu: ['はしります', '走ります'], masen: ['はしりません', '走りません'], mashita: ['はしりました', '走りました'], masendeshita: ['はしりませんでした', '走りませんでした'] } },
+      { id: 'v13', dict: '知る', dictHira: 'しる', masu: 'しります', masuKanji: '知ります', fr: 'savoir', group: 'Godan piège (G2)', scope: 'SEEN', note: 'Piège Godan en -iru : る → り !', forms: { masu: ['しります', '知ります'], masen: ['しりません', '知りません'], mashita: ['しりました', '知りました'], masendeshita: ['しりませんでした', '知りませんでした'] } },
+      { id: 'v14', dict: 'する', dictHira: 'する', masu: 'します', masuKanji: 'します', fr: 'faire', group: 'Irrégulier (G3)', scope: 'SEEN', note: 'Irrégulier : radical し.', forms: { masu: ['します'], masen: ['しません'], mashita: ['しました'], masendeshita: ['しませんでした'] } },
+      { id: 'v15', dict: '来る', dictHira: 'くる', masu: 'きます', masuKanji: '来ます', fr: 'venir', group: 'Irrégulier (G3)', scope: 'SEEN', note: 'Irrégulier : くる → き.', forms: { masu: ['きます', '来ます'], masen: ['きません', '来ません'], mashita: ['きました', '来ました'], masendeshita: ['きませんでした', '来ませんでした'] } },
+      { id: 'v16', dict: '待つ', dictHira: 'まつ', masu: 'まちます', masuKanji: '待ちます', fr: 'attendre', group: 'Godan (G2)', scope: 'BONUS', note: 'Godan : つ → ち + ます.', forms: { masu: ['まちます', '待ちます'], masen: ['まちません', '待ちません'], mashita: ['まちました', '待ちました'], masendeshita: ['まちませんでした', '待ちませんでした'] } },
+      { id: 'v17', dict: '泳ぐ', dictHira: 'およぐ', masu: 'およぎます', masuKanji: '泳ぎます', fr: 'nager', group: 'Godan (G2)', scope: 'BONUS', note: 'Godan : ぐ → ぎ + ます.', forms: { masu: ['およぎます', '泳ぎます'], masen: ['およぎません', '泳ぎません'], mashita: ['およぎました', '泳ぎました'], masendeshita: ['およぎませんでした', '泳ぎませんでした'] } },
+    ];
+
+    const VERB_TARGETS_MASU = [
+      { key: 'masen', label: 'CONSIGNE : NÉGATIF', bannerClass: 'rounded-2xl border-2 px-4 py-3 text-center bg-rose-500/15 border-rose-500/60 transition-colors', rule: 'Remplace 〜ます par 〜ません.' },
+      { key: 'mashita', label: 'CONSIGNE : PASSÉ', bannerClass: 'rounded-2xl border-2 px-4 py-3 text-center bg-amber-500/15 border-amber-500/60 transition-colors', rule: 'Remplace 〜ます par 〜ました.' },
+      { key: 'masendeshita', label: 'CONSIGNE : PASSÉ NÉGATIF', bannerClass: 'rounded-2xl border-2 px-4 py-3 text-center bg-sky-500/15 border-sky-500/60 transition-colors', rule: 'Remplace 〜ます par 〜ませんでした.' },
+    ];
+
+    // =========================================================================
+    // DATA: ADJECTIVES (Négatif / Passé / Passé négatif)
+    // =========================================================================
+    const ADJ_ITEMS = [
+      {
+        id: 'a1', base: '高い', hira: 'たかい', fr: 'cher / haut', type: 'い', scope: 'SEEN', trap: false,
+        forms: {
+          neg: ['たかくない', '高くない', 'たかくないです', '高くないです', 'たかくありません', '高くありません'],
+          past: ['たかかった', '高かった', 'たかかったです', '高かったです'],
+          pastneg: ['たかくなかった', '高くなかった', 'たかくなかったです', '高くなかったです', 'たかくありませんでした', '高くありませんでした'],
+        },
+      },
+      {
+        id: 'a2', base: '大きい', hira: 'おおきい', fr: 'grand', type: 'い', scope: 'SEEN', trap: false,
+        forms: {
+          neg: ['おおきくない', '大きくない', 'おおきくないです', '大きくないです', 'おおきくありません', '大きくありません'],
+          past: ['おおきかった', '大きかった', 'おおきかったです', '大きかったです'],
+          pastneg: ['おおきくなかった', '大きくなかった', 'おおきくなかったです', '大きくなかったです', 'おおきくありませんでした'],
+        },
+      },
+      {
+        id: 'a3', base: 'おいしい', hira: 'おいしい', fr: 'délicieux', type: 'い', scope: 'SEEN', trap: false,
+        forms: {
+          neg: ['おいしくない', 'おいしくないです', 'おいしくありません'],
+          past: ['おいしかった', 'おいしかったです'],
+          pastneg: ['おいしくなかった', 'おいしくなかったです', 'おいしくありませんでした'],
+        },
+      },
+      {
+        id: 'a4', base: 'いい', hira: 'よい／いい', fr: 'bon', type: 'い (exception)', scope: 'SEEN', trap: true,
+        forms: {
+          neg: ['よくない', '良くない', 'よくないです', '良くないです', 'よくありません', '良くありません'],
+          past: ['よかった', '良かった', 'よかったです', '良かったです'],
+          pastneg: ['よくなかった', '良くなかった', 'よくなかったです', '良くなかったです', 'よくありませんでした'],
+        },
+      },
+      {
+        id: 'a5', base: '静か', hira: 'しずか', fr: 'calme', type: 'な', scope: 'SEEN', trap: false,
+        forms: {
+          neg: ['しずかじゃない', '静かじゃない', 'しずかじゃないです', '静かじゃないです', 'しずかじゃありません', 'しずかではありません'],
+          past: ['しずかでした', '静かでした', 'しずかだった', '静かだった'],
+          pastneg: ['しずかじゃなかった', 'しずかじゃなかったです', '静かじゃなかったです', 'しずかではありませんでした', 'しずかじゃありませんでした'],
+        },
+      },
+      {
+        id: 'a6', base: 'きれい', hira: 'きれい', fr: 'beau / propre', type: 'な (faux ami)', scope: 'SEEN', trap: true,
+        forms: {
+          neg: ['きれいじゃない', '綺麗じゃない', 'きれいじゃないです', '綺麗じゃないです', 'きれいじゃありません', 'きれいではありません'],
+          past: ['きれいでした', '綺麗でした', 'きれいだった', '綺麗だった'],
+          pastneg: ['きれいじゃなかった', 'きれいじゃなかったです', '綺麗じゃなかったです', 'きれいではありませんでした', 'きれいじゃありませんでした'],
+        },
+      },
+      {
+        id: 'a7', base: '有名', hira: 'ゆうめい', fr: 'célèbre', type: 'な (faux ami)', scope: 'SEEN', trap: true,
+        forms: {
+          neg: ['ゆうめいじゃない', '有名じゃない', 'ゆうめいじゃないです', '有名じゃないです', 'ゆうめいじゃありません', 'ゆうめいではありません'],
+          past: ['ゆうめいでした', '有名でした', 'ゆうめいだった', '有名だった'],
+          pastneg: ['ゆうめいじゃなかった', 'ゆうめいじゃなかったです', '有名じゃなかったです', 'ゆうめいではありませんでした', 'ゆうめいじゃありませんでした'],
+        },
+      },
+      {
+        id: 'a8', base: '好き', hira: 'すき', fr: 'aimer', type: 'な', scope: 'SEEN', trap: true,
+        forms: {
+          neg: ['すきじゃない', '好きじゃない', 'すきじゃないです', '好きじゃないです', 'すきじゃありません', 'すきではありません'],
+          past: ['すきでした', '好きでした', 'すきだった', '好きだった'],
+          pastneg: ['すきじゃなかった', 'すきじゃなかったです', '好きじゃなかったです', 'すきではありませんでした', 'すきじゃありませんでした'],
+        },
+      },
+      {
+        id: 'a9', base: '便利', hira: 'べんり', fr: 'pratique', type: 'な', scope: 'BONUS', trap: false,
+        forms: {
+          neg: ['べんりじゃない', '便利じゃない', 'べんりじゃないです', '便利じゃないです', 'べんりじゃありません', 'べんりではありません'],
+          past: ['べんりでした', '便利でした', 'べんりだった', '便利だった'],
+          pastneg: ['べんりじゃなかった', 'べんりじゃなかったです', '便利じゃなかったです', 'べんりではありませんでした', 'べんりじゃありませんでした'],
+        },
+      },
+    ];
+
+    const ADJ_TARGETS = [
+      { key: 'neg', label: 'CONSIGNE : NÉGATIF', bannerClass: 'rounded-2xl border-2 px-4 py-3 text-center bg-rose-500/15 border-rose-500/60 transition-colors', rule: 'い : -い→くない(です) / くありません. な : +じゃない(です) / ではありません.' },
+      { key: 'past', label: 'CONSIGNE : PASSÉ', bannerClass: 'rounded-2xl border-2 px-4 py-3 text-center bg-amber-500/15 border-amber-500/60 transition-colors', rule: 'い : -い→かった(です). な : +でした.' },
+      { key: 'pastneg', label: 'CONSIGNE : PASSÉ NÉGATIF', bannerClass: 'rounded-2xl border-2 px-4 py-3 text-center bg-sky-500/15 border-sky-500/60 transition-colors', rule: 'い : -い→くなかった(です). な : +じゃなかった(です) / ではありませんでした.' },
+    ];
+
+    // =========================================================================
+    // DATA: NUMBERS & TIME (Keyboard hiragana or optional QCM)
+    // =========================================================================
+    const NUM_ITEMS = [
+      { id: 'n1', type: 'Nombre', trap: true, prompt: '300', answers: ['さんびゃく'], options: ['さんびゃく', 'さんひゃく', 'さんぴゃく', 'さんぜん'], note: 'Irrégularité des centaines : 300 = さんびゃく.' },
+      { id: 'n2', type: 'Nombre', trap: true, prompt: '600', answers: ['ろっぴゃく'], options: ['ろっぴゃく', 'ろくひゃく', 'ろくぴゃく', 'ろっひゃく'], note: 'Irrégularité des centaines : 600 = ろっぴゃく.' },
+      { id: 'n3', type: 'Nombre', trap: true, prompt: '800', answers: ['はっぴゃく'], options: ['はっぴゃく', 'はちひゃく', 'はちぴゃく', 'はっひゃく'], note: 'Irrégularité des centaines : 800 = はっぴゃく.' },
+      { id: 'n4', type: 'Nombre', trap: true, prompt: '3 000', answers: ['さんぜん'], options: ['さんぜん', 'さんせん', 'さんびゃく', 'さんじゅう'], note: 'Irrégularité des milliers : 3 000 = さんぜん.' },
+      { id: 'n5', type: 'Nombre', trap: true, prompt: '8 000', answers: ['はっせん'], options: ['はっせん', 'はちせん', 'はっぴゃく', 'はちまん'], note: 'Irrégularité des milliers : 8 000 = はっせん.' },
+      { id: 'n6', type: 'Nombre', trap: true, prompt: '10 000', answers: ['いちまん'], options: ['いちまん', 'まん', 'じゅうせん', 'いちせん'], note: 'いち est OBLIGATOIRE devant まん (10 000 = いちまん).' },
+      { id: 'n7', type: 'Nombre', trap: false, prompt: '1 350', answers: ['せんさんびゃくごじゅう'], options: ['せんさんびゃくごじゅう', 'いちせんさんひゃくごじゅう', 'せんさんひゃくごじゅう', 'さんぜんひゃくごじゅう'], note: '1 000 (せん) + 300 (さんびゃく) + 50 (ごじゅう).' },
+      { id: 'n8', type: 'Nombre', trap: true, prompt: '3 600', answers: ['さんぜんろっぴゃく'], options: ['さんぜんろっぴゃく', 'さんせんろくひゃく', 'さんぜんろくひゃく', 'さんびゃくろくせん'], note: 'Double piège : 3 000 (さんぜん) + 600 (ろっぴゃく).' },
+      { id: 'n9', type: 'Nombre', trap: true, prompt: '28 600', answers: ['にまんはっせんろっぴゃく'], options: ['にまんはっせんろっぴゃく', 'にまんはちせんろくひゃく', 'にじゅうはちせんろっぴゃく', 'にまんはっぴゃくろっぴゃく'], note: 'にまん + はっせん + ろっぴゃく.' },
+      { id: 't1', type: 'Heure', trap: true, prompt: '4h00', answers: ['よじ'], options: ['よじ', 'よんじ', 'しじ', 'よじはん'], note: '4h est irrégulier : よじ (jamais よんじ).' },
+      { id: 't2', type: 'Heure', trap: true, prompt: '7h00', answers: ['しちじ'], options: ['しちじ', 'ななじ', 'しじ', 'くうじ'], note: '7h se dit しちじ (rarement ななじ).' },
+      { id: 't3', type: 'Heure', trap: true, prompt: '9h00', answers: ['くじ'], options: ['くじ', 'きゅうじ', 'きゅじ', 'くうじ'], note: '9h est irrégulier : くじ (jamais きゅうじ).' },
+      { id: 't4', type: 'Heure', trap: true, prompt: '1 minute', answers: ['いっぷん'], options: ['いっぷん', 'いちふん', 'いちぷん', 'いっふん'], note: '1 min prend un petit っ + ぷん.' },
+      { id: 't5', type: 'Heure', trap: true, prompt: '6 minutes', answers: ['ろっぷん'], options: ['ろっぷん', 'ろくふん', 'ろくぷん', 'ろっふん'], note: '6 min = ろっぷん.' },
+      { id: 't6', type: 'Heure', trap: true, prompt: '10 minutes', answers: ['じゅっぷん', 'じっぷん'], options: ['じゅっぷん', 'じゅうふん', 'じゅうぷん', 'じっふん'], note: '10 min = じゅっぷん (ou じっぷん).' },
+      { id: 't7', type: 'Heure', trap: true, prompt: "4h30 de l'après-midi (16:30)", answers: ['ごごよじはん', 'ごごよじさんじゅっぷん', 'ごごよじさんじっぷん'], options: ['ごごよじはん', 'ごぜんよじはん', 'ごごよんじはん', 'ごごよじさんじゅうふん'], note: 'ごご (PM) + よじ (4h) + はん (et demie).' },
+      { id: 't8', type: 'Heure', trap: false, prompt: '9h00 du matin (09:00)', answers: ['ごぜんくじ'], options: ['ごぜんくじ', 'ごごくじ', 'ごぜんきゅうじ', 'ごぜんしちじ'], note: 'ごぜん (AM) + くじ (9h).' },
+    ];
+
+    // =========================================================================
+    // DATA: DEDICATED PARTICLES
+    // =========================================================================
+    const PARTICLE_ITEMS = [
+      { id: 'p1', scope: 'SEEN', topic: 'に / で', cue: 'Destination de déplacement', sentence: '学校（　） 行きます。', translation: 'Je vais à l’école.', answer: 'に', options: ['に', 'で', 'が', 'を'], explain: 'に marque la destination avec 行きます・来ます・帰ります.' },
+      { id: 'p2', scope: 'SEEN', topic: 'に / で', cue: 'Lieu d’une action', sentence: '図書館（　） べんきょうします。', translation: 'J’étudie à la bibliothèque.', answer: 'で', options: ['に', 'で', 'が', 'は'], explain: 'で marque le lieu où se déroule une action active.' },
+      { id: 'p3', scope: 'SEEN', topic: 'に / で', cue: 'Moyen de transport', sentence: '電車（　） 行きます。', translation: 'J’y vais en train.', answer: 'で', options: ['に', 'で', 'を', 'の'], explain: 'で indique le moyen de transport ou l’outil.' },
+      { id: 'p4', scope: 'SEEN', topic: 'に / で', cue: 'Présence statique (être vivant)', sentence: '家に ねこ（　） います。', translation: 'Il y a un chat dans la maison.', answer: 'が', options: ['が', 'に', 'で', 'を'], explain: 'Le sujet d’existence avec いる/ある prend が.' },
+      { id: 'p5', scope: 'SEEN', topic: 'に / で', cue: 'Lieu de résidence (état)', sentence: '日本（　） 住んでいます。', translation: 'J’habite au Japon.', answer: 'に', options: ['に', 'で', 'へ', 'と'], explain: '住む (habiter) demande に.' },
+      { id: 'p6', scope: 'SEEN', topic: 'に / で', cue: 'Heure précise avec chiffre', sentence: '8時（　） 起きます。', translation: 'Je me lève à 8 heures.', answer: 'に', options: ['に', 'で', '∅ (rien)', 'は'], explain: 'に est obligatoire après une heure chiffrée.' },
+      { id: 'p7', scope: 'SEEN', topic: 'に / で', cue: 'Repère relatif à maintenant', sentence: '明日（　） テストがあります。', translation: 'Demain, il y a un test.', answer: '∅ (rien)', options: ['∅ (rien)', 'に', 'で', 'を'], explain: 'Pas de に avec 昨日, 明日, 毎週, 今.' },
+      { id: 'p8', scope: 'SEEN', topic: 'ね / よ', cue: 'Miroir : ressenti partagé', sentence: '今日は 暑い です（　）。', translation: 'Il fait chaud aujourd’hui, n’est-ce pas ?', answer: 'ね', options: ['ね', 'よ', 'か', 'に'], explain: 'ね cherche l’accord sur une impression partagée.' },
+      { id: 'p9', scope: 'SEEN', topic: 'ね / よ', cue: 'Projecteur : info nouvelle', sentence: 'この本は おもしろいです（　）。', translation: 'Ce livre est intéressant, tu sais.', answer: 'よ', options: ['ね', 'よ', 'に', 'で'], explain: 'よ apporte une information que l’autre ne connaît pas.' },
+      { id: 'p10', scope: 'SEEN', topic: 'Goûts', cue: 'Objet du sentiment avec すき', sentence: 'わたしは 音楽（　） すきです。', translation: 'J’aime la musique.', answer: 'が', options: ['が', 'を', 'に', 'で'], explain: 'Avec すき／きらい, on utilise toujours が.' },
+      { id: 'p11', scope: 'BONUS', topic: 'Bonus N5', cue: 'COD du verbe', sentence: '水（　） 飲みます。', translation: 'Je bois de l’eau.', answer: 'を', options: ['を', 'に', 'が', 'へ'], explain: 'を marque le complément d’objet direct.' },
+      { id: 'p12', scope: 'BONUS', topic: 'Bonus N5', cue: 'Possession / lien', sentence: 'わたし（　） 本です。', translation: 'C’est mon livre.', answer: 'の', options: ['の', 'は', 'で', 'と'], explain: 'の relie deux noms.' },
+      { id: 'p13', scope: 'BONUS', topic: 'Bonus N5', cue: 'Aussi', sentence: 'わたし（　） 行きます。', translation: 'Moi aussi, j’y vais.', answer: 'も', options: ['も', 'は', 'が', 'の'], explain: 'も remplace は/が pour dire « aussi ».' },
+      { id: 'p14', scope: 'BONUS', topic: 'Bonus N5', cue: 'Accompagnement (avec)', sentence: '友だち（　） 話します。', translation: 'Je parle avec un ami.', answer: 'と', options: ['と', 'で', 'に', 'を'], explain: 'と signifie « avec » devant un verbe d’échange.' },
+      { id: 'p15', scope: 'BONUS', topic: 'Bonus N5', cue: 'Bornes temporelles', sentence: '9時（　） 5時（　） はたらきます。', translation: 'Je travaille de 9h à 5h.', answer: 'から／まで', options: ['から／まで', 'に／で', 'と／や', 'の／を'], explain: 'から = point de départ, まで = point d’arrivée.' },
+    ];
+
+    // =========================================================================
+    // DATA: ALL-IN-ONE MIX QCM
+    // =========================================================================
+    const QCM_ITEMS = [
+      { id: 'q1', scope: 'SEEN', topic: 'Démonstratifs', cue: '[près de moi] objet seul', sentence: '（　）は わたしの さいふです。', translation: 'Ceci est mon portefeuille.', answer: 'これ', options: ['これ', 'それ', 'あれ', 'この'], explain: 'これ s’emploie seul pour un objet près du locuteur.' },
+      { id: 'q2', scope: 'SEEN', topic: 'Démonstratifs', cue: '[près de toi] objet seul', sentence: '（　）は なんですか。', translation: 'Qu’est-ce que c’est ?', answer: 'それ', options: ['これ', 'それ', 'あれ', 'その'], explain: 'それ désigne un objet proche de l’interlocuteur.' },
+      { id: 'q3', scope: 'SEEN', topic: 'Démonstratifs', cue: '[près de moi] devant un nom', sentence: '（　）りょうりは まずいです。', translation: 'Ce plat n’est pas bon.', answer: 'この', options: ['これ', 'この', 'その', 'あの'], explain: 'この se place toujours devant un nom.' },
+      { id: 'q4', scope: 'SEEN', topic: 'Démonstratifs', cue: '[loin de nous deux] lieu', sentence: 'えきは （　）です。', translation: 'La gare est là-bas.', answer: 'あそこ', options: ['ここ', 'そこ', 'あそこ', 'どこ'], explain: 'あそこ indique un lieu loin des deux interlocuteurs.' },
+      { id: 'q5', scope: 'SEEN', topic: 'Interrogatifs', cue: 'Demander la nature d’un objet', sentence: 'これは （　）ですか。', translation: 'Qu’est-ce que c’est ?', answer: 'なん', options: ['なん', 'どこ', 'だれ', 'どれ'], explain: 'なに devient なん devant d, t, n.' },
+      { id: 'q6', scope: 'SEEN', topic: 'Interrogatifs', cue: 'Demander qui (poli)', sentence: 'あのひとは （　）ですか。', translation: 'Qui est cette personne ?', answer: 'どなた', options: ['どなた', 'どこ', 'なん', 'どの'], explain: 'どなた est la forme plus polie de だれ.' },
+      { id: 'q7', scope: 'SEEN', topic: 'Verbes', cue: 'Forme négative polie de 食べます', sentence: '朝ごはんを （　）。', translation: 'Je ne mange pas le petit-déjeuner.', answer: '食べません', options: ['食べません', '食べました', '食べませんでした', '食べます'], explain: 'Présent négatif poli : 〜ません.' },
+      { id: 'q8', scope: 'SEEN', topic: 'Adjectifs', cue: 'Piège : faux ami en い', sentence: 'このへやは （　）。', translation: 'Cette chambre n’est pas propre.', answer: 'きれいじゃないです', options: ['きれいじゃないです', 'きれくないです', 'きれいではない', 'きれくありません'], explain: 'きれい est un adjectif en な (pas en い).' },
+      { id: 'q9', scope: 'SEEN', topic: 'Nombres & Heure', cue: 'Irrégularité des centaines', sentence: '300 は （　）です。', translation: '300 se lit...', answer: 'さんびゃく', options: ['さんびゃく', 'さんひゃく', 'さんぴゃく', 'さんぜん'], explain: '300 = さんびゃく, 600 = ろっぴゃく, 800 = はっぴゃく.' },
+      { id: 'q10', scope: 'SEEN', topic: 'Nombres & Heure', cue: 'Heure irrégulière', sentence: 'いま 4時（　）です。', translation: 'Il est 4 heures.', answer: 'よじ', options: ['よじ', 'よんじ', 'しじ', 'くうじ'], explain: '4h = よじ, 7h = しちじ, 9h = くじ.' },
+      { id: 'q11', scope: 'SEEN', topic: 'Particules', cue: 'Lieu d’action', sentence: '家で 本を （　）。', translation: 'Je lis un livre à la maison.', answer: '読みます（で）', options: ['読みます（で）', 'います（に）', '行きます（に）', '住みます（で）'], explain: 'Action active à un endroit = particule で.' },
+      { id: 'q12', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Existence d’un être vivant', sentence: '公園に 犬が （　）。', translation: 'Il y a un chien dans le parc.', answer: 'います', options: ['います', 'あります', 'します', 'です'], explain: 'います pour les êtres vivants, あります pour les objets.' },
+      { id: 'q13', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Permission polie', sentence: '写真を とって（　）ですか。', translation: 'Puis-je prendre une photo ?', answer: 'もいい', options: ['もいい', 'はいけない', 'ください', 'います'], explain: '〜てもいいです = permission.' },
+      { id: 'q14', scope: 'BONUS', topic: 'Bonus Comparaisons', cue: 'Comparaison', sentence: '電車は バス（　） 速いです。', translation: 'Le train est plus rapide que le bus.', answer: 'より', options: ['より', 'まで', 'から', 'や'], explain: 'Bより introduit le terme comparé.' },
+    ];
+
+    // =========================================================================
+    // STATE, SRS & AUDIO (including sequential dialogue playback)
+    // =========================================================================
+    const STORAGE_KEY = 'grammaire_n5_state_v4';
+    const DEFAULT_STATE = {
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      audioRate: 1.0,
+      modules: {
+        verbs: { attempts: 0, correct: 0 },
+        adj: { attempts: 0, correct: 0 },
+        numbers: { attempts: 0, correct: 0 },
+        particles: { attempts: 0, correct: 0 },
+        qcm: { attempts: 0, correct: 0 },
+      },
+      srs: {},
+    };
+
+    let state = loadState();
+    let scopeFilter = 'ALL';
+    let sessionMode = 'FREE';
+    let activeTab = 'lessons';
+    let verbMode = 'MASU';
+    let numMode = 'KEYBOARD';
+    let sprintCount = 0;
+    let sprintScore = 0;
+    let openLesson = null;
+
+    let currentVerb = null, currentVerbTarget = null, verbAnswered = false;
+    let currentAdj = null, currentAdjTarget = null, adjAnswered = false;
+    let currentNum = null, numAnswered = false;
+    let currentPart = null, partAnswered = false;
+    let currentQcm = null, qcmAnswered = false;
+    let jaVoice = null;
+    let isPlayingDialogue = false;
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!raw || typeof raw !== 'object') return structuredClone(DEFAULT_STATE);
+        return {
+          xp: Number(raw.xp) || 0,
+          streak: Number(raw.streak) || 0,
+          bestStreak: Number(raw.bestStreak) || 0,
+          audioRate: Number(raw.audioRate) === 0.75 ? 0.75 : 1.0,
+          modules: {
+            verbs: { attempts: Number(raw.modules?.verbs?.attempts) || 0, correct: Number(raw.modules?.verbs?.correct) || 0 },
+            adj: { attempts: Number(raw.modules?.adj?.attempts) || 0, correct: Number(raw.modules?.adj?.correct) || 0 },
+            numbers: { attempts: Number(raw.modules?.numbers?.attempts) || 0, correct: Number(raw.modules?.numbers?.correct) || 0 },
+            particles: { attempts: Number(raw.modules?.particles?.attempts) || 0, correct: Number(raw.modules?.particles?.correct) || 0 },
+            qcm: { attempts: Number(raw.modules?.qcm?.attempts) || 0, correct: Number(raw.modules?.qcm?.correct) || 0 },
+          },
+          srs: raw.srs && typeof raw.srs === 'object' ? raw.srs : {},
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.error(e); }
+      renderStats();
+    }
+
+    function updateSrs(itemId, ok) {
+      const entry = state.srs[itemId] || { box: 0, miss: 0 };
+      if (ok) entry.box = Math.min(3, entry.box + 1);
+      else { entry.box = 0; entry.miss += 1; }
+      state.srs[itemId] = entry;
+    }
+
+    function pickSrsWeighted(list) {
+      if (!list.length) return null;
+      const weighted = [];
+      for (const item of list) {
+        const entry = state.srs[item.id] || { box: 0, miss: 0 };
+        const weight = Math.max(1, (4 - entry.box) + Math.min(3, entry.miss));
+        for (let i = 0; i < weight; i++) weighted.push(item);
+      }
+      return weighted[Math.floor(Math.random() * weighted.length)];
+    }
+
+    function recordAnswer(modKey, itemId, ok) {
+      const m = state.modules[modKey];
+      m.attempts += 1;
+      if (ok) {
+        m.correct += 1;
+        state.streak += 1;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+        state.xp += 10;
+      } else {
+        state.streak = 0;
+      }
+      updateSrs(itemId, ok);
+      if (sessionMode === 'SPRINT') {
+        sprintCount += 1;
+        if (ok) sprintScore += 1;
+      }
+      saveState();
+    }
+
+    function normalizeJp(str = '') {
+      return str.normalize('NFKC').replace(/[\s\u3000・、。\.！？!?]/g, '').trim().toLowerCase();
+    }
+
+    function matchesScope(scope) {
+      return scopeFilter === 'ALL' || scope === scopeFilter;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 1800);
+    }
+
+    function detectJaVoice() {
+      if (!('speechSynthesis' in window)) return;
+      jaVoice = window.speechSynthesis.getVoices().find(v => v.lang?.toLowerCase().startsWith('ja')) || null;
+    }
+
+    function speakJP(text, onEnd) {
+      if (!('speechSynthesis' in window) || !text) { if (onEnd) onEnd(); return; }
+      try {
+        const utter = new SpeechSynthesisUtterance(text.split('／')[0].trim());
+        utter.lang = 'ja-JP';
+        utter.rate = state.audioRate;
+        if (jaVoice) utter.voice = jaVoice;
+        if (onEnd) utter.onend = onEnd;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.error(e);
+        if (onEnd) onEnd();
+      }
+    }
+
+    function playSingleLine(text) {
+      if (!('speechSynthesis' in window)) return;
+      isPlayingDialogue = false;
+      window.speechSynthesis.cancel();
+      speakJP(text);
+    }
+
+    function playDialogueSequentially(lines, btnEl) {
+      if (!('speechSynthesis' in window) || !lines.length) return;
+      if (isPlayingDialogue) {
+        isPlayingDialogue = false;
+        window.speechSynthesis.cancel();
+        btnEl.textContent = '▶ Tout écouter';
+        document.querySelectorAll('.dialogue-row').forEach(el => el.classList.remove('border-rose-500', 'bg-rose-500/10'));
+        return;
+      }
+      window.speechSynthesis.cancel();
+      isPlayingDialogue = true;
+      btnEl.textContent = '■ Arrêter';
+      let idx = 0;
+
+      const next = () => {
+        document.querySelectorAll('.dialogue-row').forEach(el => el.classList.remove('border-rose-500', 'bg-rose-500/10'));
+        if (!isPlayingDialogue || idx >= lines.length) {
+          isPlayingDialogue = false;
+          btnEl.textContent = '▶ Tout écouter';
+          return;
+        }
+        const row = document.getElementById(`dlg-row-${idx}`);
+        if (row) row.classList.add('border-rose-500', 'bg-rose-500/10');
+        const line = lines[idx++];
+        speakJP(line.jp, () => setTimeout(next, 350));
+      };
+      next();
+    }
+
+    function speakVerb() { if (currentVerb) playSingleLine(verbMode === 'MASU' ? currentVerb.masu : currentVerb.dictHira); }
+    function speakAdj() { if (currentAdj) playSingleLine(currentAdj.hira.split('／')[0] || currentAdj.base); }
+    function speakNum() { if (currentNum) playSingleLine(currentNum.answers[0]); }
+
+    function renderStats() {
+      const totalItems = VERB_ITEMS.length + ADJ_ITEMS.length + NUM_ITEMS.length + PARTICLE_ITEMS.length + QCM_ITEMS.length;
+      const mastered = Object.values(state.srs).filter(x => x.box >= 2).length;
+      const pct = Math.min(100, Math.round((mastered / totalItems) * 100));
+      document.getElementById('header-subtitle').textContent = `Score ${state.xp} · Maîtrise ${pct}%`;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-mastery').textContent = `Maîtrise SRS : ${pct}%`;
+      document.getElementById('bar-mastery').style.width = `${pct}%`;
+    }
+
+    function checkSprintComplete() {
+      if (sessionMode === 'SPRINT' && sprintCount >= 10) {
+        document.querySelectorAll('.app-tab').forEach(s => s.classList.add('hidden'));
+        document.getElementById('sprint-summary').classList.remove('hidden');
+        document.getElementById('sprint-result-text').textContent = `Score : ${sprintScore} / 10 (${sprintScore * 10}%)`;
+        return true;
+      }
+      document.getElementById('sprint-summary').classList.add('hidden');
+      return false;
+    }
+
+    function updateSprintBadge(elId) {
+      const el = document.getElementById(elId);
+      if (sessionMode === 'SPRINT') {
+        el.textContent = `${Math.min(10, sprintCount + 1)} / 10`;
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function switchTab(tab) {
+      if ('speechSynthesis' in window) {
+        isPlayingDialogue = false;
+        window.speechSynthesis.cancel();
+      }
+      activeTab = tab;
+      document.getElementById('sprint-summary').classList.add('hidden');
+      document.querySelectorAll('.app-tab').forEach(sec => sec.classList.toggle('hidden', sec.id !== `tab-${tab}`));
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('text-rose-400', active);
+        btn.classList.toggle('text-zinc-400', !active);
+      });
+
+      if (tab === 'lessons' && !openLesson) renderLessonsGrid();
+      if (tab === 'verbs') nextVerbDrill();
+      if (tab === 'adj') nextAdjDrill();
+      if (tab === 'numbers') nextNumDrill();
+      if (tab === 'particles') nextPartDrill();
+      if (tab === 'qcm') nextQcmDrill();
+    }
+
+    function setScope(next) {
+      scopeFilter = next;
+      document.querySelectorAll('.scope-btn').forEach(btn => {
+        btn.className = btn.dataset.scope === next
+          ? 'scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500 text-white transition-colors'
+          : 'scope-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-colors';
+      });
+      openLesson = null;
+      document.getElementById('lesson-reader').classList.add('hidden');
+      document.getElementById('lessons-grid').classList.remove('hidden');
+      renderLessonsGrid();
+      if (activeTab === 'verbs') nextVerbDrill();
+      if (activeTab === 'adj') nextAdjDrill();
+      if (activeTab === 'particles') nextPartDrill();
+      if (activeTab === 'qcm') nextQcmDrill();
+    }
+
+    function setMode(next) {
+      sessionMode = next;
+      sprintCount = 0;
+      sprintScore = 0;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.className = btn.dataset.mode === next
+          ? 'mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-white transition-colors'
+          : 'mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-colors';
+      });
+      document.getElementById('sprint-summary').classList.add('hidden');
+      if (activeTab !== 'lessons') switchTab(activeTab);
+    }
+
+    // =========================================================================
+    // TAB 1: COURS (Grid + Memo Reader + Sequential Audio Mini-Dialogue)
+    // =========================================================================
+    function renderLessonsGrid() {
+      const grid = document.getElementById('lessons-grid');
+      const items = LESSONS.filter(l => matchesScope(l.scope));
+      grid.innerHTML = '';
+
+      items.forEach(lesson => {
+        const badge = lesson.scope === 'BONUS'
+          ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Bonus N5</span>'
+          : '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Déjà vu</span>';
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'tap-scale text-left bg-zinc-900/90 hover:bg-zinc-900 border border-zinc-800 hover:border-rose-500/40 rounded-2xl p-4 flex flex-col justify-between gap-2.5 transition-colors';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="text-xl">${lesson.icon}</span>
+            ${badge}
+          </div>
+          <div class="space-y-1">
+            <div class="text-[10px] uppercase tracking-wider text-zinc-500">${lesson.topic}</div>
+            <h2 class="text-sm font-bold text-white leading-snug">${lesson.title}</h2>
+            <p class="text-xs text-zinc-400 leading-relaxed">${lesson.short}</p>
+          </div>
+          <div class="text-[11px] font-semibold text-rose-400">Ouvrir le mémo + dialogue →</div>
+        `;
+        card.addEventListener('click', () => openLessonSheet(lesson));
+        grid.appendChild(card);
+      });
+    }
+
+    function openLessonSheet(lesson) {
+      openLesson = lesson;
+      isPlayingDialogue = false;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('lessons-grid').classList.add('hidden');
+      document.getElementById('lesson-reader').classList.remove('hidden');
+
+      const badge = lesson.scope === 'BONUS'
+        ? '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Bonus N5</span>'
+        : '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Déjà vu</span>';
+
+      const sectionsHtml = lesson.sections.map(sec => {
+        const tableHtml = sec.table ? `
+          <div class="overflow-x-auto bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2">
+            <table class="w-full text-xs text-left border-collapse">
+              ${sec.table.map((r, i) => `
+                <tr class="${i === 0 ? 'text-zinc-400 font-semibold border-b border-zinc-800' : 'text-zinc-200 border-b border-zinc-800/60 last:border-none'}">
+                  ${r.map(c => `<td class="py-1.5 pr-2 font-jp align-top">${c}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </table>
+          </div>` : '';
+        return `
+          <section class="space-y-2.5">
+            <h3 class="text-sm font-bold text-rose-300">${sec.heading}</h3>
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">${sec.body}</p>
+            ${tableHtml}
+          </section>
+        `;
+      }).join('');
+
+      const contrastsHtml = (lesson.contrasts || []).map(c => `
+        <div class="bg-zinc-950/90 border border-amber-500/20 rounded-xl p-2.5 space-y-1 text-xs">
+          <div class="font-jp text-emerald-300 font-semibold">✓ ${c.ok}</div>
+          <div class="font-jp text-rose-300/90">× ${c.bad}</div>
+          <div class="text-[11px] text-zinc-400">${c.why}</div>
+        </div>
+      `).join('');
+
+      const dialogueHtml = lesson.dialogue.map((line, i) => `
+        <div id="dlg-row-${i}" class="dialogue-row flex items-start justify-between gap-2.5 bg-zinc-950 border border-zinc-800 rounded-2xl px-3.5 py-2.5 transition-colors">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <span class="w-6 h-6 rounded-full ${line.who === 'A' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'} flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">${line.who}</span>
+            <div class="min-w-0">
+              <div class="font-jp text-sm font-bold text-white leading-snug">${line.jp}</div>
+              <div class="text-xs text-zinc-400 mt-0.5">${line.fr}</div>
+            </div>
+          </div>
+          <button type="button" data-say="${line.jp.replace(/"/g, '&quot;')}" class="say-btn tap-scale w-8 h-8 rounded-full bg-zinc-800 border border-zinc-700 hover:border-rose-500/50 flex items-center justify-center text-xs shrink-0" title="Écouter cette réplique">▶</button>
+        </div>
+      `).join('');
+
+      const article = document.getElementById('lesson-reader-content');
+      article.innerHTML = `
+        <div class="space-y-2 border-b border-zinc-800 pb-4">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">${lesson.icon}</span>
+            ${badge}
+            <span class="text-xs text-zinc-400">${lesson.topic}</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-white">${lesson.title}</h2>
+        </div>
+
+        <section class="bg-zinc-950/80 border border-zinc-800 rounded-2xl p-3.5 space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-rose-400">L’essentiel &amp; la logique</div>
+          <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${lesson.summary}</p>
+        </section>
+
+        <div class="space-y-5">${sectionsHtml}</div>
+
+        <section class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3.5 space-y-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Pièges &amp; contrastes ✓ / ×</div>
+          <div class="space-y-2">${contrastsHtml}</div>
+        </section>
+
+        <section class="space-y-2.5 pt-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-white">Mini-dialogue audio</h3>
+            <button id="btn-play-dialogue" type="button" class="tap-scale px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold">
+              ▶ Tout écouter
+            </button>
+          </div>
+          <div class="space-y-2">${dialogueHtml}</div>
+        </section>
+      `;
+
+      article.querySelectorAll('.say-btn').forEach(btn => {
+        btn.addEventListener('click', () => playSingleLine(btn.dataset.say));
+      });
+      document.getElementById('btn-play-dialogue').addEventListener('click', (e) => {
+        playDialogueSequentially(lesson.dialogue, e.currentTarget);
+      });
+
+      document.getElementById('btn-reader-test').onclick = () => {
+        if (lesson.drillTab === 'qcm' && lesson.drillTopic) {
+          const sel = document.getElementById('qcm-topic-filter');
+          sel.value = [...sel.options].some(o => o.value === lesson.drillTopic) ? lesson.drillTopic : 'ALL';
+        }
+        switchTab(lesson.drillTab);
+      };
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // TAB 2: VERBES
+    // =========================================================================
+    function setVerbMode(mode) {
+      verbMode = mode;
+      document.querySelectorAll('.vmode-btn').forEach(btn => {
+        if (btn.dataset.vmode === 'MASU') {
+          btn.className = btn.dataset.vmode === mode
+            ? 'vmode-btn flex-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold bg-rose-500 text-white transition-colors'
+            : 'vmode-btn flex-1 py-2 px-2 rounded-xl text-[11px] sm:text-xs font-semibold text-zinc-400 hover:text-white transition-colors';
+        } else {
+          btn.className = btn.dataset.vmode === mode
+            ? 'vmode-btn py-2 px-2.5 rounded-xl text-[10px] sm:text-[11px] font-bold bg-rose-500 text-white transition-colors shrink-0'
+            : 'vmode-btn py-2 px-2.5 rounded-xl text-[10px] sm:text-[11px] font-medium text-zinc-400 hover:text-white transition-colors shrink-0';
+        }
+      });
+      nextVerbDrill();
+    }
+
+    function nextVerbDrill() {
+      if (checkSprintComplete()) return;
+      const pool = VERB_ITEMS.filter(v => matchesScope(v.scope));
+      currentVerb = pickSrsWeighted(pool.length ? pool : VERB_ITEMS);
+      verbAnswered = false;
+
+      const banner = document.getElementById('verb-instruction-banner');
+      if (verbMode === 'MASU') {
+        currentVerbTarget = VERB_TARGETS_MASU[Math.floor(Math.random() * VERB_TARGETS_MASU.length)];
+        document.getElementById('verb-prompt-sub').textContent = 'Verbe de départ (〜ます)';
+        document.getElementById('verb-base').textContent = currentVerb.masu;
+        document.getElementById('verb-reading').textContent = `${currentVerb.masuKanji} · ${currentVerb.fr}`;
+        banner.className = currentVerbTarget.bannerClass;
+      } else {
+        currentVerbTarget = { key: 'masu', label: 'CONSIGNE : FORME POLIE', rule: currentVerb.note };
+        document.getElementById('verb-prompt-sub').textContent = 'Forme dictionnaire';
+        document.getElementById('verb-base').textContent = currentVerb.dictHira;
+        document.getElementById('verb-reading').textContent = `${currentVerb.dict} · ${currentVerb.fr}`;
+        banner.className = 'rounded-2xl border-2 px-4 py-3 text-center bg-indigo-500/15 border-indigo-500/60 transition-colors';
+      }
+
+      const sb = document.getElementById('verb-scope-badge');
+      sb.textContent = currentVerb.scope === 'BONUS' ? 'Bonus N5' : 'Déjà vu';
+      sb.className = currentVerb.scope === 'BONUS'
+        ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30'
+        : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+
+      document.getElementById('verb-group-badge').textContent = currentVerb.group;
+      document.getElementById('verb-target-label').textContent = currentVerbTarget.label;
+      document.getElementById('verb-input').value = '';
+      document.getElementById('btn-verb-submit').textContent = 'Valider';
+      document.getElementById('verb-hint-box').classList.add('hidden');
+      document.getElementById('verb-feedback').classList.add('hidden');
+      updateSprintBadge('verb-sprint-badge');
+    }
+
+    function submitVerbDrill(e) {
+      e.preventDefault();
+      if (verbAnswered) { nextVerbDrill(); return; }
+      const rawInput = document.getElementById('verb-input').value.trim();
+      const val = normalizeJp(rawInput);
+      if (!val) return showToast('Tape la conjugaison au clavier.');
+
+      const expected = currentVerb.forms[currentVerbTarget.key];
+      const ok = expected.some(a => normalizeJp(a) === val);
+      verbAnswered = true;
+      recordAnswer('verbs', currentVerb.id, ok);
+      document.getElementById('btn-verb-submit').textContent = 'Suivant →';
+
+      const fb = document.getElementById('verb-feedback');
+      fb.classList.remove('hidden');
+      if (ok) {
+        fb.className = 'bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3.5 space-y-1 text-xs';
+        fb.innerHTML = `<div class="font-bold text-emerald-400">Exact ! (+10 XP)</div>
+                        <div class="font-jp text-emerald-200">Bonne réponse : ${expected.join(' / ')}</div>
+                        <div class="text-zinc-400">${currentVerbTarget.rule}</div>`;
+      } else {
+        const safeRaw = rawInput.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        fb.className = 'bg-rose-500/10 border border-rose-500/30 rounded-xl p-3.5 space-y-1.5 text-xs';
+        fb.innerHTML = `<div class="font-bold text-rose-400">À revoir</div>
+                        <div class="font-jp text-rose-300">Ta réponse : <strong>${safeRaw}</strong></div>
+                        <div class="font-jp text-emerald-300">Bonne réponse : <strong>${expected.join(' / ')}</strong></div>
+                        <div class="text-zinc-400">${currentVerbTarget.rule}</div>`;
+      }
+    }
+
+    // =========================================================================
+    // TAB 3: ADJECTIVES (Négatif / Passé / Passé négatif)
+    // =========================================================================
+    function nextAdjDrill() {
+      if (checkSprintComplete()) return;
+      const trapsOnly = document.getElementById('adj-traps-only').checked;
+      let pool = ADJ_ITEMS.filter(a => matchesScope(a.scope));
+      if (trapsOnly) pool = pool.filter(a => a.trap);
+      if (!pool.length) pool = ADJ_ITEMS;
+
+      currentAdj = pickSrsWeighted(pool);
+      currentAdjTarget = ADJ_TARGETS[Math.floor(Math.random() * ADJ_TARGETS.length)];
+      adjAnswered = false;
+
+      const sb = document.getElementById('adj-scope-badge');
+      sb.textContent = currentAdj.scope === 'BONUS' ? 'Bonus N5' : 'Déjà vu';
+      sb.className = currentAdj.scope === 'BONUS'
+        ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30'
+        : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+
+      document.getElementById('adj-type-badge').textContent = `Adj. ${currentAdj.type}`;
+      document.getElementById('adj-base').textContent = currentAdj.base;
+      document.getElementById('adj-reading').textContent = `${currentAdj.hira} · ${currentAdj.fr}`;
+      document.getElementById('adj-instruction-banner').className = currentAdjTarget.bannerClass;
+      document.getElementById('adj-target-label').textContent = currentAdjTarget.label;
+
+      document.getElementById('adj-input').value = '';
+      document.getElementById('btn-adj-submit').textContent = 'Valider';
+      document.getElementById('adj-hint-box').classList.add('hidden');
+      document.getElementById('adj-feedback').classList.add('hidden');
+      updateSprintBadge('adj-sprint-badge');
+    }
+
+    function submitAdjDrill(e) {
+      e.preventDefault();
+      if (adjAnswered) { nextAdjDrill(); return; }
+      const rawInput = document.getElementById('adj-input').value.trim();
+      const val = normalizeJp(rawInput);
+      if (!val) return showToast('Tape la forme conjuguée.');
+
+      const expected = currentAdj.forms[currentAdjTarget.key];
+      const ok = expected.some(a => normalizeJp(a) === val);
+      adjAnswered = true;
+      recordAnswer('adj', currentAdj.id, ok);
+      document.getElementById('btn-adj-submit').textContent = 'Suivant →';
+
+      const fb = document.getElementById('adj-feedback');
+      fb.classList.remove('hidden');
+      if (ok) {
+        fb.className = 'bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3.5 space-y-1 text-xs';
+        fb.innerHTML = `<div class="font-bold text-emerald-400">Exact ! (+10 XP)</div>
+                        <div class="font-jp text-emerald-200">Exemples valides : ${expected.slice(0, 3).join(' / ')}</div>
+                        <div class="text-zinc-400">${currentAdjTarget.rule}</div>`;
+      } else {
+        const safeRaw = rawInput.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        fb.className = 'bg-rose-500/10 border border-rose-500/30 rounded-xl p-3.5 space-y-1.5 text-xs';
+        fb.innerHTML = `<div class="font-bold text-rose-400">À revoir</div>
+                        <div class="font-jp text-rose-300">Ta réponse : <strong>${safeRaw}</strong></div>
+                        <div class="font-jp text-emerald-300">Bonne réponse : <strong>${expected.slice(0, 3).join(' / ')}</strong></div>
+                        <div class="text-zinc-400">Adj. ${currentAdj.type} — ${currentAdjTarget.rule}</div>`;
+      }
+    }
+
+    // =========================================================================
+    // TAB 4: NOMBRES & HEURE
+    // =========================================================================
+    function setNumMode(mode) {
+      numMode = mode;
+      document.querySelectorAll('.nmode-btn').forEach(btn => {
+        btn.className = btn.dataset.nmode === mode
+          ? 'nmode-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold bg-rose-500 text-white transition-colors'
+          : 'nmode-btn flex-1 py-2 px-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-colors';
+      });
+      nextNumDrill();
+    }
+
+    function nextNumDrill() {
+      if (checkSprintComplete()) return;
+      currentNum = pickSrsWeighted(NUM_ITEMS);
+      numAnswered = false;
+
+      document.getElementById('num-type-badge').textContent = currentNum.type;
+      document.getElementById('num-trap-badge').classList.toggle('hidden', !currentNum.trap);
+      document.getElementById('num-prompt').textContent = currentNum.prompt;
+      document.getElementById('num-sub').textContent = numMode === 'KEYBOARD' ? 'Écris la lecture en hiragana' : 'Choisis la bonne lecture';
+      document.getElementById('num-feedback').classList.add('hidden');
+      document.getElementById('btn-num-next').classList.add('hidden');
+      updateSprintBadge('num-sprint-badge');
+
+      const form = document.getElementById('num-form');
+      const opts = document.getElementById('num-qcm-options');
+      const enterHint = document.getElementById('num-enter-hint');
+
+      if (numMode === 'KEYBOARD') {
+        form.classList.remove('hidden');
+        opts.classList.add('hidden');
+        enterHint.classList.remove('hidden');
+        document.getElementById('num-input').value = '';
+        document.getElementById('btn-num-submit').textContent = 'Valider';
+      } else {
+        form.classList.add('hidden');
+        opts.classList.remove('hidden');
+        enterHint.classList.add('hidden');
+        opts.innerHTML = '';
+        currentNum.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'num-opt tap-scale w-full text-left py-3 px-4 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-600 text-sm font-jp font-semibold text-zinc-100 transition-colors';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => answerNumQcm(opt, btn));
+          opts.appendChild(btn);
+        });
+      }
+    }
+
+    function submitNumKeyboard(e) {
+      e.preventDefault();
+      if (numAnswered) { nextNumDrill(); return; }
+      const rawInput = document.getElementById('num-input').value.trim();
+      const val = normalizeJp(rawInput);
+      if (!val) return showToast('Tape la lecture en hiragana.');
+
+      const ok = currentNum.answers.some(a => normalizeJp(a) === val);
+      numAnswered = true;
+      recordAnswer('numbers', currentNum.id, ok);
+      document.getElementById('btn-num-submit').textContent = 'Suivant →';
+
+      const fb = document.getElementById('num-feedback');
+      fb.classList.remove('hidden');
+      if (ok) {
+        fb.className = 'bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3.5 space-y-1 text-xs';
+        fb.innerHTML = `<div class="font-bold text-emerald-400">Exact ! (+10 XP)</div>
+                        <div class="font-jp text-emerald-200">${currentNum.answers.join(' / ')}</div>
+                        <div class="text-zinc-400">${currentNum.note}</div>`;
+      } else {
+        const safeRaw = rawInput.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        fb.className = 'bg-rose-500/10 border border-rose-500/30 rounded-xl p-3.5 space-y-1.5 text-xs';
+        fb.innerHTML = `<div class="font-bold text-rose-400">À revoir</div>
+                        <div class="font-jp text-rose-300">Ta réponse : <strong>${safeRaw}</strong></div>
+                        <div class="font-jp text-emerald-300">Bonne réponse : <strong>${currentNum.answers.join(' / ')}</strong></div>
+                        <div class="text-zinc-400">${currentNum.note}</div>`;
+      }
+    }
+
+    function answerNumQcm(chosen, chosenBtn) {
+      if (numAnswered || !currentNum) return;
+      numAnswered = true;
+      const ok = currentNum.answers.includes(chosen);
+      recordAnswer('numbers', currentNum.id, ok);
+
+      document.querySelectorAll('.num-opt').forEach(btn => {
+        btn.disabled = true;
+        if (currentNum.answers.includes(btn.textContent)) {
+          btn.className = 'num-opt w-full text-left py-3 px-4 rounded-xl bg-emerald-500/15 border border-emerald-500/50 text-sm font-jp font-bold text-emerald-200';
+        } else if (btn === chosenBtn && !ok) {
+          btn.className = 'num-opt w-full text-left py-3 px-4 rounded-xl bg-rose-500/15 border border-rose-500/50 text-sm font-jp font-semibold text-rose-200';
+        }
+      });
+
+      const fb = document.getElementById('num-feedback');
+      fb.classList.remove('hidden');
+      fb.className = ok
+        ? 'bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 text-xs text-emerald-200'
+        : 'bg-rose-500/10 border border-rose-500/30 rounded-xl p-3 text-xs text-rose-200';
+      fb.innerHTML = `<strong>${ok ? 'Exact !' : `Réponse : ${currentNum.answers.join(' / ')}`}</strong> — ${currentNum.note}`;
+      document.getElementById('btn-num-next').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // TAB 5: PARTICULES
+    // =========================================================================
+    function nextPartDrill() {
+      if (checkSprintComplete()) return;
+      const pool = PARTICLE_ITEMS.filter(p => matchesScope(p.scope));
+      currentPart = pickSrsWeighted(pool.length ? pool : PARTICLE_ITEMS);
+      partAnswered = false;
+
+      const sb = document.getElementById('part-scope-badge');
+      sb.textContent = currentPart.scope === 'BONUS' ? 'Bonus N5' : 'Déjà vu';
+      sb.className = currentPart.scope === 'BONUS'
+        ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30'
+        : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+
+      document.getElementById('part-topic-badge').textContent = currentPart.topic;
+      document.getElementById('part-cue').textContent = currentPart.cue;
+      document.getElementById('part-sentence').textContent = currentPart.sentence;
+      document.getElementById('part-translation').textContent = currentPart.translation;
+      document.getElementById('part-feedback').textContent = 'Choisis la bonne particule.';
+      document.getElementById('part-feedback').className = 'text-xs text-zinc-400 leading-snug';
+      document.getElementById('btn-part-next').classList.add('hidden');
+      updateSprintBadge('part-sprint-badge');
+
+      const wrap = document.getElementById('part-options');
+      wrap.innerHTML = '';
+      currentPart.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'part-opt tap-scale w-full text-center py-3 px-4 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-600 text-sm font-jp font-bold text-zinc-100 transition-colors';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => answerPart(opt, btn));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function answerPart(chosen, chosenBtn) {
+      if (partAnswered || !currentPart) return;
+      partAnswered = true;
+      const ok = chosen === currentPart.answer;
+      recordAnswer('particles', currentPart.id, ok);
+
+      document.querySelectorAll('.part-opt').forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === currentPart.answer) {
+          btn.className = 'part-opt w-full text-center py-3 px-4 rounded-xl bg-emerald-500/15 border border-emerald-500/50 text-sm font-jp font-bold text-emerald-200';
+        } else if (btn === chosenBtn && !ok) {
+          btn.className = 'part-opt w-full text-center py-3 px-4 rounded-xl bg-rose-500/15 border border-rose-500/50 text-sm font-jp font-bold text-rose-200';
+        }
+      });
+
+      const fb = document.getElementById('part-feedback');
+      fb.textContent = ok ? `Exact ! ${currentPart.explain}` : `Réponse : ${currentPart.answer} — ${currentPart.explain}`;
+      fb.className = ok ? 'text-xs font-semibold text-emerald-300 leading-snug' : 'text-xs font-semibold text-rose-300 leading-snug';
+      document.getElementById('btn-part-next').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // TAB 6: QCM (All-in-one mix)
+    // =========================================================================
+    function populateQcmTopics() {
+      const sel = document.getElementById('qcm-topic-filter');
+      [...new Set(QCM_ITEMS.map(q => q.topic))].forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        sel.appendChild(opt);
+      });
+    }
+
+    function nextQcmDrill() {
+      if (checkSprintComplete()) return;
+      const topic = document.getElementById('qcm-topic-filter').value;
+      let pool = QCM_ITEMS.filter(q => matchesScope(q.scope));
+      if (topic !== 'ALL') pool = pool.filter(q => q.topic === topic);
+      if (!pool.length) pool = QCM_ITEMS;
+
+      currentQcm = pickSrsWeighted(pool);
+      qcmAnswered = false;
+
+      const sb = document.getElementById('qcm-scope-badge');
+      sb.textContent = currentQcm.scope === 'BONUS' ? 'Bonus N5' : 'Déjà vu';
+      sb.className = currentQcm.scope === 'BONUS'
+        ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30'
+        : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+
+      document.getElementById('qcm-topic-badge').textContent = currentQcm.topic;
+      document.getElementById('qcm-cue').textContent = currentQcm.cue;
+      document.getElementById('qcm-sentence').textContent = currentQcm.sentence;
+      document.getElementById('qcm-translation').textContent = currentQcm.translation;
+      document.getElementById('qcm-feedback').textContent = 'Choisis la bonne réponse.';
+      document.getElementById('qcm-feedback').className = 'text-xs text-zinc-400 leading-snug';
+      document.getElementById('btn-qcm-next').classList.add('hidden');
+      updateSprintBadge('qcm-sprint-badge');
+
+      const wrap = document.getElementById('qcm-options');
+      wrap.innerHTML = '';
+      currentQcm.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qcm-opt tap-scale w-full text-left py-3 px-4 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-600 text-sm font-jp font-semibold text-zinc-100 transition-colors';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => answerQcm(opt, btn));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function answerQcm(chosen, chosenBtn) {
+      if (qcmAnswered || !currentQcm) return;
+      qcmAnswered = true;
+      const ok = chosen === currentQcm.answer;
+      recordAnswer('qcm', currentQcm.id, ok);
+
+      document.querySelectorAll('.qcm-opt').forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === currentQcm.answer) {
+          btn.className = 'qcm-opt w-full text-left py-3 px-4 rounded-xl bg-emerald-500/15 border border-emerald-500/50 text-sm font-jp font-bold text-emerald-200';
+        } else if (btn === chosenBtn && !ok) {
+          btn.className = 'qcm-opt w-full text-left py-3 px-4 rounded-xl bg-rose-500/15 border border-rose-500/50 text-sm font-jp font-semibold text-rose-200';
+        }
+      });
+
+      const fb = document.getElementById('qcm-feedback');
+      fb.textContent = ok ? `Exact ! ${currentQcm.explain}` : `Réponse : ${currentQcm.answer} — ${currentQcm.explain}`;
+      fb.className = ok ? 'text-xs font-semibold text-emerald-300 leading-snug' : 'text-xs font-semibold text-rose-300 leading-snug';
+      document.getElementById('btn-qcm-next').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // SYNC MODAL
+    // =========================================================================
+    function openSyncModal() {
+      const mods = Object.values(state.modules);
+      const att = mods.reduce((a, m) => a + m.attempts, 0);
+      const ok = mods.reduce((a, m) => a + m.correct, 0);
+      document.getElementById('sync-xp').textContent = state.xp;
+      document.getElementById('sync-accuracy').textContent = `${att ? Math.round((ok / att) * 100) : 0}%`;
+      document.getElementById('sync-streak').textContent = state.bestStreak;
+
+      const labels = {
+        verbs: 'Verbes (Clavier)',
+        adj: 'Adjectifs (Clavier)',
+        numbers: 'Nombres & Heure',
+        particles: 'Particules',
+        qcm: 'QCM (Mix)',
+      };
+      document.getElementById('sync-modules').innerHTML = Object.entries(state.modules)
+        .map(([k, v]) => `<div class="flex items-center justify-between bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2">
+          <span class="text-zinc-300">${labels[k]}</span>
+          <span class="font-semibold text-white">${v.correct}/${v.attempts} (${v.attempts ? Math.round((v.correct / v.attempts) * 100) : 0}%)</span>
+        </div>`).join('');
+
+      document.getElementById('sync-textarea').value = JSON.stringify(state);
+      document.getElementById('sync-modal').classList.remove('hidden');
+    }
+
+    function closeSyncModal() { document.getElementById('sync-modal').classList.add('hidden'); }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      populateQcmTopics();
+      renderStats();
+      renderLessonsGrid();
+
+      detectJaVoice();
+      if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = detectJaVoice;
+      }
+
+      const speedBtn = document.getElementById('audio-speed-btn');
+      speedBtn.textContent = state.audioRate < 1 ? '0.75x' : '1.0x';
+      speedBtn.addEventListener('click', () => {
+        state.audioRate = state.audioRate < 1 ? 1.0 : 0.75;
+        speedBtn.textContent = state.audioRate < 1 ? '0.75x' : '1.0x';
+        saveState();
+        showToast(`Vitesse audio : ${state.audioRate}x`);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.querySelectorAll('.scope-btn').forEach(btn => btn.addEventListener('click', () => setScope(btn.dataset.scope)));
+      document.querySelectorAll('.mode-btn').forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
+      document.querySelectorAll('.vmode-btn').forEach(btn => btn.addEventListener('click', () => setVerbMode(btn.dataset.vmode)));
+      document.querySelectorAll('.nmode-btn').forEach(btn => btn.addEventListener('click', () => setNumMode(btn.dataset.nmode)));
+
+      document.getElementById('btn-back-lessons').addEventListener('click', () => {
+        isPlayingDialogue = false;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        openLesson = null;
+        document.getElementById('lesson-reader').classList.add('hidden');
+        document.getElementById('lessons-grid').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-sprint-restart').addEventListener('click', () => setMode('SPRINT'));
+      document.getElementById('btn-sprint-free').addEventListener('click', () => setMode('FREE'));
+
+      document.getElementById('verb-form').addEventListener('submit', submitVerbDrill);
+      document.getElementById('btn-verb-hint').addEventListener('click', () => {
+        if (!currentVerb || !currentVerbTarget) return;
+        const box = document.getElementById('verb-hint-box');
+        box.textContent = `${currentVerb.group} · ${currentVerbTarget.rule}`;
+        box.classList.remove('hidden');
+      });
+
+      document.getElementById('adj-form').addEventListener('submit', submitAdjDrill);
+      document.getElementById('adj-traps-only').addEventListener('change', nextAdjDrill);
+      document.getElementById('btn-adj-hint').addEventListener('click', () => {
+        if (!currentAdj || !currentAdjTarget) return;
+        const box = document.getElementById('adj-hint-box');
+        box.textContent = `Catégorie : ${currentAdj.type} · ${currentAdjTarget.rule}`;
+        box.classList.remove('hidden');
+      });
+
+      document.getElementById('num-form').addEventListener('submit', submitNumKeyboard);
+      document.getElementById('btn-num-next').addEventListener('click', nextNumDrill);
+
+      document.getElementById('btn-part-next').addEventListener('click', nextPartDrill);
+      document.getElementById('qcm-topic-filter').addEventListener('change', nextQcmDrill);
+      document.getElementById('btn-qcm-next').addEventListener('click', nextQcmDrill);
+
+      document.getElementById('btn-open-sync').addEventListener('click', openSyncModal);
+      document.getElementById('btn-close-sync').addEventListener('click', closeSyncModal);
+      document.getElementById('btn-export-copy').addEventListener('click', () => {
+        const ta = document.getElementById('sync-textarea');
+        ta.value = JSON.stringify(state);
+        ta.select();
+        ta.setSelectionRange(0, 999999);
+        document.execCommand('copy');
+        showToast('JSON copié !');
+      });
+      document.getElementById('btn-import-apply').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(document.getElementById('sync-textarea').value.trim());
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid');
+          state = {
+            xp: Number(parsed.xp) || 0,
+            streak: Number(parsed.streak) || 0,
+            bestStreak: Number(parsed.bestStreak) || 0,
+            audioRate: Number(parsed.audioRate) === 0.75 ? 0.75 : 1.0,
+            modules: {
+              verbs: { attempts: Number(parsed.modules?.verbs?.attempts) || 0, correct: Number(parsed.modules?.verbs?.correct) || 0 },
+              adj: { attempts: Number(parsed.modules?.adj?.attempts) || 0, correct: Number(parsed.modules?.adj?.correct) || 0 },
+              numbers: { attempts: Number(parsed.modules?.numbers?.attempts) || 0, correct: Number(parsed.modules?.numbers?.correct) || 0 },
+              particles: { attempts: Number(parsed.modules?.particles?.attempts) || 0, correct: Number(parsed.modules?.particles?.correct) || 0 },
+              qcm: { attempts: Number(parsed.modules?.qcm?.attempts) || 0, correct: Number(parsed.modules?.qcm?.correct) || 0 },
+            },
+            srs: parsed.srs && typeof parsed.srs === 'object' ? parsed.srs : {},
+          };
+          saveState();
+          openSyncModal();
+          showToast('Progression importée !');
+        } catch {
+          showToast('JSON invalide.');
+        }
+      });
+      document.getElementById('btn-reset-progress').addEventListener('click', () => {
+        state = structuredClone(DEFAULT_STATE);
+        saveState();
+        openSyncModal();
+        showToast('Progression réinitialisée.');
+      });
+    });
+  </script>
+</body>
+</html>
