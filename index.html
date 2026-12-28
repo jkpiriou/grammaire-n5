@@ -280,13 +280,18 @@
           <div class="flex items-center gap-2">
             <span id="part-scope-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Déjà vu</span>
             <span id="part-topic-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">に / で</span>
+            <span id="part-gen-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Infini ∞</span>
           </div>
-          <span id="part-sprint-badge" class="hidden text-[11px] font-bold text-rose-400">1 / 10</span>
+          <div class="flex items-center gap-2">
+            <button id="btn-part-kana" type="button" class="hidden tap-scale px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-700 hover:border-rose-500/50 text-xs font-jp font-bold text-zinc-200 transition-colors" title="Afficher la lecture en hiragana">あ</button>
+            <span id="part-sprint-badge" class="hidden text-[11px] font-bold text-rose-400">1 / 10</span>
+          </div>
         </div>
 
         <div class="space-y-2 text-center py-2">
           <div id="part-cue" class="inline-block text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full">Contexte</div>
           <div id="part-sentence" class="font-jp text-xl sm:text-2xl font-bold text-white leading-relaxed pt-1">学校（ ） 行きます。</div>
+          <div id="part-kana" class="hidden font-jp text-sm text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-1.5 inline-block"></div>
           <div id="part-translation" class="text-xs text-zinc-400">Traduction</div>
         </div>
 
@@ -306,8 +311,10 @@
           <div class="flex items-center gap-2">
             <span id="qcm-scope-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Déjà vu</span>
             <span id="qcm-topic-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">Mix N5</span>
+            <span id="qcm-gen-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Infini ∞</span>
           </div>
           <div class="flex items-center gap-2">
+            <button id="btn-qcm-kana" type="button" class="hidden tap-scale px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-700 hover:border-rose-500/50 text-xs font-jp font-bold text-zinc-200 transition-colors" title="Afficher la lecture en hiragana">あ</button>
             <span id="qcm-sprint-badge" class="hidden text-[11px] font-bold text-rose-400">1 / 10</span>
             <select id="qcm-topic-filter" class="bg-zinc-950 border border-zinc-700 rounded-xl px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-rose-500">
               <option value="ALL">Tout mélangé</option>
@@ -318,6 +325,7 @@
         <div class="space-y-2 text-center py-2">
           <div id="qcm-cue" class="inline-block text-xs font-medium text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full">Contexte</div>
           <div id="qcm-sentence" class="font-jp text-xl sm:text-2xl font-bold text-white leading-relaxed pt-1">（ ）は わたしの 本です。</div>
+          <div id="qcm-kana" class="hidden font-jp text-sm text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-1.5 inline-block"></div>
           <div id="qcm-translation" class="text-xs text-zinc-400">Traduction</div>
         </div>
 
@@ -394,6 +402,11 @@
   </div>
 
   <script>
+    // =========================================================================
+    // UTILITAIRE KANJI
+    // =========================================================================
+    const hasKanji = (s = '') => /[\u4E00-\u9FAF]/.test(s);
+
     // =========================================================================
     // DATA: 12 LESSON MEMOS (Identiques à ta version)
     // =========================================================================
@@ -575,44 +588,89 @@
     ];
 
     // =========================================================================
-    // DATA: VERBS (35 verbes N5 = 105 exercices)
+    // DATA: VERBS (77 verbes extraits du PDF = 231 exercices)
     // =========================================================================
     const VERB_ITEMS = [
-      { id: 'v1', dict: '食べる', dictHira: 'たべる', masu: 'たべます', masuKanji: '食べます', fr: 'manger', group: 'Ichidan (G1)', scope: 'SEEN', note: 'Ichidan (-eru) : retirer る + ます.' },
-      { id: 'v2', dict: '見る', dictHira: 'みる', masu: 'みます', masuKanji: '見ます', fr: 'regarder', group: 'Ichidan (G1)', scope: 'SEEN', note: 'Ichidan (-iru) : retirer る + ます.' },
-      { id: 'v3', dict: '起きる', dictHira: 'おきる', masu: 'おきます', masuKanji: '起きます', fr: 'se lever', group: 'Ichidan (G1)', scope: 'SEEN', note: 'Ichidan (-iru) : retirer る + ます.' },
-      { id: 'v4', dict: '寝る', dictHira: 'ねる', masu: 'ねます', masuKanji: '寝ます', fr: 'dormir', group: 'Ichidan (G1)', scope: 'SEEN', note: 'Ichidan (-eru) : retirer る + ます.' },
-      { id: 'v5', dict: '行く', dictHira: 'いく', masu: 'いきます', masuKanji: '行きます', fr: 'aller', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : く → き + ます.' },
-      { id: 'v6', dict: '聞く', dictHira: 'きく', masu: 'ききます', masuKanji: '聞きます', fr: 'écouter', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : く → き + ます.' },
-      { id: 'v7', dict: '飲む', dictHira: 'のむ', masu: 'のみます', masuKanji: '飲みます', fr: 'boire', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : む → み + ます.' },
-      { id: 'v8', dict: '話す', dictHira: 'はなす', masu: 'はなします', masuKanji: '話します', fr: 'parler', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : す → し + ます.' },
-      { id: 'v9', dict: '買う', dictHira: 'かう', masu: 'かいます', masuKanji: '買います', fr: 'acheter', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : う → い + ます.' },
-      { id: 'v10', dict: '帰る', dictHira: 'かえる', masu: 'かえります', masuKanji: '帰ります', fr: 'rentrer', group: 'Godan piège (G2)', scope: 'SEEN', note: 'Piège Godan en -eru : る → り !' },
-      { id: 'v11', dict: '入る', dictHira: 'はいる', masu: 'はいります', masuKanji: '入ります', fr: 'entrer', group: 'Godan piège (G2)', scope: 'SEEN', note: 'Piège Godan en -iru : る → り !' },
-      { id: 'v12', dict: '走る', dictHira: 'はしる', masu: 'はしります', masuKanji: '走ります', fr: 'courir', group: 'Godan piège (G2)', scope: 'SEEN', note: 'Piège Godan en -iru : る → り !' },
-      { id: 'v13', dict: '知る', dictHira: 'しる', masu: 'しります', masuKanji: '知ります', fr: 'savoir', group: 'Godan piège (G2)', scope: 'SEEN', note: 'Piège Godan en -iru : る → り !' },
-      { id: 'v14', dict: 'する', dictHira: 'する', masu: 'します', masuKanji: 'します', fr: 'faire', group: 'Irrégulier (G3)', scope: 'SEEN', note: 'Irrégulier : radical し.' },
-      { id: 'v15', dict: '来る', dictHira: 'くる', masu: 'きます', masuKanji: '来ます', fr: 'venir', group: 'Irrégulier (G3)', scope: 'SEEN', note: 'Irrégulier : くる → き.' },
-      { id: 'v16', dict: '待つ', dictHira: 'まつ', masu: 'まちます', masuKanji: '待ちます', fr: 'attendre', group: 'Godan (G2)', scope: 'BONUS', note: 'Godan : つ → ち + ます.' },
-      { id: 'v17', dict: '泳ぐ', dictHira: 'およぐ', masu: 'およぎます', masuKanji: '泳ぎます', fr: 'nager', group: 'Godan (G2)', scope: 'BONUS', note: 'Godan : ぐ → ぎ + ます.' },
-      { id: 'v18', dict: '読む', dictHira: 'よむ', masu: 'よみます', masuKanji: '読みます', fr: 'lire', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : む → み + ます.' },
-      { id: 'v19', dict: '書く', dictHira: 'かく', masu: 'かきます', masuKanji: '書きます', fr: 'écrire', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : く → き + ます.' },
-      { id: 'v20', dict: '会う', dictHira: 'あう', masu: 'あいます', masuKanji: '会います', fr: 'rencontrer', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : う → い + ます.' },
-      { id: 'v21', dict: '作る', dictHira: 'つくる', masu: 'つくります', masuKanji: '作ります', fr: 'fabriquer / cuisiner', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : る → り + ます.' },
-      { id: 'v22', dict: '使う', dictHira: 'つかう', masu: 'つかいます', masuKanji: '使います', fr: 'utiliser', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : う → い + ます.' },
-      { id: 'v23', dict: '遊ぶ', dictHira: 'あそぶ', masu: 'あそびます', masuKanji: '遊びます', fr: 'jouer / s’amuser', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : ぶ → び + ます.' },
-      { id: 'v24', dict: '働く', dictHira: 'はたらく', masu: 'はたらきます', masuKanji: '働きます', fr: 'travailler', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : く → き + ます.' },
-      { id: 'v25', dict: '休む', dictHira: 'やすむ', masu: 'やすみます', masuKanji: '休みます', fr: 'se reposer', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : む → み + ます.' },
-      { id: 'v26', dict: '撮る', dictHira: 'とる', masu: 'とります', masuKanji: '撮ります', fr: 'prendre (photo)', group: 'Godan (G2)', scope: 'SEEN', note: 'Godan : る → り + ます.' },
-      { id: 'v27', dict: '切る', dictHira: 'きる', masu: 'きります', masuKanji: '切ります', fr: 'couper', group: 'Godan piège (G2)', scope: 'SEEN', note: 'Piège Godan (couper) : る → り !' },
-      { id: 'v28', dict: '教える', dictHira: 'おしえる', masu: 'おしえます', masuKanji: '教えます', fr: 'enseigner / dire', group: 'Ichidan (G1)', scope: 'SEEN', note: 'Ichidan (-eru) : retirer る + ます.' },
-      { id: 'v29', dict: '開ける', dictHira: 'あける', masu: 'あけます', masuKanji: '開けます', fr: 'ouvrir', group: 'Ichidan (G1)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
-      { id: 'v30', dict: '閉める', dictHira: 'しめる', masu: 'しめます', masuKanji: '閉めます', fr: 'fermer', group: 'Ichidan (G1)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
-      { id: 'v31', dict: '出る', dictHira: 'でる', masu: 'でます', masuKanji: '出ます', fr: 'sortir', group: 'Ichidan (G1)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
-      { id: 'v32', dict: '勉強する', dictHira: 'べんきょうする', masu: 'べんきょうします', masuKanji: '勉強します', fr: 'étudier', group: 'Irrégulier (G3)', scope: 'SEEN', note: 'Verbe en する : radical し.' },
-      { id: 'v33', dict: '散歩する', dictHira: 'さんぽする', masu: 'さんぽします', masuKanji: '散歩します', fr: 'se promener', group: 'Irrégulier (G3)', scope: 'SEEN', note: 'Verbe en する : radical し.' },
-      { id: 'v34', dict: '買い物する', dictHira: 'かいものする', masu: 'かいものします', masuKanji: '買い物します', fr: 'faire du shopping', group: 'Irrégulier (G3)', scope: 'BONUS', note: 'Verbe en する : radical し.' },
-      { id: 'v35', dict: '立つ', dictHira: 'たつ', masu: 'たちます', masuKanji: '立ちます', fr: 'se lever / être debout', group: 'Godan (G2)', scope: 'BONUS', note: 'Godan : つ → ち + ます.' },
+      // Groupe 1 (godan)
+      { id: 'v1', dict: '飲む', dictHira: 'のむ', masu: 'のみます', masuKanji: '飲みます', fr: 'boire', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : む → み + ます.' },
+      { id: 'v2', dict: '聞く', dictHira: 'きく', masu: 'ききます', masuKanji: '聞きます', fr: 'écouter / demander', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : く → き + ます.' },
+      { id: 'v3', dict: '読む', dictHira: 'よむ', masu: 'よみます', masuKanji: '読みます', fr: 'lire', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : む → み + ます.' },
+      { id: 'v4', dict: '買う', dictHira: 'かう', masu: 'かいます', masuKanji: '買います', fr: 'acheter', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : う → い + ます.' },
+      { id: 'v5', dict: '行く', dictHira: 'いく', masu: 'いきます', masuKanji: '行きます', fr: 'aller', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : く → き + ます.' },
+      { id: 'v6', dict: '泳ぐ', dictHira: 'およぐ', masu: 'およぎます', masuKanji: '泳ぎます', fr: 'nager', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : ぐ → ぎ + ます.' },
+      { id: 'v7', dict: '開く', dictHira: 'あく', masu: 'あきます', masuKanji: '開きます', fr: 's’ouvrir', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : く → き + ます.' },
+      { id: 'v8', dict: 'ある', dictHira: 'ある', masu: 'あります', masuKanji: 'あります', fr: 'y avoir (objet)', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : る → り + ます.' },
+      { id: 'v9', dict: '住む', dictHira: 'すむ', masu: 'すみます', masuKanji: '住みます', fr: 'habiter', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : む → み + ます.' },
+      { id: 'v10', dict: '引っ越す', dictHira: 'ひっこす', masu: 'ひっこします', masuKanji: '引っ越します', fr: 'déménager', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : す → し + ます.' },
+      { id: 'v11', dict: '言う', dictHira: 'いう', masu: 'いいます', masuKanji: '言います', fr: 'dire', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : う → い + ます.' },
+      { id: 'v12', dict: '話す', dictHira: 'はなす', masu: 'はなします', masuKanji: '話します', fr: 'parler', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : す → し + ます.' },
+      { id: 'v13', dict: '待つ', dictHira: 'まつ', masu: 'まちます', masuKanji: '待ちます', fr: 'attendre', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : つ → ち + ます.' },
+      { id: 'v14', dict: '死ぬ', dictHira: 'しぬ', masu: 'しにます', masuKanji: '死にます', fr: 'mourir', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : ぬ → に + ます (seul verbe en -ぬ).' },
+      { id: 'v15', dict: '遊ぶ', dictHira: 'あそぶ', masu: 'あそびます', masuKanji: '遊びます', fr: 'jouer / s’amuser', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : ぶ → び + ます.' },
+      { id: 'v16', dict: '撮る', dictHira: 'とる', masu: 'とります', masuKanji: '撮ります', fr: 'prendre (photo)', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : る → り + ます.' },
+      { id: 'v17', dict: '休む', dictHira: 'やすむ', masu: 'やすみます', masuKanji: '休みます', fr: 'se reposer', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : む → み + ます.' },
+      { id: 'v18', dict: '思う', dictHira: 'おもう', masu: 'おもいます', masuKanji: '思います', fr: 'penser', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : う → い + ます.' },
+      { id: 'v19', dict: '要る', dictHira: 'いる', masu: 'いります', masuKanji: '要ります', fr: 'avoir besoin de', group: 'Godan piège (G1)', scope: 'SEEN', note: 'Piège Godan en -iru : る → り !' },
+      { id: 'v20', dict: '働く', dictHira: 'はたらく', masu: 'はたらきます', masuKanji: '働きます', fr: 'travailler', group: 'Godan (G1)', scope: 'SEEN', note: 'Godan : く → き + ます.' },
+      { id: 'v21', dict: '帰る', dictHira: 'かえる', masu: 'かえります', masuKanji: '帰ります', fr: 'rentrer chez soi', group: 'Godan piège (G1)', scope: 'SEEN', note: 'Piège Godan en -eru : る → り !' },
+      { id: 'v22', dict: '入る', dictHira: 'はいる', masu: 'はいります', masuKanji: '入ります', fr: 'entrer', group: 'Godan piège (G1)', scope: 'SEEN', note: 'Piège Godan en -iru : る → り !' },
+      { id: 'v23', dict: '走る', dictHira: 'はしる', masu: 'はしります', masuKanji: '走ります', fr: 'courir', group: 'Godan piège (G1)', scope: 'SEEN', note: 'Piège Godan en -iru : る → り !' },
+      { id: 'v24', dict: '知る', dictHira: 'しる', masu: 'しります', masuKanji: '知ります', fr: 'savoir / connaître', group: 'Godan piège (G1)', scope: 'SEEN', note: 'Piège Godan en -iru : る → り !' },
+      { id: 'v25', dict: '切る', dictHira: 'きる', masu: 'きります', masuKanji: '切ります', fr: 'couper', group: 'Godan piège (G1)', scope: 'SEEN', note: 'Piège Godan (couper) : る → り !' },
+      { id: 'v26', dict: '書く', dictHira: 'かく', masu: 'かきます', masuKanji: '書きます', fr: 'écrire', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : く → き + ます.' },
+      { id: 'v27', dict: '会う', dictHira: 'あう', masu: 'あいます', masuKanji: '会います', fr: 'rencontrer', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : う → い + ます.' },
+      { id: 'v28', dict: '吸う', dictHira: 'すう', masu: 'すいます', masuKanji: '吸います', fr: 'fumer', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : う → い + ます.' },
+      { id: 'v29', dict: '終わる', dictHira: 'おわる', masu: 'おわります', masuKanji: '終わります', fr: 'finir', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : る → り + ます.' },
+      { id: 'v30', dict: '習う', dictHira: 'ならう', masu: 'ならいます', masuKanji: '習います', fr: 'apprendre', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : う → い + ます.' },
+      { id: 'v31', dict: '貸す', dictHira: 'かす', masu: 'かします', masuKanji: '貸します', fr: 'prêter', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : す → し + ます.' },
+      { id: 'v32', dict: '貰う', dictHira: 'もらう', masu: 'もらいます', masuKanji: '貰います', fr: 'recevoir', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : う → い + ます.' },
+      { id: 'v33', dict: '笑う', dictHira: 'わらう', masu: 'わらいます', masuKanji: '笑います', fr: 'rire', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : う → い + ます.' },
+      { id: 'v34', dict: '渡す', dictHira: 'わたす', masu: 'わたします', masuKanji: '渡します', fr: 'remettre / donner', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : す → し + ます.' },
+      { id: 'v35', dict: '叱る', dictHira: 'しかる', masu: 'しかります', masuKanji: '叱ります', fr: 'gronder', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : る → り + ます.' },
+      { id: 'v36', dict: '歌う', dictHira: 'うたう', masu: 'うたいます', masuKanji: '歌います', fr: 'chanter', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : う → い + ます.' },
+      { id: 'v37', dict: '踊る', dictHira: 'おどる', masu: 'おどります', masuKanji: '踊ります', fr: 'danser', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : る → り + ます.' },
+      { id: 'v38', dict: '弾く', dictHira: 'ひく', masu: 'ひきます', masuKanji: '弾きます', fr: 'jouer (piano/guitare)', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : く → き + ます.' },
+      { id: 'v39', dict: '泣く', dictHira: 'なく', masu: 'なきます', masuKanji: '泣きます', fr: 'pleurer', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : く → き + ます.' },
+      { id: 'v40', dict: '怒る', dictHira: 'おこる', masu: 'おこります', masuKanji: '怒ります', fr: 'se mettre en colère', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : る → り + ます.' },
+      { id: 'v41', dict: '立つ', dictHira: 'たつ', masu: 'たちます', masuKanji: '立ちます', fr: 'se lever / être debout', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : つ → ち + ます.' },
+      { id: 'v42', dict: '座る', dictHira: 'すわる', masu: 'すわります', masuKanji: '座ります', fr: 's’asseoir', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : る → り + ます.' },
+      { id: 'v43', dict: '出す', dictHira: 'だす', masu: 'だします', masuKanji: '出します', fr: 'sortir / présenter', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : す → し + ます.' },
+      { id: 'v44', dict: '作る', dictHira: 'つくる', masu: 'つくります', masuKanji: '作ります', fr: 'faire / fabriquer', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : る → り + ます.' },
+      { id: 'v45', dict: '売る', dictHira: 'うる', masu: 'うります', masuKanji: '売ります', fr: 'vendre', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : る → り + ます.' },
+      { id: 'v46', dict: '使う', dictHira: 'つかう', masu: 'つかいます', masuKanji: '使います', fr: 'utiliser', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : う → い + ます.' },
+      { id: 'v47', dict: 'かかる', dictHira: 'かかる', masu: 'かかります', masuKanji: 'かかります', fr: 'coûter / prendre du temps', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : る → り + ます.' },
+      { id: 'v48', dict: '急ぐ', dictHira: 'いそぐ', masu: 'いそぎます', masuKanji: '急ぎます', fr: 'se dépêcher', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : ぐ → ぎ + ます.' },
+      { id: 'v49', dict: '消す', dictHira: 'けす', masu: 'けします', masuKanji: '消します', fr: 'éteindre', group: 'Godan (G1)', scope: 'BONUS', note: 'Godan : す → し + ます.' },
+      // Groupe 2 (ichidan)
+      { id: 'v50', dict: '食べる', dictHira: 'たべる', masu: 'たべます', masuKanji: '食べます', fr: 'manger', group: 'Ichidan (G2)', scope: 'SEEN', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v51', dict: '見る', dictHira: 'みる', masu: 'みます', masuKanji: '見ます', fr: 'regarder', group: 'Ichidan (G2)', scope: 'SEEN', note: 'Ichidan (-iru) : retirer る + ます.' },
+      { id: 'v52', dict: '寝る', dictHira: 'ねる', masu: 'ねます', masuKanji: '寝ます', fr: 'se coucher / dormir', group: 'Ichidan (G2)', scope: 'SEEN', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v53', dict: '起きる', dictHira: 'おきる', masu: 'おきます', masuKanji: '起きます', fr: 'se lever', group: 'Ichidan (G2)', scope: 'SEEN', note: 'Ichidan (-iru) : retirer る + ます.' },
+      { id: 'v54', dict: '浴びる', dictHira: 'あびる', masu: 'あびます', masuKanji: '浴びます', fr: 'prendre (une douche)', group: 'Ichidan (G2)', scope: 'SEEN', note: 'Ichidan (-iru) : retirer る + ます.' },
+      { id: 'v55', dict: '出かける', dictHira: 'でかける', masu: 'でかけます', masuKanji: '出かけます', fr: 'sortir', group: 'Ichidan (G2)', scope: 'SEEN', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v56', dict: 'いる', dictHira: 'いる', masu: 'います', masuKanji: 'います', fr: 'y avoir (vivant)', group: 'Ichidan (G2)', scope: 'SEEN', note: 'Ichidan (-iru) : retirer る + ます.' },
+      { id: 'v57', dict: '着る', dictHira: 'きる', masu: 'きます', masuKanji: '着ます', fr: 'porter (vêtement)', group: 'Ichidan (G2)', scope: 'SEEN', note: 'Ichidan (-iru) : retirer る + ます.' },
+      { id: 'v58', dict: '見せる', dictHira: 'みせる', masu: 'みせます', masuKanji: '見せます', fr: 'montrer', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v59', dict: '掛ける', dictHira: 'かける', masu: 'かけます', masuKanji: '掛けます', fr: 'téléphoner', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v60', dict: '始める', dictHira: 'はじめる', masu: 'はじめます', masuKanji: '始めます', fr: 'commencer', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v61', dict: '教える', dictHira: 'おしえる', masu: 'おしえます', masuKanji: '教えます', fr: 'enseigner', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v62', dict: '借りる', dictHira: 'かりる', masu: 'かります', masuKanji: '借ります', fr: 'emprunter', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-iru) : retirer る + ます.' },
+      { id: 'v63', dict: 'あげる', dictHira: 'あげる', masu: 'あげます', masuKanji: 'あげます', fr: 'donner', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v64', dict: '入れる', dictHira: 'いれる', masu: 'いれます', masuKanji: '入れます', fr: 'mettre / insérer', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v65', dict: '足りる', dictHira: 'たりる', masu: 'たります', masuKanji: '足ります', fr: 'suffire', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-iru) : retirer る + ます.' },
+      { id: 'v66', dict: '勤める', dictHira: 'つとめる', masu: 'つとめます', masuKanji: '勤めます', fr: 'travailler pour', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v67', dict: '開ける', dictHira: 'あける', masu: 'あけます', masuKanji: '開けます', fr: 'ouvrir', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v68', dict: '閉める', dictHira: 'しめる', masu: 'しめます', masuKanji: '閉めます', fr: 'fermer', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
+      { id: 'v69', dict: 'つける', dictHira: 'つける', masu: 'つけます', masuKanji: 'つけます', fr: 'allumer', group: 'Ichidan (G2)', scope: 'BONUS', note: 'Ichidan (-eru) : retirer る + ます.' },
+      // Groupe 3 (irréguliers)
+      { id: 'v70', dict: 'する', dictHira: 'する', masu: 'します', masuKanji: 'します', fr: 'faire', group: 'Irrégulier (G3)', scope: 'SEEN', note: 'Irrégulier : radical し.' },
+      { id: 'v71', dict: '来る', dictHira: 'くる', masu: 'きます', masuKanji: '来ます', fr: 'venir', group: 'Irrégulier (G3)', scope: 'SEEN', note: 'Irrégulier : くる → き.' },
+      { id: 'v72', dict: '勉強する', dictHira: 'べんきょうする', masu: 'べんきょうします', masuKanji: '勉強します', fr: 'étudier', group: 'Irrégulier (G3)', scope: 'SEEN', note: 'Verbe en する : radical し.' },
+      { id: 'v73', dict: '散歩する', dictHira: 'さんぽする', masu: 'さんぽします', masuKanji: '散歩します', fr: 'se promener', group: 'Irrégulier (G3)', scope: 'SEEN', note: 'Verbe en する : radical し.' },
+      { id: 'v74', dict: '食事する', dictHira: 'しょくじする', masu: 'しょくじします', masuKanji: '食事します', fr: 'prendre un repas', group: 'Irrégulier (G3)', scope: 'BONUS', note: 'Verbe en する : radical し.' },
+      { id: 'v75', dict: '練習する', dictHira: 'れんしゅうする', masu: 'れんしゅうします', masuKanji: '練習します', fr: 's’entraîner', group: 'Irrégulier (G3)', scope: 'BONUS', note: 'Verbe en する : radical し.' },
+      { id: 'v76', dict: '復習する', dictHira: 'ふくしゅうする', masu: 'ふくしゅうします', masuKanji: '復習します', fr: 'réviser', group: 'Irrégulier (G3)', scope: 'BONUS', note: 'Verbe en する : radical し.' },
+      { id: 'v77', dict: '結婚する', dictHira: 'けっこんする', masu: 'けっこんします', masuKanji: '結婚します', fr: 'se marier', group: 'Irrégulier (G3)', scope: 'BONUS', note: 'Verbe en する : radical し.' },
     ].map(v => {
       const stemH = v.masu.replace(/ます$/, '');
       const stemK = v.masuKanji.replace(/ます$/, '');
@@ -634,7 +692,7 @@
     ];
 
     // =========================================================================
-    // DATA: ADJECTIVES (26 adjectifs N5 = 78 exercices)
+    // DATA: ADJECTIVES (64 adjectifs extraits du PDF = 192 exercices)
     // =========================================================================
     function buildIAdj(id, base, hira, fr, scope, trap = false) {
       const stemH = hira.slice(0, -1);
@@ -654,45 +712,92 @@
         forms: {
           neg: [hira + 'じゃない', base + 'じゃない', hira + 'じゃないです', base + 'じゃないです', hira + 'じゃありません', base + 'じゃありません', hira + 'ではありません', base + 'ではありません'],
           past: [hira + 'でした', base + 'でした', hira + 'だった', base + 'だった'],
-          pastneg: [hira + 'じゃなかった', base + 'じゃなかった', hira + 'じゃなかったです', base + 'じゃなかったです', hira + 'ではありませんでした', hira + 'じゃありませんでした'],
+          pastneg: [hira + 'じゃなかった', base + 'じゃなかった', hira + 'じゃなかったです', base + 'じゃなかったです', hira + 'ではありませんでした', base + 'じゃありませんでした'],
         },
       };
     }
 
     const ADJ_ITEMS = [
-      buildIAdj('a1', '高い', 'たかい', 'cher / haut', 'SEEN'),
+      // い (46)
+      buildIAdj('a1', 'おいしい', 'おいしい', 'délicieux', 'SEEN'),
       buildIAdj('a2', '大きい', 'おおきい', 'grand', 'SEEN'),
-      buildIAdj('a3', 'おいしい', 'おいしい', 'délicieux', 'SEEN'),
+      buildIAdj('a3', '小さい', 'ちいさい', 'petit', 'SEEN'),
+      buildIAdj('a4', 'やさしい', 'やさしい', 'gentil', 'SEEN'),
       {
-        id: 'a4', base: 'いい', hira: 'よい／いい', fr: 'bon', type: 'い (exception)', scope: 'SEEN', trap: true,
+        id: 'a5', base: 'かっこいい', hira: 'かっこいい', fr: 'stylé', type: 'い (exception)', scope: 'SEEN', trap: true,
+        forms: {
+          neg: ['かっこよくない', 'かっこよくないです', 'かっこよくありません'],
+          past: ['かっこよかった', 'かっこよかったです'],
+          pastneg: ['かっこよくなかった', 'かっこよくなかったです', 'かっこよくありませんでした'],
+        },
+      },
+      buildIAdj('a6', 'かわいい', 'かわいい', 'mignon', 'SEEN'),
+      buildIAdj('a7', '面白い', 'おもしろい', 'intéressant', 'SEEN'),
+      buildIAdj('a8', '明るい', 'あかるい', 'lumineux / joyeux', 'SEEN'),
+      buildIAdj('a9', '新しい', 'あたらしい', 'nouveau', 'SEEN'),
+      buildIAdj('a10', '古い', 'ふるい', 'vieux / ancien', 'SEEN'),
+      {
+        id: 'a11', base: 'いい', hira: 'よい／いい', fr: 'bon', type: 'い (exception)', scope: 'SEEN', trap: true,
         forms: {
           neg: ['よくない', '良くない', 'よくないです', '良くないです', 'よくありません'],
           past: ['よかった', '良かった', 'よかったです', '良かったです'],
           pastneg: ['よくなかった', '良くなかった', 'よくなかったです', '良くなかったです', 'よくありませんでした'],
         },
       },
-      buildNaAdj('a5', '静か', 'しずか', 'calme', 'な', 'SEEN'),
-      buildNaAdj('a6', 'きれい', 'きれい', 'beau / propre', 'な (faux ami)', 'SEEN', true),
-      buildNaAdj('a7', '有名', 'ゆうめい', 'célèbre', 'な (faux ami)', 'SEEN', true),
-      buildNaAdj('a8', '好き', 'すき', 'aimer', 'な', 'SEEN', true),
-      buildNaAdj('a9', '便利', 'べんり', 'pratique', 'な', 'BONUS'),
-      buildIAdj('a10', '安い', 'やすい', 'pas cher', 'SEEN'),
-      buildIAdj('a11', '小さい', 'ちいさい', 'petit', 'SEEN'),
-      buildIAdj('a12', '新しい', 'あたらしい', 'nouveau', 'SEEN'),
-      buildIAdj('a13', '古い', 'ふるい', 'vieux', 'SEEN'),
-      buildIAdj('a14', '暑い', 'あつい', 'chaud (météo)', 'SEEN'),
-      buildIAdj('a15', '寒い', 'さむい', 'froid (météo)', 'SEEN'),
-      buildIAdj('a16', '面白い', 'おもしろい', 'intéressant / drôle', 'SEEN'),
-      buildIAdj('a17', '難しい', 'むずかしい', 'difficile', 'SEEN'),
-      buildIAdj('a18', '楽しい', 'たのしい', 'amusant', 'SEEN'),
-      buildIAdj('a19', '忙しい', 'いそがしい', 'occupé', 'BONUS'),
-      buildIAdj('a20', '速い', 'はやい', 'rapide', 'BONUS'),
-      buildIAdj('a21', '広い', 'ひろい', 'spacieux / large', 'BONUS'),
-      buildIAdj('a22', 'まずい', 'まずい', 'pas bon (goût)', 'SEEN'),
-      buildNaAdj('a23', '元気', 'げんき', 'en forme', 'な', 'SEEN'),
-      buildNaAdj('a24', '暇', 'ひま', 'libre (disponible)', 'な', 'BONUS'),
-      buildNaAdj('a25', '嫌い', 'きらい', 'détester', 'な (faux ami)', 'SEEN', true),
-      buildNaAdj('a26', '親切', 'しんせつ', 'gentil / serviable', 'な', 'BONUS'),
+      buildIAdj('a12', '高い', 'たかい', 'haut / cher', 'SEEN'),
+      buildIAdj('a13', '早い', 'はやい', 'rapide / tôt', 'SEEN'),
+      buildIAdj('a14', 'ほしい', 'ほしい', 'vouloir (un objet)', 'SEEN'),
+      buildIAdj('a15', 'まずい', 'まずい', 'mauvais (goût)', 'SEEN'),
+      buildIAdj('a16', 'しょっぱい', 'しょっぱい', 'salé', 'SEEN'),
+      buildIAdj('a17', '辛い', 'からい', 'épicé / piquant', 'SEEN'),
+      buildIAdj('a18', '苦い', 'にがい', 'amer', 'SEEN'),
+      buildIAdj('a19', '甘い', 'あまい', 'sucré / doux', 'SEEN'),
+      buildIAdj('a20', '暑い', 'あつい', 'chaud (temps)', 'SEEN'),
+      buildIAdj('a21', '冷たい', 'つめたい', 'froid (objet)', 'SEEN'),
+      buildIAdj('a22', '難しい', 'むずかしい', 'difficile', 'SEEN'),
+      buildIAdj('a23', '広い', 'ひろい', 'large / spacieux', 'SEEN'),
+      buildIAdj('a24', '長い', 'ながい', 'long', 'SEEN'),
+      buildIAdj('a25', '近い', 'ちかい', 'proche / près', 'SEEN'),
+      buildIAdj('a26', '安い', 'やすい', 'bon marché', 'SEEN'),
+      buildIAdj('a27', '低い', 'ひくい', 'bas', 'BONUS'),
+      buildIAdj('a28', '悪い', 'わるい', 'mauvais', 'BONUS'),
+      buildIAdj('a29', '遠い', 'とおい', 'loin', 'BONUS'),
+      buildIAdj('a30', '若い', 'わかい', 'jeune', 'BONUS'),
+      buildIAdj('a31', '短い', 'みじかい', 'court', 'BONUS'),
+      buildIAdj('a32', '遅い', 'おそい', 'lent / tard', 'BONUS'),
+      buildIAdj('a33', 'うるさい', 'うるさい', 'bruyant', 'BONUS'),
+      buildIAdj('a34', '暗い', 'くらい', 'sombre', 'BONUS'),
+      buildIAdj('a35', '汚い', 'きたない', 'sale', 'BONUS'),
+      buildIAdj('a36', 'つまらない', 'つまらない', 'ennuyeux', 'BONUS', true),
+      buildIAdj('a37', '嬉しい', 'うれしい', 'heureux / content', 'BONUS'),
+      buildIAdj('a38', '悲しい', 'かなしい', 'triste', 'BONUS'),
+      buildIAdj('a39', '楽しい', 'たのしい', 'amusant', 'BONUS'),
+      buildIAdj('a40', '寂しい', 'さびしい', 'seul / solitaire', 'BONUS'),
+      buildIAdj('a41', '怖い', 'こわい', 'effrayant', 'BONUS'),
+      buildIAdj('a42', '寒い', 'さむい', 'froid (temps)', 'BONUS'),
+      buildIAdj('a43', '暖かい', 'あたたかい', 'doux / chaud', 'BONUS'),
+      buildIAdj('a44', '涼しい', 'すずしい', 'frais', 'BONUS'),
+      buildIAdj('a45', '狭い', 'せまい', 'étroit', 'BONUS'),
+      buildIAdj('a46', '忙しい', 'いそがしい', 'occupé', 'BONUS'),
+      // な (18)
+      buildNaAdj('a47', '好き', 'すき', 'aimer', 'な', 'SEEN', true),
+      buildNaAdj('a48', '大好き', 'だいすき', 'adorer', 'な', 'SEEN'),
+      buildNaAdj('a49', '嫌い', 'きらい', 'détester', 'な (faux ami)', 'SEEN', true),
+      buildNaAdj('a50', '大嫌い', 'だいきらい', 'détester vraiment', 'な', 'SEEN'),
+      buildNaAdj('a51', '静か', 'しずか', 'calme', 'な', 'SEEN'),
+      buildNaAdj('a52', 'ふつう', 'ふつう', 'normal', 'な', 'SEEN'),
+      buildNaAdj('a53', '元気', 'げんき', 'en forme / énergique', 'な', 'SEEN'),
+      buildNaAdj('a54', '便利', 'べんり', 'pratique', 'な', 'SEEN'),
+      buildNaAdj('a55', 'きけん', 'きけん', 'dangereux', 'な', 'SEEN'),
+      buildNaAdj('a56', '簡単', 'かんたん', 'facile', 'な', 'SEEN'),
+      buildNaAdj('a57', '綺麗', 'きれい', 'joli / propre', 'な (faux ami)', 'SEEN', true),
+      buildNaAdj('a58', '有名', 'ゆうめい', 'célèbre', 'な (faux ami)', 'SEEN', true),
+      buildNaAdj('a59', '親切', 'しんせつ', 'gentil / aimable', 'な', 'BONUS'),
+      buildNaAdj('a60', 'ハンサム', 'ハンサム', 'beau', 'な', 'BONUS'),
+      buildNaAdj('a61', '賑やか', 'にぎやか', 'animé', 'な', 'BONUS'),
+      buildNaAdj('a62', '上手', 'じょうず', 'doué / habile', 'な', 'BONUS'),
+      buildNaAdj('a63', '下手', 'へた', 'maladroit / pas doué', 'な', 'BONUS'),
+      buildNaAdj('a64', '暇', 'ひま', 'libre / disponible', 'な', 'BONUS'),
     ];
 
     const ADJ_TARGETS = [
@@ -774,7 +879,6 @@
         if (tier < 0.25) n = 100 + Math.floor(Math.random() * 900);
         else if (tier < 0.6) n = 1000 + Math.floor(Math.random() * 9000);
         else n = 10000 + Math.floor(Math.random() * 40000);
-        // Round sometimes for clean N5 practice
         if (Math.random() < 0.45) n = Math.round(n / 10) * 10;
         if (Math.random() < 0.25) n = Math.round(n / 100) * 100;
         const ans = numToHira(n);
@@ -817,51 +921,264 @@
     ];
 
     // =========================================================================
-    // DATA: PARTICLES (38 questions variées)
+    // POOL DE VOCABULAIRE POUR LES GÉNÉRATEURS ALÉATOIRES INFINIS (PDF)
+    // =========================================================================
+    const VOC_PLACES = [
+      { k: '大学', h: 'だいがく', fr: 'l’université' },
+      { k: '駅', h: 'えき', fr: 'la gare' },
+      { k: 'コンビニ', h: 'コンビニ', fr: 'le konbini' },
+      { k: 'カフェ', h: 'カフェ', fr: 'le café' },
+      { k: '銀行', h: 'ぎんこう', fr: 'la banque' },
+      { k: '郵便局', h: 'ゆうびんきょく', fr: 'la poste' },
+      { k: '病院', h: 'びょういん', fr: 'l’hôpital' },
+      { k: '映画館', h: 'えいがかん', fr: 'le cinéma' },
+      { k: '本屋', h: 'ほんや', fr: 'la librairie' },
+      { k: '学校', h: 'がっこう', fr: 'l’école' },
+      { k: '博物館', h: 'はくぶつかん', fr: 'le musée' },
+      { k: '公園', h: 'こうえん', fr: 'le parc' },
+      { k: '会社', h: 'かいしゃ', fr: 'l’entreprise' },
+      { k: '海', h: 'うみ', fr: 'la mer' },
+      { k: '図書館', h: 'としょかん', fr: 'la bibliothèque' },
+      { k: 'レストラン', h: 'レストラン', fr: 'le restaurant' },
+      { k: 'スーパー', h: 'スーパー', fr: 'le supermarché' },
+      { k: '部屋', h: 'へや', fr: 'la chambre' },
+    ];
+    const VOC_OBJECTS = [
+      { k: '本', h: 'ほん', fr: 'un livre', vk: '読みます', vh: 'よみます', vfr: 'lis' },
+      { k: '朝ご飯', h: 'あさごはん', fr: 'le petit-déjeuner', vk: '食べます', vh: 'たべます', vfr: 'mange' },
+      { k: '昼ご飯', h: 'ひるごはん', fr: 'le déjeuner', vk: '食べます', vh: 'たべます', vfr: 'mange' },
+      { k: '晩ご飯', h: 'ばんごはん', fr: 'le dîner', vk: '食べます', vh: 'たべます', vfr: 'mange' },
+      { k: 'お茶', h: 'おちゃ', fr: 'du thé', vk: '飲みます', vh: 'のみます', vfr: 'bois' },
+      { k: 'コーヒー', h: 'コーヒー', fr: 'du café', vk: '飲みます', vh: 'のみます', vfr: 'bois' },
+      { k: '水', h: 'みず', fr: 'de l’eau', vk: '飲みます', vh: 'のみます', vfr: 'bois' },
+      { k: '音楽', h: 'おんがく', fr: 'de la musique', vk: '聞きます', vh: 'ききます', vfr: 'écoute' },
+      { k: '日本語', h: 'にほんご', fr: 'le japonais', vk: '勉強します', vh: 'べんきょうします', vfr: 'étudie' },
+      { k: '野球', h: 'やきゅう', fr: 'le baseball', vk: '見ます', vh: 'みます', vfr: 'regarde' },
+      { k: '漫画', h: 'まんが', fr: 'un manga', vk: '読みます', vh: 'よみます', vfr: 'lis' },
+      { k: '魚', h: 'さかな', fr: 'du poisson', vk: '食べます', vh: 'たべます', vfr: 'mange' },
+      { k: '牛乳', h: 'ぎゅうにゅう', fr: 'du lait', vk: '飲みます', vh: 'のみます', vfr: 'bois' },
+    ];
+    const VOC_TIMES = [
+      { k: '七時', h: 'しちじ', fr: 'à 7h' },
+      { k: '八時', h: 'はちじ', fr: 'à 8h' },
+      { k: '十二時', h: 'じゅうにじ', fr: 'à 12h' },
+      { k: '午前九時', h: 'ごぜんくじ', fr: 'à 9h du matin' },
+      { k: '午後四時', h: 'ごごよじ', fr: 'à 16h' },
+    ];
+    const VOC_PEOPLE = [
+      { k: '友達', h: 'ともだち', fr: 'un ami' },
+      { k: '先生', h: 'せんせい', fr: 'le professeur' },
+      { k: '家族', h: 'かぞく', fr: 'ma famille' },
+      { k: '兄', h: 'あに', fr: 'mon grand frère' },
+      { k: '姉', h: 'あね', fr: 'ma grande sœur' },
+    ];
+    const VOC_TRANS = [
+      { k: '電車', h: 'でんしゃ', fr: 'en train' },
+      { k: 'バス', h: 'バス', fr: 'en bus' },
+      { k: '自転車', h: 'じてんしゃ', fr: 'à vélo' },
+      { k: '地下鉄', h: 'ちかてつ', fr: 'en métro' },
+      { k: 'タクシー', h: 'タクシー', fr: 'en taxi' },
+    ];
+    const pickR = (a) => a[Math.floor(Math.random() * a.length)];
+
+    function generateProceduralParticle() {
+      const t = Math.floor(Math.random() * 6);
+      if (t === 0) {
+        const p = pickR(VOC_PLACES), o = pickR(VOC_OBJECTS);
+        return {
+          id: `gen_p_de_${p.k}_${o.k}`, scope: 'SEEN', topic: 'に / で', generated: true,
+          cue: 'Lieu d’une action active',
+          sentence: `${p.k}（ ） ${o.k}を ${o.vk}。`,
+          kana: `${p.h}（ ） ${o.h}を ${o.vh}。`,
+          translation: `Je ${o.vfr} ${o.fr} à / dans ${p.fr}.`,
+          answer: 'で', options: ['で', 'に', 'を', 'へ'],
+          explain: 'で marque le lieu où se déroule une action active.'
+        };
+      }
+      if (t === 1) {
+        const p = pickR(VOC_PLACES), tm = pickR(VOC_TIMES);
+        return {
+          id: `gen_p_ni_${p.k}_${tm.k}`, scope: 'SEEN', topic: 'に / で', generated: true,
+          cue: 'Destination de déplacement',
+          sentence: `${tm.k}に ${p.k}（ ） 行きます。`,
+          kana: `${tm.h}に ${p.h}（ ） いきます。`,
+          translation: `Je vais à ${p.fr} ${tm.fr}.`,
+          answer: 'に', options: ['に', 'で', 'を', 'が'],
+          explain: 'Avec 行きます / 来ます / 帰ります, la destination prend に.'
+        };
+      }
+      if (t === 2) {
+        const o = pickR(VOC_OBJECTS);
+        return {
+          id: `gen_p_o_${o.k}`, scope: 'BONUS', topic: 'Bonus N5', generated: true,
+          cue: 'COD du verbe',
+          sentence: `毎日 ${o.k}（ ） ${o.vk}。`,
+          kana: `まいにち ${o.h}（ ） ${o.vh}。`,
+          translation: `Tous les jours, je ${o.vfr} ${o.fr}.`,
+          answer: 'を', options: ['を', 'が', 'に', 'で'],
+          explain: 'を marque le complément d’objet direct.'
+        };
+      }
+      if (t === 3) {
+        const o = pickR(VOC_OBJECTS);
+        const g = pickR([
+          { k: '好き', h: 'すき', fr: 'j’aime' },
+          { k: '大好き', h: 'だいすき', fr: 'j’adore' },
+          { k: '嫌い', h: 'きらい', fr: 'je déteste' }
+        ]);
+        return {
+          id: `gen_p_ga_${o.k}_${g.k}`, scope: 'SEEN', topic: 'Goûts', generated: true,
+          cue: 'Objet du sentiment',
+          sentence: `私は ${o.k}（ ） ${g.k}です。`,
+          kana: `わたしは ${o.h}（ ） ${g.h}です。`,
+          translation: `Moi, ${g.fr} ${o.fr}.`,
+          answer: 'が', options: ['が', 'を', 'は', 'に'],
+          explain: `Avec ${g.k}, on utilise toujours が.`
+        };
+      }
+      if (t === 4) {
+        const tr = pickR(VOC_TRANS), p = pickR(VOC_PLACES);
+        return {
+          id: `gen_p_tr_${tr.k}_${p.k}`, scope: 'SEEN', topic: 'に / で', generated: true,
+          cue: 'Moyen de transport',
+          sentence: `${tr.k}（ ） ${p.k}に 行きます。`,
+          kana: `${tr.h}（ ） ${p.h}に いきます。`,
+          translation: `Je vais à ${p.fr} ${tr.fr}.`,
+          answer: 'で', options: ['で', 'に', 'と', 'を'],
+          explain: 'で indique le moyen de transport.'
+        };
+      }
+      const per = pickR(VOC_PEOPLE), p = pickR(VOC_PLACES);
+      return {
+        id: `gen_p_to_${per.k}_${p.k}`, scope: 'BONUS', topic: 'Bonus N5', generated: true,
+        cue: 'Accompagnement (avec)',
+        sentence: `${per.k}（ ） ${p.k}に 行きます。`,
+        kana: `${per.h}（ ） ${p.h}に いきます。`,
+        translation: `Je vais à ${p.fr} avec ${per.fr}.`,
+        answer: 'と', options: ['と', 'で', 'に', 'も'],
+        explain: 'と signifie « avec ».'
+      };
+    }
+
+    function generateProceduralQCM() {
+      const t = Math.floor(Math.random() * 4);
+      if (t === 0) {
+        const v = pickR(VERB_ITEMS);
+        const f = pickR(VERB_TARGETS_MASU);
+        const ansK = v.forms[f.key][1];
+        const wrongKeys = ['masu', 'masen', 'mashita', 'masendeshita'].filter(k => k !== f.key);
+        const opts = shuffle([ansK, ...wrongKeys.map(k => v.forms[k][1])]);
+        return {
+          id: `gen_q_v_${v.id}_${f.key}`, scope: v.scope, topic: 'Verbes', generated: true,
+          cue: `${f.label.replace('CONSIGNE : ', '')} de ${v.masuKanji} (${v.fr})`,
+          sentence: `昨日／毎日 （ ）。`,
+          kana: `きのう／まいにち （ ）。`,
+          translation: `Choisis la forme correcte de « ${v.fr} ».`,
+          answer: ansK, options: opts,
+          explain: `${v.group} — ${f.rule}`
+        };
+      }
+      if (t === 1) {
+        const a = pickR(ADJ_ITEMS);
+        const f = pickR(ADJ_TARGETS);
+        const pickForm = (adj, key) => adj.forms[key][Math.min(2, adj.forms[key].length - 1)];
+        const ans = pickForm(a, f.key);
+        const wrongs = [];
+        if (a.type.startsWith('い')) {
+          wrongs.push(a.hira + 'じゃないです', a.hira + 'でした', a.hira + 'じゃなかったです');
+        } else {
+          const stem = a.hira.slice(0, -1);
+          wrongs.push(stem + 'くないです', stem + 'かったです', stem + 'くなかったです');
+        }
+        return {
+          id: `gen_q_a_${a.id}_${f.key}`, scope: a.scope, topic: 'Adjectifs', generated: true,
+          cue: `${f.label.replace('CONSIGNE : ', '')} de ${a.base} (${a.fr})`,
+          sentence: `この 部屋は （ ）。`,
+          kana: `この へやは （ ）。`,
+          translation: `Choisis la forme correcte de « ${a.fr} ».`,
+          answer: ans, options: shuffle([ans, ...wrongs.slice(0, 3)]),
+          explain: `Adj. ${a.type} — ${f.rule}`
+        };
+      }
+      if (t === 2) {
+        const p = pickR(VOC_PLACES);
+        const d = pickR([
+          { cue: '[près de moi] lieu', ans: 'ここ', opts: ['ここ', 'そこ', 'あそこ', 'どこ'], fr: 'est ici.' },
+          { cue: '[près de toi] lieu', ans: 'そこ', opts: ['ここ', 'そこ', 'あそこ', 'どこ'], fr: 'est là (près de toi).' },
+          { cue: '[loin des deux] lieu', ans: 'あそこ', opts: ['ここ', 'そこ', 'あそこ', 'どこ'], fr: 'est là-bas.' },
+        ]);
+        return {
+          id: `gen_q_d_${p.k}_${d.ans}`, scope: 'SEEN', topic: 'Démonstratifs', generated: true,
+          cue: d.cue,
+          sentence: `${p.k}は （ ）です。`,
+          kana: `${p.h}は （ ）です。`,
+          translation: `${p.fr} ${d.fr}`,
+          answer: d.ans, options: d.opts,
+          explain: `${d.ans} désigne ce lieu.`
+        };
+      }
+      const p = pickR(VOC_PLACES);
+      const isAnim = Math.random() < 0.5;
+      const subj = isAnim ? pickR([{ k: '犬', h: 'いぬ', fr: 'un chien' }, { k: '猫', h: 'ねこ', fr: 'un chat' }, { k: '子ども', h: 'こども', fr: 'un enfant' }])
+                          : pickR([{ k: '本', h: 'ほん', fr: 'un livre' }, { k: '傘', h: 'かさ', fr: 'un parapluie' }, { k: '時計', h: 'とけい', fr: 'une montre' }]);
+      return {
+        id: `gen_q_ex_${p.k}_${subj.k}`, scope: 'BONUS', topic: 'Bonus Existence & 〜て', generated: true,
+        cue: isAnim ? 'Existence (être vivant)' : 'Existence (objet)',
+        sentence: `${p.k}に ${subj.k}が （ ）。`,
+        kana: `${p.h}に ${subj.h}が （ ）。`,
+        translation: `Il y a ${subj.fr} à / dans ${p.fr}.`,
+        answer: isAnim ? 'います' : 'あります',
+        options: ['います', 'あります', 'します', 'です'],
+        explain: isAnim ? 'Être vivant → います.' : 'Objet inanimé → あります.'
+      };
+    }
+
+    // =========================================================================
+    // DATA: PARTICLES (38 questions fixes + générateur infini)
     // =========================================================================
     const PARTICLE_ITEMS = [
-      { id: 'p1', scope: 'SEEN', topic: 'に / で', cue: 'Destination de déplacement', sentence: '学校（ ） 行きます。', translation: 'Je vais à l’école.', answer: 'に', options: ['に', 'で', 'が', 'を'], explain: 'に marque la destination avec 行きます・来ます・帰ります.' },
-      { id: 'p2', scope: 'SEEN', topic: 'に / で', cue: 'Lieu d’une action', sentence: '図書館（ ） べんきょうします。', translation: 'J’étudie à la bibliothèque.', answer: 'で', options: ['に', 'で', 'が', 'は'], explain: 'で marque le lieu où se déroule une action active.' },
-      { id: 'p3', scope: 'SEEN', topic: 'に / で', cue: 'Moyen de transport', sentence: '電車（ ） 行きます。', translation: 'J’y vais en train.', answer: 'で', options: ['に', 'で', 'を', 'の'], explain: 'で indique le moyen de transport ou l’outil.' },
-      { id: 'p4', scope: 'SEEN', topic: 'に / で', cue: 'Présence statique (être vivant)', sentence: '家に ねこ（ ） います。', translation: 'Il y a un chat dans la maison.', answer: 'が', options: ['が', 'に', 'で', 'を'], explain: 'Le sujet d’existence avec いる/ある prend が.' },
-      { id: 'p5', scope: 'SEEN', topic: 'に / で', cue: 'Lieu de résidence (état)', sentence: '日本（ ） 住んでいます。', translation: 'J’habite au Japon.', answer: 'に', options: ['に', 'で', 'へ', 'と'], explain: '住む (habiter) demande に.' },
-      { id: 'p6', scope: 'SEEN', topic: 'に / で', cue: 'Heure précise avec chiffre', sentence: '8時（ ） 起きます。', translation: 'Je me lève à 8 heures.', answer: 'に', options: ['に', 'で', '∅ (rien)', 'は'], explain: 'に est obligatoire après une heure chiffrée.' },
-      { id: 'p7', scope: 'SEEN', topic: 'に / で', cue: 'Repère relatif à maintenant', sentence: '明日（ ） テストがあります。', translation: 'Demain, il y a un test.', answer: '∅ (rien)', options: ['∅ (rien)', 'に', 'で', 'を'], explain: 'Pas de に avec 昨日, 明日, 毎週, 今.' },
-      { id: 'p8', scope: 'SEEN', topic: 'ね / よ', cue: 'Miroir : ressenti partagé', sentence: '今日は 暑い です（ ）。', translation: 'Il fait chaud aujourd’hui, n’est-ce pas ?', answer: 'ね', options: ['ね', 'よ', 'か', 'に'], explain: 'ね cherche l’accord sur une impression partagée.' },
-      { id: 'p9', scope: 'SEEN', topic: 'ね / よ', cue: 'Projecteur : info nouvelle', sentence: 'この本は おもしろいです（ ）。', translation: 'Ce livre est intéressant, tu sais.', answer: 'よ', options: ['ね', 'よ', 'に', 'で'], explain: 'よ apporte une information que l’autre ne connaît pas.' },
-      { id: 'p10', scope: 'SEEN', topic: 'Goûts', cue: 'Objet du sentiment avec すき', sentence: 'わたしは 音楽（ ） すきです。', translation: 'J’aime la musique.', answer: 'が', options: ['が', 'を', 'に', 'で'], explain: 'Avec すき／きらい, on utilise toujours が.' },
-      { id: 'p11', scope: 'BONUS', topic: 'Bonus N5', cue: 'COD du verbe', sentence: '水（ ） 飲みます。', translation: 'Je bois de l’eau.', answer: 'を', options: ['を', 'に', 'が', 'へ'], explain: 'を marque le complément d’objet direct.' },
-      { id: 'p12', scope: 'BONUS', topic: 'Bonus N5', cue: 'Possession / lien', sentence: 'わたし（ ） 本です。', translation: 'C’est mon livre.', answer: 'の', options: ['の', 'は', 'で', 'と'], explain: 'の relie deux noms.' },
-      { id: 'p13', scope: 'BONUS', topic: 'Bonus N5', cue: 'Aussi', sentence: 'わたし（ ） 行きます。', translation: 'Moi aussi, j’y vais.', answer: 'も', options: ['も', 'は', 'が', 'の'], explain: 'も remplace は/が pour dire « aussi ».' },
-      { id: 'p14', scope: 'BONUS', topic: 'Bonus N5', cue: 'Accompagnement (avec)', sentence: '友だち（ ） 話します。', translation: 'Je parle avec un ami.', answer: 'と', options: ['と', 'で', 'に', 'を'], explain: 'と signifie « avec » devant un verbe d’échange.' },
-      { id: 'p15', scope: 'BONUS', topic: 'Bonus N5', cue: 'Bornes temporelles', sentence: '9時（ ） 5時（ ） はたらきます。', translation: 'Je travaille de 9h à 5h.', answer: 'から／まで', options: ['から／まで', 'に／で', 'と／や', 'の／を'], explain: 'から = point de départ, まで = point d’arrivée.' },
-      { id: 'p16', scope: 'SEEN', topic: 'に / で', cue: 'Lieu d’une action (manger)', sentence: 'レストラン（ ） ラーメンを 食べます。', translation: 'Je mange des ramen au restaurant.', answer: 'で', options: ['で', 'に', 'を', 'へ'], explain: 'Manger est une action active → で.' },
-      { id: 'p17', scope: 'SEEN', topic: 'に / で', cue: 'Outil / moyen', sentence: 'ペン（ ） 名前を 書きます。', translation: 'J’écris mon nom avec un stylo.', answer: 'で', options: ['で', 'に', 'と', 'を'], explain: 'で indique l’outil ou le moyen utilisé.' },
-      { id: 'p18', scope: 'SEEN', topic: 'に / で', cue: 'Langue utilisée', sentence: '日本語（ ） 話します。', translation: 'Je parle en japonais.', answer: 'で', options: ['で', 'に', 'を', 'が'], explain: 'La langue comme moyen de communication prend で.' },
-      { id: 'p19', scope: 'SEEN', topic: 'に / で', cue: 'Manière (seul)', sentence: 'ひとり（ ） 映画を 見ます。', translation: 'Je regarde un film seul.', answer: 'で', options: ['で', 'に', 'と', 'を'], explain: 'ひとりで = tout seul (manière).' },
-      { id: 'p20', scope: 'SEEN', topic: 'に / で', cue: 'Lieu d’existence statique', sentence: '机の 上（ ） 鍵が あります。', translation: 'Les clés sont sur le bureau.', answer: 'に', options: ['に', 'で', 'が', 'を'], explain: 'ある/いる demandent に pour le lieu.' },
-      { id: 'p21', scope: 'SEEN', topic: 'に / で', cue: 'Repère relatif (chaque matin)', sentence: '毎朝（ ） コーヒーを 飲みます。', translation: 'Chaque matin, je bois du café.', answer: '∅ (rien)', options: ['∅ (rien)', 'に', 'で', 'は'], explain: 'Jamais de に après 毎〜.' },
-      { id: 'p22', scope: 'SEEN', topic: 'に / で', cue: 'Retour vers un lieu', sentence: '7時に 家（ ） 帰ります。', translation: 'Je rentre à la maison à 7h.', answer: 'に', options: ['に', 'で', 'を', 'が'], explain: 'Destination du déplacement avec 帰ります.' },
-      { id: 'p23', scope: 'SEEN', topic: 'に / で', cue: 'Lieu d’un événement / travail', sentence: '会社（ ） 働きます。', translation: 'Je travaille dans une entreprise.', answer: 'で', options: ['で', 'に', 'を', 'が'], explain: 'Travailler est une action active → で.' },
-      { id: 'p24', scope: 'SEEN', topic: 'に / で', cue: 'Date précise', sentence: '5月3日（ ） 東京へ 行きます。', translation: 'Je vais à Tokyo le 3 mai.', answer: 'に', options: ['に', 'で', '∅ (rien)', 'の'], explain: 'Date chiffrée → に obligatoire.' },
-      { id: 'p25', scope: 'SEEN', topic: 'ね / よ', cue: 'Confirmation d’une info commune', sentence: '明日は 日曜日です（ ）。', translation: 'Demain, c’est bien dimanche, hein ?', answer: 'ね', options: ['ね', 'よ', 'を', 'で'], explain: 'Les deux le savent : on confirme avec ね.' },
-      { id: 'p26', scope: 'SEEN', topic: 'ね / よ', cue: 'Prévenir / avertir', sentence: 'あしたは テストが あります（ ）！', translation: 'Je te rappelle qu’il y a un test demain !', answer: 'よ', options: ['よ', 'ね', 'か', 'が'], explain: 'Attirer l’attention sur un fait → よ.' },
+      { id: 'p1', scope: 'SEEN', topic: 'に / で', cue: 'Destination de déplacement', sentence: '学校（ ） 行きます。', kana: 'がっこう（ ） いきます。', translation: 'Je vais à l’école.', answer: 'に', options: ['に', 'で', 'が', 'を'], explain: 'に marque la destination avec 行きます・来ます・帰ります.' },
+      { id: 'p2', scope: 'SEEN', topic: 'に / で', cue: 'Lieu d’une action', sentence: '図書館（ ） べんきょうします。', kana: 'としょかん（ ） べんきょうします。', translation: 'J’étudie à la bibliothèque.', answer: 'で', options: ['に', 'で', 'が', 'は'], explain: 'で marque le lieu où se déroule une action active.' },
+      { id: 'p3', scope: 'SEEN', topic: 'に / で', cue: 'Moyen de transport', sentence: '電車（ ） 行きます。', kana: 'でんしゃ（ ） いきます。', translation: 'J’y vais en train.', answer: 'で', options: ['に', 'で', 'を', 'の'], explain: 'で indique le moyen de transport ou l’outil.' },
+      { id: 'p4', scope: 'SEEN', topic: 'に / で', cue: 'Présence statique (être vivant)', sentence: '家に ねこ（ ） います。', kana: 'いえに ねこ（ ） います。', translation: 'Il y a un chat dans la maison.', answer: 'が', options: ['が', 'に', 'で', 'を'], explain: 'Le sujet d’existence avec いる/ある prend が.' },
+      { id: 'p5', scope: 'SEEN', topic: 'に / で', cue: 'Lieu de résidence (état)', sentence: '日本（ ） 住んでいます。', kana: 'にほん（ ） すんでいます。', translation: 'J’habite au Japon.', answer: 'に', options: ['に', 'で', 'へ', 'と'], explain: '住む (habiter) demande に.' },
+      { id: 'p6', scope: 'SEEN', topic: 'に / で', cue: 'Heure précise avec chiffre', sentence: '8時（ ） 起きます。', kana: 'はちじ（ ） おきます。', translation: 'Je me lève à 8 heures.', answer: 'に', options: ['に', 'で', '∅ (rien)', 'は'], explain: 'に est obligatoire après une heure chiffrée.' },
+      { id: 'p7', scope: 'SEEN', topic: 'に / で', cue: 'Repère relatif à maintenant', sentence: '明日（ ） テストがあります。', kana: 'あした（ ） テストがあります。', translation: 'Demain, il y a un test.', answer: '∅ (rien)', options: ['∅ (rien)', 'に', 'で', 'を'], explain: 'Pas de に avec 昨日, 明日, 毎週, 今.' },
+      { id: 'p8', scope: 'SEEN', topic: 'ね / よ', cue: 'Miroir : ressenti partagé', sentence: '今日は 暑い です（ ）。', kana: 'きょうは あつい です（ ）。', translation: 'Il fait chaud aujourd’hui, n’est-ce pas ?', answer: 'ね', options: ['ね', 'よ', 'か', 'に'], explain: 'ね cherche l’accord sur une impression partagée.' },
+      { id: 'p9', scope: 'SEEN', topic: 'ね / よ', cue: 'Projecteur : info nouvelle', sentence: 'この本は おもしろいです（ ）。', kana: 'このほんは おもしろいです（ ）。', translation: 'Ce livre est intéressant, tu sais.', answer: 'よ', options: ['ね', 'よ', 'に', 'で'], explain: 'よ apporte une information que l’autre ne connaît pas.' },
+      { id: 'p10', scope: 'SEEN', topic: 'Goûts', cue: 'Objet du sentiment avec すき', sentence: 'わたしは 音楽（ ） すきです。', kana: 'わたしは おんがく（ ） すきです。', translation: 'J’aime la musique.', answer: 'が', options: ['が', 'を', 'に', 'で'], explain: 'Avec すき／きらい, on utilise toujours が.' },
+      { id: 'p11', scope: 'BONUS', topic: 'Bonus N5', cue: 'COD du verbe', sentence: '水（ ） 飲みます。', kana: 'みず（ ） のみます。', translation: 'Je bois de l’eau.', answer: 'を', options: ['を', 'に', 'が', 'へ'], explain: 'を marque le complément d’objet direct.' },
+      { id: 'p12', scope: 'BONUS', topic: 'Bonus N5', cue: 'Possession / lien', sentence: 'わたし（ ） 本です。', kana: 'わたし（ ） ほんです。', translation: 'C’est mon livre.', answer: 'の', options: ['の', 'は', 'で', 'と'], explain: 'の relie deux noms.' },
+      { id: 'p13', scope: 'BONUS', topic: 'Bonus N5', cue: 'Aussi', sentence: 'わたし（ ） 行きます。', kana: 'わたし（ ） いきます。', translation: 'Moi aussi, j’y vais.', answer: 'も', options: ['も', 'は', 'が', 'の'], explain: 'も remplace は/が pour dire « aussi ».' },
+      { id: 'p14', scope: 'BONUS', topic: 'Bonus N5', cue: 'Accompagnement (avec)', sentence: '友だち（ ） 話します。', kana: 'ともだち（ ） はなします。', translation: 'Je parle avec un ami.', answer: 'と', options: ['と', 'で', 'に', 'を'], explain: 'と signifie « avec » devant un verbe d’échange.' },
+      { id: 'p15', scope: 'BONUS', topic: 'Bonus N5', cue: 'Bornes temporelles', sentence: '9時（ ） 5時（ ） はたらきます。', kana: 'くじ（ ） ごじ（ ） はたらきます。', translation: 'Je travaille de 9h à 5h.', answer: 'から／まで', options: ['から／まで', 'に／で', 'と／や', 'の／を'], explain: 'から = point de départ, まで = point d’arrivée.' },
+      { id: 'p16', scope: 'SEEN', topic: 'に / で', cue: 'Lieu d’une action (manger)', sentence: 'レストラン（ ） ラーメンを 食べます。', kana: 'レストラン（ ） ラーメンを たべます。', translation: 'Je mange des ramen au restaurant.', answer: 'で', options: ['で', 'に', 'を', 'へ'], explain: 'Manger est une action active → で.' },
+      { id: 'p17', scope: 'SEEN', topic: 'に / で', cue: 'Outil / moyen', sentence: 'ペン（ ） 名前を 書きます。', kana: 'ペン（ ） なまえを かきます。', translation: 'J’écris mon nom avec un stylo.', answer: 'で', options: ['で', 'に', 'と', 'を'], explain: 'で indique l’outil ou le moyen utilisé.' },
+      { id: 'p18', scope: 'SEEN', topic: 'に / で', cue: 'Langue utilisée', sentence: '日本語（ ） 話します。', kana: 'にほんご（ ） はなします。', translation: 'Je parle en japonais.', answer: 'で', options: ['で', 'に', 'を', 'が'], explain: 'La langue comme moyen de communication prend で.' },
+      { id: 'p19', scope: 'SEEN', topic: 'に / で', cue: 'Manière (seul)', sentence: 'ひとり（ ） 映画を 見ます。', kana: 'ひとり（ ） えいがを みます。', translation: 'Je regarde un film seul.', answer: 'で', options: ['で', 'に', 'と', 'を'], explain: 'ひとりで = tout seul (manière).' },
+      { id: 'p20', scope: 'SEEN', topic: 'に / で', cue: 'Lieu d’existence statique', sentence: '机の 上（ ） 鍵が あります。', kana: 'つくえの うえ（ ） かぎが あります。', translation: 'Les clés sont sur le bureau.', answer: 'に', options: ['に', 'で', 'が', 'を'], explain: 'ある/いる demandent に pour le lieu.' },
+      { id: 'p21', scope: 'SEEN', topic: 'に / で', cue: 'Repère relatif (chaque matin)', sentence: '毎朝（ ） コーヒーを 飲みます。', kana: 'まいあさ（ ） コーヒーを のみます。', translation: 'Chaque matin, je bois du café.', answer: '∅ (rien)', options: ['∅ (rien)', 'に', 'で', 'は'], explain: 'Jamais de に après 毎〜.' },
+      { id: 'p22', scope: 'SEEN', topic: 'に / で', cue: 'Retour vers un lieu', sentence: '7時に 家（ ） 帰ります。', kana: 'しちじに いえ（ ） かえります。', translation: 'Je rentre à la maison à 7h.', answer: 'に', options: ['に', 'で', 'を', 'が'], explain: 'Destination du déplacement avec 帰ります.' },
+      { id: 'p23', scope: 'SEEN', topic: 'に / で', cue: 'Lieu d’un événement / travail', sentence: '会社（ ） 働きます。', kana: 'かいしゃ（ ） はたらきます。', translation: 'Je travaille dans une entreprise.', answer: 'で', options: ['で', 'に', 'を', 'が'], explain: 'Travailler est une action active → で.' },
+      { id: 'p24', scope: 'SEEN', topic: 'に / で', cue: 'Date précise', sentence: '5月3日（ ） 東京へ 行きます。', kana: 'ごがつみっか（ ） とうきょうへ いきます。', translation: 'Je vais à Tokyo le 3 mai.', answer: 'に', options: ['に', 'で', '∅ (rien)', 'の'], explain: 'Date chiffrée → に obligatoire.' },
+      { id: 'p25', scope: 'SEEN', topic: 'ね / よ', cue: 'Confirmation d’une info commune', sentence: '明日は 日曜日です（ ）。', kana: 'あしたは にちようびです（ ）。', translation: 'Demain, c’est bien dimanche, hein ?', answer: 'ね', options: ['ね', 'よ', 'を', 'で'], explain: 'Les deux le savent : on confirme avec ね.' },
+      { id: 'p26', scope: 'SEEN', topic: 'ね / よ', cue: 'Prévenir / avertir', sentence: 'あしたは テストが あります（ ）！', kana: 'あしたは テストが あります（ ）！', translation: 'Je te rappelle qu’il y a un test demain !', answer: 'よ', options: ['よ', 'ね', 'か', 'が'], explain: 'Attirer l’attention sur un fait → よ.' },
       { id: 'p27', scope: 'SEEN', topic: 'ね / よ', cue: 'En mangeant le même gâteau', sentence: 'この ケーキ、おいしいです（ ）！', translation: 'Ce gâteau est délicieux, n’est-ce pas !', answer: 'ね', options: ['ね', 'よ', 'の', 'で'], explain: 'Impression partagée sur le moment → ね.' },
-      { id: 'p28', scope: 'SEEN', topic: 'Goûts', cue: 'Ce qu’on déteste', sentence: 'ぼくは 納豆（ ） きらいです。', translation: 'Je déteste le natto.', answer: 'が', options: ['が', 'を', 'に', 'で'], explain: 'Avec きらい aussi, toujours が.' },
-      { id: 'p29', scope: 'SEEN', topic: 'Goûts', cue: 'Ce qu’on adore', sentence: '妹は ねこ（ ） だいすきです。', translation: 'Ma petite sœur adore les chats.', answer: 'が', options: ['が', 'を', 'の', 'と'], explain: 'Avec だいすき → toujours が.' },
-      { id: 'p30', scope: 'BONUS', topic: 'Bonus N5', cue: 'Liste non exhaustive (entre autres)', sentence: 'りんご（ ） バナナを 買いました。', translation: 'J’ai acheté des pommes, des bananes, etc.', answer: 'や', options: ['や', 'と', 'も', 'に'], explain: 'や = liste ouverte (« entre autres »).' },
-      { id: 'p31', scope: 'BONUS', topic: 'Bonus N5', cue: 'Direction', sentence: '大阪（ ） 行きます。', translation: 'Je vais en direction d’Osaka.', answer: 'へ', options: ['へ', 'で', 'を', 'が'], explain: 'へ (prononcé « e ») marque la direction.' },
-      { id: 'p32', scope: 'BONUS', topic: 'Bonus N5', cue: 'COD (écouter)', sentence: '音楽（ ） 聞きます。', translation: 'J’écoute de la musique.', answer: 'を', options: ['を', 'が', 'に', 'で'], explain: 'COD du verbe 聞く → を.' },
-      { id: 'p33', scope: 'BONUS', topic: 'Bonus N5', cue: 'COD (regarder)', sentence: 'テレビ（ ） 見ます。', translation: 'Je regarde la télé.', answer: 'を', options: ['を', 'に', 'が', 'で'], explain: 'COD du verbe 見る → を.' },
-      { id: 'p34', scope: 'BONUS', topic: 'Bonus N5', cue: 'Lien entre deux noms', sentence: '日本語（ ） 先生です。', translation: 'C’est le professeur de japonais.', answer: 'の', options: ['の', 'を', 'に', 'は'], explain: 'の relie deux noms.' },
-      { id: 'p35', scope: 'BONUS', topic: 'Bonus N5', cue: 'Même action (aussi)', sentence: 'コーヒー（ ） 飲みます。', translation: 'Je bois aussi du café.', answer: 'も', options: ['も', 'を', 'に', 'と'], explain: 'も remplace を/は/が pour dire « aussi ».' },
-      { id: 'p36', scope: 'SEEN', topic: 'に / で', cue: 'Lieu d’action (jouer)', sentence: '公園（ ） 子どもが 遊びます。', translation: 'Les enfants jouent dans le parc.', answer: 'で', options: ['で', 'に', 'が', 'へ'], explain: 'Jouer = action active → で.' },
-      { id: 'p37', scope: 'SEEN', topic: 'に / で', cue: 'Entrer dans un lieu', sentence: 'へや（ ） 入ります。', translation: 'J’entre dans la chambre.', answer: 'に', options: ['に', 'で', 'を', 'と'], explain: '入る (entrer) demande に.' },
-      { id: 'p38', scope: 'SEEN', topic: 'に / で', cue: 'Lieu de rencontre', sentence: '駅の前（ ） 友だちを 待ちます。', translation: 'J’attends un ami devant la gare.', answer: 'で', options: ['で', 'に', 'を', 'へ'], explain: 'Attendre à un endroit précis → で.' },
+      { id: 'p28', scope: 'SEEN', topic: 'Goûts', cue: 'Ce qu’on déteste', sentence: 'ぼくは 納豆（ ） きらいです。', kana: 'ぼくは なっとう（ ） きらいです。', translation: 'Je déteste le natto.', answer: 'が', options: ['が', 'を', 'に', 'で'], explain: 'Avec きらい aussi, toujours が.' },
+      { id: 'p29', scope: 'SEEN', topic: 'Goûts', cue: 'Ce qu’on adore', sentence: '妹は ねこ（ ） だいすきです。', kana: 'いもうとは ねこ（ ） だいすきです。', translation: 'Ma petite sœur adore les chats.', answer: 'が', options: ['が', 'を', 'の', 'と'], explain: 'Avec だいすき → toujours が.' },
+      { id: 'p30', scope: 'BONUS', topic: 'Bonus N5', cue: 'Liste non exhaustive (entre autres)', sentence: 'りんご（ ） バナナを 買いました。', kana: 'りんご（ ） バナナを かいました。', translation: 'J’ai acheté des pommes, des bananes, etc.', answer: 'や', options: ['や', 'と', 'も', 'に'], explain: 'や = liste ouverte (« entre autres »).' },
+      { id: 'p31', scope: 'BONUS', topic: 'Bonus N5', cue: 'Direction', sentence: '大阪（ ） 行きます。', kana: 'おおさか（ ） いきます。', translation: 'Je vais en direction d’Osaka.', answer: 'へ', options: ['へ', 'で', 'を', 'が'], explain: 'へ (prononcé « e ») marque la direction.' },
+      { id: 'p32', scope: 'BONUS', topic: 'Bonus N5', cue: 'COD (écouter)', sentence: '音楽（ ） 聞きます。', kana: 'おんがく（ ） ききます。', translation: 'J’écoute de la musique.', answer: 'を', options: ['を', 'が', 'に', 'で'], explain: 'COD du verbe 聞く → を.' },
+      { id: 'p33', scope: 'BONUS', topic: 'Bonus N5', cue: 'COD (regarder)', sentence: 'テレビ（ ） 見ます。', kana: 'テレビ（ ） みます。', translation: 'Je regarde la télé.', answer: 'を', options: ['を', 'に', 'が', 'で'], explain: 'COD du verbe 見る → を.' },
+      { id: 'p34', scope: 'BONUS', topic: 'Bonus N5', cue: 'Lien entre deux noms', sentence: '日本語（ ） 先生です。', kana: 'にほんご（ ） せんせいです。', translation: 'C’est le professeur de japonais.', answer: 'の', options: ['の', 'を', 'に', 'は'], explain: 'の relie deux noms.' },
+      { id: 'p35', scope: 'BONUS', topic: 'Bonus N5', cue: 'Même action (aussi)', sentence: 'コーヒー（ ） 飲みます。', kana: 'コーヒー（ ） のみます。', translation: 'Je bois aussi du café.', answer: 'も', options: ['も', 'を', 'に', 'と'], explain: 'も remplace を/は/が pour dire « aussi ».' },
+      { id: 'p36', scope: 'SEEN', topic: 'に / で', cue: 'Lieu d’action (jouer)', sentence: '公園（ ） 子どもが 遊びます。', kana: 'こうえん（ ） こどもが あそびます。', translation: 'Les enfants jouent dans le parc.', answer: 'で', options: ['で', 'に', 'が', 'へ'], explain: 'Jouer = action active → で.' },
+      { id: 'p37', scope: 'SEEN', topic: 'に / で', cue: 'Entrer dans un lieu', sentence: 'へや（ ） 入ります。', kana: 'へや（ ） はいります。', translation: 'J’entre dans la chambre.', answer: 'に', options: ['に', 'で', 'を', 'と'], explain: '入る (entrer) demande に.' },
+      { id: 'p38', scope: 'SEEN', topic: 'に / で', cue: 'Lieu de rencontre', sentence: '駅の前（ ） 友だちを 待ちます。', kana: 'えきのまえ（ ） ともだちを まちます。', translation: 'J’attends un ami devant la gare.', answer: 'で', options: ['で', 'に', 'を', 'へ'], explain: 'Attendre à un endroit précis → で.' },
     ];
 
     // =========================================================================
-    // DATA: QCM MIX (35 questions variées)
+    // DATA: QCM MIX (35 questions fixes + générateur infini)
     // =========================================================================
     const QCM_ITEMS = [
       { id: 'q1', scope: 'SEEN', topic: 'Démonstratifs', cue: '[près de moi] objet seul', sentence: '（ ）は わたしの さいふです。', translation: 'Ceci est mon portefeuille.', answer: 'これ', options: ['これ', 'それ', 'あれ', 'この'], explain: 'これ s’emploie seul pour un objet près du locuteur.' },
@@ -870,35 +1187,35 @@
       { id: 'q4', scope: 'SEEN', topic: 'Démonstratifs', cue: '[loin de nous deux] lieu', sentence: 'えきは （ ）です。', translation: 'La gare est là-bas.', answer: 'あそこ', options: ['ここ', 'そこ', 'あそこ', 'どこ'], explain: 'あそこ indique un lieu loin des deux interlocuteurs.' },
       { id: 'q5', scope: 'SEEN', topic: 'Interrogatifs', cue: 'Demander la nature d’un objet', sentence: 'これは （ ）ですか。', translation: 'Qu’est-ce que c’est ?', answer: 'なん', options: ['なん', 'どこ', 'だれ', 'どれ'], explain: 'なに devient なん devant d, t, n.' },
       { id: 'q6', scope: 'SEEN', topic: 'Interrogatifs', cue: 'Demander qui (poli)', sentence: 'あのひとは （ ）ですか。', translation: 'Qui est cette personne ?', answer: 'どなた', options: ['どなた', 'どこ', 'なん', 'どの'], explain: 'どなた est la forme plus polie de だれ.' },
-      { id: 'q7', scope: 'SEEN', topic: 'Verbes', cue: 'Forme négative polie de 食べます', sentence: '朝ごはんを （ ）。', translation: 'Je ne mange pas le petit-déjeuner.', answer: '食べません', options: ['食べません', '食べました', '食べませんでした', '食べます'], explain: 'Présent négatif poli : 〜ません.' },
+      { id: 'q7', scope: 'SEEN', topic: 'Verbes', cue: 'Forme négative polie de 食べます', sentence: '朝ごはんを （ ）。', kana: 'あさごはんを （ ）。', translation: 'Je ne mange pas le petit-déjeuner.', answer: '食べません', options: ['食べません', '食べました', '食べませんでした', '食べます'], explain: 'Présent négatif poli : 〜ません.' },
       { id: 'q8', scope: 'SEEN', topic: 'Adjectifs', cue: 'Piège : faux ami en い', sentence: 'このへやは （ ）。', translation: 'Cette chambre n’est pas propre.', answer: 'きれいじゃないです', options: ['きれいじゃないです', 'きれくないです', 'きれいではない', 'きれくありません'], explain: 'きれい est un adjectif en な (pas en い).' },
       { id: 'q9', scope: 'SEEN', topic: 'Nombres & Heure', cue: 'Irrégularité des centaines', sentence: '300 は （ ）です。', translation: '300 se lit...', answer: 'さんびゃく', options: ['さんびゃく', 'さんひゃく', 'さんぴゃく', 'さんぜん'], explain: '300 = さんびゃく, 600 = ろっぴゃく, 800 = はっぴゃく.' },
-      { id: 'q10', scope: 'SEEN', topic: 'Nombres & Heure', cue: 'Heure irrégulière', sentence: 'いま 4時（ ）です。', translation: 'Il est 4 heures.', answer: 'よじ', options: ['よじ', 'よんじ', 'しじ', 'くうじ'], explain: '4h = よじ, 7h = しちじ, 9h = くじ.' },
-      { id: 'q11', scope: 'SEEN', topic: 'Particules', cue: 'Lieu d’action', sentence: '家で 本を （ ）。', translation: 'Je lis un livre à la maison.', answer: '読みます（で）', options: ['読みます（で）', 'います（に）', '行きます（に）', '住みます（で）'], explain: 'Action active à un endroit = particule で.' },
-      { id: 'q12', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Existence d’un être vivant', sentence: '公園に 犬が （ ）。', translation: 'Il y a un chien dans le parc.', answer: 'います', options: ['います', 'あります', 'します', 'です'], explain: 'います pour les êtres vivants, あります pour les objets.' },
-      { id: 'q13', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Permission polie', sentence: '写真を とって（ ）ですか。', translation: 'Puis-je prendre une photo ?', answer: 'もいい', options: ['もいい', 'はいけない', 'ください', 'います'], explain: '〜てもいいです = permission.' },
-      { id: 'q14', scope: 'BONUS', topic: 'Bonus Comparaisons', cue: 'Comparaison', sentence: '電車は バス（ ） 速いです。', translation: 'Le train est plus rapide que le bus.', answer: 'より', options: ['より', 'まで', 'から', 'や'], explain: 'Bより introduit le terme comparé.' },
-      { id: 'q15', scope: 'SEEN', topic: 'Démonstratifs', cue: '[loin des deux] devant un nom', sentence: '（ ）ビルの 名前は なんですか。', translation: 'Quel est le nom de cet immeuble là-bas ?', answer: 'あの', options: ['あの', 'あれ', 'この', 'その'], explain: 'Devant un nom, loin des deux → あの.' },
+      { id: 'q10', scope: 'SEEN', topic: 'Nombres & Heure', cue: 'Heure irrégulière', sentence: 'いま 4時（ ）です。', kana: 'いま よじ（ ）です。', translation: 'Il est 4 heures.', answer: 'よじ', options: ['よじ', 'よんじ', 'しじ', 'くうじ'], explain: '4h = よじ, 7h = しちじ, 9h = くじ.' },
+      { id: 'q11', scope: 'SEEN', topic: 'Particules', cue: 'Lieu d’action', sentence: '家で 本を （ ）。', kana: 'いえで ほんを （ ）。', translation: 'Je lis un livre à la maison.', answer: '読みます（で）', options: ['読みます（で）', 'います（に）', '行きます（に）', '住みます（で）'], explain: 'Action active à un endroit = particule で.' },
+      { id: 'q12', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Existence d’un être vivant', sentence: '公園に 犬が （ ）。', kana: 'こうえんに いぬが （ ）。', translation: 'Il y a un chien dans le parc.', answer: 'います', options: ['います', 'あります', 'します', 'です'], explain: 'います pour les êtres vivants, あります pour les objets.' },
+      { id: 'q13', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Permission polie', sentence: '写真を とって（ ）ですか。', kana: 'しゃしんを とって（ ）ですか。', translation: 'Puis-je prendre une photo ?', answer: 'もいい', options: ['もいい', 'はいけない', 'ください', 'います'], explain: '〜てもいいです = permission.' },
+      { id: 'q14', scope: 'BONUS', topic: 'Bonus Comparaisons', cue: 'Comparaison', sentence: '電車は バス（ ） 速いです。', kana: 'でんしゃは バス（ ） はやいです。', translation: 'Le train est plus rapide que le bus.', answer: 'より', options: ['より', 'まで', 'から', 'や'], explain: 'Bより introduit le terme comparé.' },
+      { id: 'q15', scope: 'SEEN', topic: 'Démonstratifs', cue: '[loin des deux] devant un nom', sentence: '（ ）ビルの 名前は なんですか。', kana: '（ ）ビルの なまえは なんですか。', translation: 'Quel est le nom de cet immeuble là-bas ?', answer: 'あの', options: ['あの', 'あれ', 'この', 'その'], explain: 'Devant un nom, loin des deux → あの.' },
       { id: 'q16', scope: 'SEEN', topic: 'Démonstratifs', cue: 'Question « lequel » (devant un nom)', sentence: 'あなたの かばんは （ ）かばんですか。', translation: 'Quel sac est le vôtre ?', answer: 'どの', options: ['どの', 'どれ', 'どこ', 'だれ'], explain: 'どの + nom = « quel… ? ».' },
-      { id: 'q17', scope: 'SEEN', topic: 'Démonstratifs', cue: 'Question « lequel » (seul)', sentence: 'たなかさんの 本は （ ）ですか。', translation: 'Lequel est le livre de Tanaka ?', answer: 'どれ', options: ['どれ', 'どの', 'どこ', 'これ'], explain: 'どれ s’emploie seul sans nom derrière.' },
+      { id: 'q17', scope: 'SEEN', topic: 'Démonstratifs', cue: 'Question « lequel » (seul)', sentence: 'たなかさんの 本は （ ）ですか。', kana: 'たなかさんの ほんは （ ）ですか。', translation: 'Lequel est le livre de Tanaka ?', answer: 'どれ', options: ['どれ', 'どの', 'どこ', 'これ'], explain: 'どれ s’emploie seul sans nom derrière.' },
       { id: 'q18', scope: 'SEEN', topic: 'Interrogatifs', cue: 'Demander où', sentence: 'トイレは （ ）ですか。', translation: 'Où sont les toilettes ?', answer: 'どこ', options: ['どこ', 'だれ', 'なん', 'いつ'], explain: 'どこ = où.' },
       { id: 'q19', scope: 'SEEN', topic: 'Interrogatifs', cue: 'Demander quand', sentence: 'テストは （ ）ですか。', translation: 'Quand est le test ?', answer: 'いつ', options: ['いつ', 'どこ', 'いくら', 'だれ'], explain: 'いつ = quand.' },
       { id: 'q20', scope: 'SEEN', topic: 'Interrogatifs', cue: 'Demander le prix', sentence: 'この ペンは （ ）ですか。', translation: 'Combien coûte ce stylo ?', answer: 'いくら', options: ['いくら', 'いつ', 'どこ', 'だれ'], explain: 'いくら = combien (prix).' },
-      { id: 'q21', scope: 'SEEN', topic: 'Adjectifs', cue: 'Passé de いい (bon)', sentence: 'きのうの 天気は （ ）。', translation: 'Le temps d’hier était beau/bon.', answer: 'よかったです', options: ['よかったです', 'いかったです', 'よくなかったです', 'いでした'], explain: 'Exception : いい → よかったです.' },
+      { id: 'q21', scope: 'SEEN', topic: 'Adjectifs', cue: 'Passé de いい (bon)', sentence: 'きのうの 天気は （ ）。', kana: 'きのうの てんきは （ ）。', translation: 'Le temps d’hier était beau/bon.', answer: 'よかったです', options: ['よかったです', 'いかったです', 'よくなかったです', 'いでした'], explain: 'Exception : いい → よかったです.' },
       { id: 'q22', scope: 'SEEN', topic: 'Adjectifs', cue: 'Négatif de 高い (cher)', sentence: 'この かばんは （ ）。', translation: 'Ce sac n’est pas cher.', answer: '高くないです', options: ['高くないです', '高いじゃないです', '高かった', '高くないでした'], explain: 'Adj. い : -い → -くないです.' },
       { id: 'q23', scope: 'SEEN', topic: 'Adjectifs', cue: 'Passé négatif de おいしい', sentence: 'その ラーメンは （ ）。', translation: 'Ces ramen n’étaient pas bons.', answer: 'おいしくなかったです', options: ['おいしくなかったです', 'おいしくないでした', 'おいしかったです', 'おいしいじゃなかった'], explain: 'Adj. い passé nég. : -い → -くなかったです.' },
       { id: 'q24', scope: 'SEEN', topic: 'Adjectifs', cue: 'Devant un nom (adj. な)', sentence: 'これは （ ）まちです。', translation: 'C’est une ville calme.', answer: 'しずかな', options: ['しずかな', 'しずか', 'しずかい', 'しずかの'], explain: 'Un adjectif en な prend な devant un nom.' },
-      { id: 'q25', scope: 'SEEN', topic: 'Verbes', cue: 'Piège Godan en -eru', sentence: '5時に 家へ （ ）。', translation: 'Je rentre à la maison à 5h.', answer: 'かえります', options: ['かえります', 'かえます', 'かえします', 'かいます'], explain: '帰る est Godan → かえります.' },
-      { id: 'q26', scope: 'SEEN', topic: 'Verbes', cue: 'Invitation polie', sentence: 'いっしょに 映画を 見（ ）。', translation: 'Et si on allait voir un film ensemble ?', answer: 'ませんか', options: ['ませんか', 'ましょう', 'ました', 'ます'], explain: '〜ませんか = inviter poliment.' },
-      { id: 'q27', scope: 'SEEN', topic: 'Verbes', cue: 'Proposition avec entrain', sentence: 'ちょっと 休み（ ）！', translation: 'Reposons-nous un peu !', answer: 'ましょう', options: ['ましょう', 'ません', 'ました', 'ませんでした'], explain: '〜ましょう = proposer (« allons-y ! »).' },
-      { id: 'q28', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Existence d’un objet', sentence: '机の 上に 本が （ ）。', translation: 'Il y a un livre sur le bureau.', answer: 'あります', options: ['あります', 'います', 'です', 'します'], explain: 'Livre = inanimé → あります.' },
-      { id: 'q29', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Demande polie (SVP)', sentence: 'ここに 名前を 書いて（ ）。', translation: 'Écrivez votre nom ici, s’il vous plaît.', answer: 'ください', options: ['ください', 'もいい', 'はいけない', 'います'], explain: '〜てください = demande polie.' },
-      { id: 'q30', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Interdiction', sentence: 'ここで 食べて（ ）。', translation: 'Il est interdit de manger ici.', answer: 'はいけません', options: ['はいけません', 'もいいです', 'ください', 'います'], explain: '〜てはいけません = interdiction.' },
-      { id: 'q31', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Exception forme 〜て de いく', sentence: '今、学校へ （ ）います。', translation: 'Je suis en train d’aller à l’école.', answer: 'いって', options: ['いって', 'いいて', 'いくて', 'いきって'], explain: 'いく → いって (seule exception Godan en 〜く).' },
+      { id: 'q25', scope: 'SEEN', topic: 'Verbes', cue: 'Piège Godan en -eru', sentence: '5時に 家へ （ ）。', kana: 'ごじに いえへ （ ）。', translation: 'Je rentre à la maison à 5h.', answer: 'かえります', options: ['かえります', 'かえます', 'かえします', 'かいます'], explain: '帰る est Godan → かえります.' },
+      { id: 'q26', scope: 'SEEN', topic: 'Verbes', cue: 'Invitation polie', sentence: 'いっしょに 映画を 見（ ）。', kana: 'いっしょに えいがを み（ ）。', translation: 'Et si on allait voir un film ensemble ?', answer: 'ませんか', options: ['ませんか', 'ましょう', 'ました', 'ます'], explain: '〜ませんか = inviter poliment.' },
+      { id: 'q27', scope: 'SEEN', topic: 'Verbes', cue: 'Proposition avec entrain', sentence: 'ちょっと 休み（ ）！', kana: 'ちょっと やすみ（ ）！', translation: 'Reposons-nous un peu !', answer: 'ましょう', options: ['ましょう', 'ません', 'ました', 'ませんでした'], explain: '〜ましょう = proposer (« allons-y ! »).' },
+      { id: 'q28', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Existence d’un objet', sentence: '机の 上に 本が （ ）。', kana: 'つくえの うえに ほんが （ ）。', translation: 'Il y a un livre sur le bureau.', answer: 'あります', options: ['あります', 'います', 'です', 'します'], explain: 'Livre = inanimé → あります.' },
+      { id: 'q29', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Demande polie (SVP)', sentence: 'ここに 名前を 書いて（ ）。', kana: 'ここに なまえを かいて（ ）。', translation: 'Écrivez votre nom ici, s’il vous plaît.', answer: 'ください', options: ['ください', 'もいい', 'はいけない', 'います'], explain: '〜てください = demande polie.' },
+      { id: 'q30', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Interdiction', sentence: 'ここで 食べて（ ）。', kana: 'ここで たべて（ ）。', translation: 'Il est interdit de manger ici.', answer: 'はいけません', options: ['はいけません', 'もいいです', 'ください', 'います'], explain: '〜てはいけません = interdiction.' },
+      { id: 'q31', scope: 'BONUS', topic: 'Bonus Existence & 〜て', cue: 'Exception forme 〜て de いく', sentence: '今、学校へ （ ）います。', kana: 'いま、がっこうへ （ ）います。', translation: 'Je suis en train d’aller à l’école.', answer: 'いって', options: ['いって', 'いいて', 'いくて', 'いきって'], explain: 'いく → いって (seule exception Godan en 〜く).' },
       { id: 'q32', scope: 'SEEN', topic: 'Nombres & Heure', cue: 'Irrégularité des milliers', sentence: '8 000 は （ ）です。', translation: '8 000 se lit...', answer: 'はっせん', options: ['はっせん', 'はちせん', 'はっぴゃく', 'はちまん'], explain: '8 000 = はっせん.' },
-      { id: 'q33', scope: 'SEEN', topic: 'Nombres & Heure', cue: 'Minutes irrégulières', sentence: '10分 は （ ）です。', translation: '10 minutes se lit...', answer: 'じゅっぷん', options: ['じゅっぷん', 'じゅうふん', 'じゅうぷん', 'じっふん'], explain: '10 min = じゅっぷん (ou じっぷん).' },
-      { id: 'q34', scope: 'SEEN', topic: 'Adjectifs', cue: 'Passé de 静か (calme)', sentence: 'きのうの 夜は （ ）。', translation: 'La nuit dernière était calme.', answer: 'しずかでした', options: ['しずかでした', 'しずかかったです', 'しずかじゃない', 'しずかです'], explain: 'Adj. な au passé : + でした.' },
-      { id: 'q35', scope: 'SEEN', topic: 'Particules', cue: 'Nuance de fin de phrase', sentence: '明日は 雨が 降ります（ ）。(info nouvelle)', translation: 'Il va pleuvoir demain, tu sais.', answer: 'よ', options: ['よ', 'ね', 'か', 'に'], explain: 'Information nouvelle pour l’interlocuteur → よ.' },
+      { id: 'q33', scope: 'SEEN', topic: 'Nombres & Heure', cue: 'Minutes irrégulières', sentence: '10分 は （ ）です。', kana: 'じゅっぷん は （ ）です。', translation: '10 minutes se lit...', answer: 'じゅっぷん', options: ['じゅっぷん', 'じゅうふん', 'じゅうぷん', 'じっふん'], explain: '10 min = じゅっぷん (ou じっぷん).' },
+      { id: 'q34', scope: 'SEEN', topic: 'Adjectifs', cue: 'Passé de 静か (calme)', sentence: 'きのうの 夜は （ ）。', kana: 'きのうの よるは （ ）。', translation: 'La nuit dernière était calme.', answer: 'しずかでした', options: ['しずかでした', 'しずかかったです', 'しずかじゃない', 'しずかです'], explain: 'Adj. な au passé : + でした.' },
+      { id: 'q35', scope: 'SEEN', topic: 'Particules', cue: 'Nuance de fin de phrase', sentence: '明日は 雨が 降ります（ ）。(info nouvelle)', kana: 'あしたは あめが ふります（ ）。', translation: 'Il va pleuvoir demain, tu sais.', answer: 'よ', options: ['よ', 'ね', 'か', 'に'], explain: 'Information nouvelle pour l’interlocuteur → よ.' },
     ];
 
     // =========================================================================
@@ -927,14 +1244,7 @@
     let sprintScore = 0;
     let openLesson = null;
 
-    // Files de rotation anti-répétition (paquets mélangés)
-    const deckQueues = {
-      verbs: [],
-      adj: [],
-      numbers: [],
-      particles: [],
-      qcm: [],
-    };
+    const deckQueues = { verbs: [], adj: [], numbers: [], particles: [], qcm: [] };
     const lastIds = {};
 
     let currentVerb = null, currentVerbTarget = null, verbAnswered = false;
@@ -954,13 +1264,11 @@
       return a;
     }
 
-    // Pioche SANS répétition jusqu'à épuisement de la catégorie
     function pickNoRepeat(deckKey, list) {
       if (!list.length) return null;
       const validIds = new Set(list.map(x => x.id));
       let q = (deckQueues[deckKey] || []).filter(id => validIds.has(id));
       if (q.length === 0) {
-        // Priorise légèrement les items ratés en les gardant dans le cycle, mélangés
         const missed = list.filter(x => (state.srs[x.id]?.miss || 0) > 0 && (state.srs[x.id]?.box || 0) < 2).map(x => x.id);
         const others = list.filter(x => !missed.includes(x.id)).map(x => x.id);
         q = [...shuffle(missed), ...shuffle(others)];
@@ -1099,6 +1407,28 @@
     function speakVerb() { if (currentVerb) playSingleLine(verbMode === 'MASU' ? currentVerb.masu : currentVerb.dictHira); }
     function speakAdj() { if (currentAdj) playSingleLine(currentAdj.hira.split('／')[0] || currentAdj.base); }
     function speakNum() { if (currentNum) playSingleLine(currentNum.answers[0]); }
+
+    function setupKanaToggle(btnId, boxId, sentence, kana) {
+      const btn = document.getElementById(btnId);
+      const box = document.getElementById(boxId);
+      if (!btn || !box) return;
+      box.classList.add('hidden');
+      btn.classList.remove('bg-rose-500/20', 'border-rose-500/60', 'text-rose-200');
+      if (kana && hasKanji(sentence)) {
+        btn.classList.remove('hidden');
+        box.textContent = kana;
+        btn.onclick = () => {
+          const isHidden = box.classList.contains('hidden');
+          box.classList.toggle('hidden', !isHidden);
+          btn.classList.toggle('bg-rose-500/20', isHidden);
+          btn.classList.toggle('border-rose-500/60', isHidden);
+          btn.classList.toggle('text-rose-200', isHidden);
+        };
+      } else {
+        btn.classList.add('hidden');
+        box.textContent = '';
+      }
+    }
 
     function renderStats() {
       const totalItems = VERB_ITEMS.length + ADJ_ITEMS.length + NUM_ITEMS.length + PARTICLE_ITEMS.length + QCM_ITEMS.length;
@@ -1340,7 +1670,7 @@
       }
     }
 
-    // TAB 4: NOMBRES & HEURE (Pièges + Générateur infini ∞)
+    // TAB 4: NOMBRES & HEURE
     function setNumMode(mode) {
       numMode = mode;
       document.querySelectorAll('.nmode-btn').forEach(btn => {
@@ -1351,12 +1681,7 @@
 
     function nextNumDrill() {
       if (checkSprintComplete()) return;
-      // 75% de questions générées à l'infini, 25% des grands classiques pièges sans répétition
-      if (Math.random() < 0.75) {
-        currentNum = generateProceduralNumberOrTime();
-      } else {
-        currentNum = pickNoRepeat('numbers', NUM_ITEMS);
-      }
+      currentNum = Math.random() < 0.75 ? generateProceduralNumberOrTime() : pickNoRepeat('numbers', NUM_ITEMS);
       numAnswered = false;
       document.getElementById('num-type-badge').textContent = currentNum.type;
       document.getElementById('num-trap-badge').classList.toggle('hidden', !currentNum.trap);
@@ -1426,18 +1751,24 @@
       document.getElementById('btn-num-next').classList.remove('hidden');
     }
 
-    // TAB 5: PARTICULES
+    // TAB 5: PARTICULES (Fixes + Générateur infini + bouton あ)
     function nextPartDrill() {
       if (checkSprintComplete()) return;
-      const pool = PARTICLE_ITEMS.filter(p => matchesScope(p.scope));
-      currentPart = pickNoRepeat('particles', pool.length ? pool : PARTICLE_ITEMS);
+      if (Math.random() < 0.5) {
+        currentPart = generateProceduralParticle();
+      } else {
+        const pool = PARTICLE_ITEMS.filter(p => matchesScope(p.scope));
+        currentPart = pickNoRepeat('particles', pool.length ? pool : PARTICLE_ITEMS);
+      }
       partAnswered = false;
       const sb = document.getElementById('part-scope-badge');
       sb.textContent = currentPart.scope === 'BONUS' ? 'Bonus N5' : 'Déjà vu';
       sb.className = currentPart.scope === 'BONUS' ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30' : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
       document.getElementById('part-topic-badge').textContent = currentPart.topic;
+      document.getElementById('part-gen-badge').classList.toggle('hidden', !currentPart.generated);
       document.getElementById('part-cue').textContent = currentPart.cue;
       document.getElementById('part-sentence').textContent = currentPart.sentence;
+      setupKanaToggle('btn-part-kana', 'part-kana', currentPart.sentence, currentPart.kana);
       document.getElementById('part-translation').textContent = currentPart.translation;
       document.getElementById('part-feedback').textContent = 'Choisis la bonne particule.';
       document.getElementById('part-feedback').className = 'text-xs text-zinc-400 leading-snug';
@@ -1471,7 +1802,7 @@
       document.getElementById('btn-part-next').classList.remove('hidden');
     }
 
-    // TAB 6: QCM
+    // TAB 6: QCM (Fixes + Générateur infini + bouton あ)
     function populateQcmTopics() {
       const sel = document.getElementById('qcm-topic-filter');
       [...new Set(QCM_ITEMS.map(q => q.topic))].forEach(t => {
@@ -1484,17 +1815,23 @@
     function nextQcmDrill() {
       if (checkSprintComplete()) return;
       const topic = document.getElementById('qcm-topic-filter').value;
-      let pool = QCM_ITEMS.filter(q => matchesScope(q.scope));
-      if (topic !== 'ALL') pool = pool.filter(q => q.topic === topic);
-      if (!pool.length) pool = QCM_ITEMS;
-      currentQcm = pickNoRepeat('qcm', pool);
+      if (topic === 'ALL' && Math.random() < 0.5) {
+        currentQcm = generateProceduralQCM();
+      } else {
+        let pool = QCM_ITEMS.filter(q => matchesScope(q.scope));
+        if (topic !== 'ALL') pool = pool.filter(q => q.topic === topic);
+        if (!pool.length) pool = QCM_ITEMS;
+        currentQcm = pickNoRepeat('qcm', pool);
+      }
       qcmAnswered = false;
       const sb = document.getElementById('qcm-scope-badge');
       sb.textContent = currentQcm.scope === 'BONUS' ? 'Bonus N5' : 'Déjà vu';
       sb.className = currentQcm.scope === 'BONUS' ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30' : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
       document.getElementById('qcm-topic-badge').textContent = currentQcm.topic;
+      document.getElementById('qcm-gen-badge').classList.toggle('hidden', !currentQcm.generated);
       document.getElementById('qcm-cue').textContent = currentQcm.cue;
       document.getElementById('qcm-sentence').textContent = currentQcm.sentence;
+      setupKanaToggle('btn-qcm-kana', 'qcm-kana', currentQcm.sentence, currentQcm.kana);
       document.getElementById('qcm-translation').textContent = currentQcm.translation;
       document.getElementById('qcm-feedback').textContent = 'Choisis la bonne réponse.';
       document.getElementById('qcm-feedback').className = 'text-xs text-zinc-400 leading-snug';
