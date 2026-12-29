@@ -408,182 +408,377 @@
     const hasKanji = (s = '') => /[\u4E00-\u9FAF]/.test(s);
 
     // =========================================================================
-    // DATA: 12 LESSON MEMOS (Identiques à ta version)
+    // DATA: 12 COURS COMPLETS (sans rōmaji, tableaux, contrastes et dialogues)
     // =========================================================================
     const LESSONS = [
       {
         id: 'numbers', scope: 'SEEN', icon: '🔢', topic: 'Nombres', title: 'Les nombres (0 à 90 000)',
-        short: 'Table 0-10 (doubles lectures), dizaines 11-99, 9 centaines, 9 milliers, 万 et 4 règles d’or.', drillTab: 'numbers',
-        summary: 'Le système numérique japonais est 100 % logique : une fois les chiffres de 0 à 10 et les paliers 百 (100), 千 (1 000) et 万 (10 000) mémorisés, tous les nombres se construisent par simple juxtaposition de la plus grande unité vers la plus petite.',
+        short: 'Base 0-10, dizaines, centaines, milliers, 万 et toutes les transformations phonétiques.', drillTab: 'numbers',
+        summary: 'Le système numérique japonais est régulier : on empile les unités de la plus grande vers la plus petite (万 → 千 → 百 → 十 → unité). Il suffit de mémoriser les doubles lectures (4, 7, 9) et les 6 transformations phonétiques (★).',
         sections: [
-          { heading: '1. Chiffres de base (0 à 10)', body: 'Formule dizaines : [chiffre] + じゅう (10) + [unité].', table: [['Chiffre','Kanji','Lecture','Chiffre','Kanji','Lecture'],['0','零','れい / ゼロ','6','六','ろく'],['1','一','いち','7 ★','七','なな / しち'],['2','二','に','8','八','はち'],['3','三','さん','9 ★','九','きゅう / く'],['4 ★','四','よん / し / よ','10','十','じゅう'],['5','五','ご','100','百','ひゃく']] },
-          { heading: '2. Centaines (百), milliers (千) et dizaines de milliers (万)', body: 'Attention aux transformations phonétiques (★).', table: [['#','百','千','万'],['1','ひゃく','せん','いちまん ★'],['2','にひゃく','にせん','にまん'],['3','さんびゃく ★','さんぜん ★','さんまん'],['4','よんひゃく','よんせん','よんまん'],['5','ごひゃく','ごせん','ごまん'],['6','ろっぴゃく ★','ろくせん','ろくまん'],['7','ななひゃく','ななせん','ななまん'],['8','はっぴゃく ★','はっせん ★','はちまん'],['9','きゅうひゃく','きゅうせん','きゅうまん']] },
+          {
+            heading: '1. Chiffres de base (0 à 10) et doubles lectures',
+            body: 'Les chiffres 4, 7 et 9 ont deux lectures. En comptant seul ou dans un grand nombre, on privilégie よん, なな et きゅう.',
+            table: [['Chiffre','Kanji','Lecture','Chiffre','Kanji','Lecture'],['0','零','れい / ぜろ','6','六','ろく'],['1','一','いち','7 ★','七','なな / しち'],['2','二','に','8','八','はち'],['3','三','さん','9 ★','九','きゅう / く'],['4 ★','四','よん / し','10','十','じゅう'],['5','五','ご','100','百','ひゃく']]
+          },
+          {
+            heading: '2. Dizaines (11 à 99)',
+            body: 'On ne dit jamais いちじゅう : 10 = じゅう. Formule : [dizaine] + じゅう + [unité].\nExemples : 14 = じゅうよん · 27 = にじゅうなな · 49 = よんじゅうきゅう · 80 = はちじゅう · 99 = きゅうじゅうきゅう.',
+            table: [['Nombre','Lecture','Nombre','Lecture'],['11','じゅういち','40','よんじゅう'],['15','じゅうご','56','ごじゅうろく'],['20','にじゅう','72','ななじゅうに'],['34','さんじゅうよん','99','きゅうじゅうきゅう']]
+          },
+          {
+            heading: '3. Centaines (百), milliers (千) et dizaines de milliers (万)',
+            body: 'Attention aux transformations phonétiques (★) sur 300, 600, 800, 3 000 et 8 000. On dit toujours いちまん pour 10 000 (jamais まん seul).',
+            table: [['#','百 (100)','千 (1 000)','万 (10 000)'],['1','ひゃく','せん','いちまん ★'],['2','にひゃく','にせん','にまん'],['3','さんびゃく ★','さんぜん ★','さんまん'],['4','よんひゃく','よんせん','よんまん'],['5','ごひゃく','ごせん','ごまん'],['6','ろっぴゃく ★','ろくせん','ろくまん'],['7','ななひゃく','ななせん','ななまん'],['8','はっぴゃく ★','はっせん ★','はちまん'],['9','きゅうひゃく','きゅうせん','きゅうまん']]
+          },
+          {
+            heading: '4. Assembler un grand nombre (4 exemples)',
+            body: 'On découpe toujours par tranches de 10 000 (万), puis 1 000 (千), 100 (百), 10 (十).',
+            table: [['Nombre','Décomposition','Lecture complète'],['3 600','3 000 + 600','さんぜん ろっぴゃく'],['8 340','8 000 + 300 + 40','はっせん さんびゃく よんじゅう'],['12 800','10 000 + 2 000 + 800','いちまん にせん はっぴゃく'],['28 650','20 000 + 8 000 + 600 + 50','にまん はっせん ろっぴゃく ごじゅう']]
+          },
         ],
         contrasts: [
           { ok: '10 000 = いちまん', bad: 'まん', why: 'いち est obligatoire devant 万.' },
-          { ok: '300 = さんびゃく', bad: 'さんひゃく', why: 'Transformation phonétique en びゃく.' },
-          { ok: '600 = ろっぴゃく', bad: 'ろくひゃく', why: 'Petit っ + ぴゃく.' },
-          { ok: '8 000 = はっせん', bad: 'はちせん', why: 'Petit っ + せん.' },
+          { ok: '100 = ひゃく / 1 000 = せん', bad: 'いちひゃく / いちせん', why: 'On ne met jamais いち devant 百 ou 千 seul.' },
+          { ok: '300 = さんびゃく', bad: 'さんひゃく', why: 'Voix douce en びゃく.' },
+          { ok: '600 = ろっぴゃく / 800 = はっぴゃく', bad: 'ろくひゃく / はちひゃく', why: 'Petit っ + ぴゃく.' },
+          { ok: '3 000 = さんぜん / 8 000 = はっせん', bad: 'さんせん / はちせん', why: 'Transformations obligatoires.' },
         ],
         dialogue: [
           { who: 'A', jp: 'この ペンは いくらですか。', fr: 'Combien coûte ce stylo ?' },
           { who: 'B', jp: 'さんびゃく えんです。', fr: 'Il coûte 300 yens.' },
-          { who: 'A', jp: 'じゃあ、その かばんは？', fr: 'Et ce sac près de vous ?' },
+          { who: 'A', jp: 'じゃあ、その かばんは いくらですか。', fr: 'Alors, combien coûte ce sac près de vous ?' },
           { who: 'B', jp: 'さんぜん ろっぴゃく えんです。', fr: 'Il coûte 3 600 yens.' },
+          { who: 'A', jp: 'あの とけいも たかいですか。', fr: 'Cette montre là-bas est aussi chère ?' },
+          { who: 'B', jp: 'はい、いちまん はっせん えんです。', fr: 'Oui, elle coûte 18 000 yens.' },
         ],
       },
       {
         id: 'time', scope: 'SEEN', icon: '🕒', topic: 'Heure', title: 'Lire l’heure et les minutes (〜時・〜分)',
-        short: 'Table 1h-12h (よじ/しちじ/くじ), minutes ふん/ぷん, はん et ごぜん/ごご.', drillTab: 'numbers',
-        summary: '〜時 (じ) pour les heures et 〜分 (ふん ou ぷん) pour les minutes, suivis de です. Irréguliers : 4h (よじ), 7h (しちじ), 9h (くじ).',
+        short: 'Heures 1h-12h (よじ/しちじ/くじ), minutes ふん/ぷん, はん, ごぜん/ごご et まえ/すぎ.', drillTab: 'numbers',
+        summary: 'Structure : [ごぜん (matin) / ごご (après-midi)] + [heure]時 + [minute]分 + です. Les trois heures irrégulières sont 4h (よじ), 7h (しちじ) et 9h (くじ).',
         sections: [
-          { heading: '1. Heures (1h à 12h)', body: 'Trois heures irrégulières (★) : 4h (よじ), 7h (しちじ), 9h (くじ).', table: [['Heure','Lecture','Heure','Lecture'],['1時','いちじ','7時 ★','しちじ'],['2時','にじ','8時','はちじ'],['3時','さんじ','9時 ★','くじ'],['4時 ★','よじ','10時','じゅうじ'],['5時','ごじ','11時','じゅういちじ'],['6時','ろくじ','12時','じゅうにじ']] },
-          { heading: '2. Minutes (ふん vs ぷん)', body: '1, 3, 4, 6, 8, 10 et dizaines prennent ぷん. Les autres (2, 5, 7, 9) prennent ふん.', table: [['1〜10 min','Lecture','11〜20 / diz.','Lecture'],['1分 ★','いっぷん','11分','じゅういっぷん'],['2分','にふん','12分','じゅうにふん'],['3分 ★','さんぷん','13分','じゅうさんぷん'],['4分 ★','よんぷん','14分','じゅうよんぷん'],['5分','ごふん','15分','じゅうごふん'],['6分 ★','ろっぷん','16分','じゅうろっぷん'],['7分','ななふん','17分','じゅうななふん'],['8分 ★','はっぷん','18分','じゅうはっぷん'],['9分','きゅうふん','20分','にじゅっぷん'],['10分 ★','じゅっぷん','30/40/50分','はん / よんじゅっぷん / ごじゅっぷん']] },
+          {
+            heading: '1. Heures (1h à 12h) & question',
+            body: 'Question : いま なんじ ですか (Quelle heure est-il ?).',
+            table: [['Heure','Lecture','Heure','Lecture'],['1時','いちじ','7時 ★','しちじ'],['2時','にじ','8時','はちじ'],['3時','さんじ','9時 ★','くじ'],['4時 ★','よじ','10時','じゅうじ'],['5時','ごじ','11時','じゅういちじ'],['6時','ろくじ','12時','じゅうにじ']]
+          },
+          {
+            heading: '2. Minutes (ふん vs ぷん)',
+            body: 'Fin en 2, 5, 7, 9 → ふん. Fin en 1, 3, 4, 6, 8, 10 et dizaines pleines → ぷん (avec petit っ sur 1, 6, 8, 10).',
+            table: [['1〜10 min','Lecture','Dizaines / spéciaux','Lecture'],['1分 ★','いっぷん','10分 ★','じゅっぷん / じっぷん'],['2分','にふん','20分','にじゅっぷん'],['3分 ★','さんぷん','30分','はん / さんじゅっぷん'],['4分 ★','よんぷん','40分','よんじゅっぷん'],['5分','ごふん','50分','ごじゅっぷん'],['6分 ★','ろっぷん','15分','じゅうごふん'],['7分','ななふん','45分','よんじゅうごふん'],['8分 ★','はっぷん','ごぜん','matin (AM)'],['9分','きゅうふん','ごご','après-midi (PM)']]
+          },
+          {
+            heading: '3. Repères temporels utiles',
+            body: 'On place la particule に après une heure précise lorsqu’un verbe d’action suit (se lever, partir, arriver).',
+            table: [['Expression','Sens','Exemple'],['いま','maintenant','いま よじです。'],['〜はん','et demie','くじはんです。'],['〜ごろ','vers (approx.)','しちじごろ おきます。'],['〜じに','à (heure exacte)','はちじに いきます。'],['〜から 〜まで','de ... à ...','くじから ごじまで。']]
+          },
         ],
         contrasts: [
-          { ok: '4h = よじ', bad: 'よんじ', why: 'Lecture raccourcie obligatoire pour 4h.' },
+          { ok: '4h = よじ', bad: 'よんじ / しじ', why: 'Lecture raccourcie obligatoire.' },
+          { ok: '7h = しちじ', bad: 'ななじ (sauf clarté orale)', why: 'Forme standard N5.' },
           { ok: '9h = くじ', bad: 'きゅうじ', why: 'On utilise く uniquement pour 9h.' },
-          { ok: '1 min = いっぷん', bad: 'いちふん', why: 'Petit っ + ぷん sur 1, 6, 8, 10.' },
+          { ok: '1 min = いっぷん / 6 min = ろっぷん', bad: 'いちふん / ろくふん', why: 'Petit っ + ぷん obligatoire.' },
         ],
         dialogue: [
           { who: 'A', jp: 'すみません、いま なんじですか。', fr: 'Excusez-moi, quelle heure est-il ?' },
           { who: 'B', jp: 'ごご よじはんです。', fr: 'Il est 4h30 de l’après-midi.' },
           { who: 'A', jp: 'でんしゃは なんじに きますか。', fr: 'À quelle heure arrive le train ?' },
           { who: 'B', jp: 'よじ よんじゅっぷんに きます。', fr: 'Il arrive à 4h40.' },
+          { who: 'A', jp: 'ありがとうございます。', fr: 'Merci beaucoup.' },
         ],
       },
       {
         id: 'demo', scope: 'SEEN', icon: '👉', topic: 'Démonstratifs', title: 'Démonstratifs & bases (こ・そ・あ・ど)',
-        short: 'Système complet, これ vs この, 4 piliers は/です/か et ordre des mots.', drillTab: 'qcm', drillTopic: 'Démonstratifs',
-        summary: 'こ (près de moi), そ (près de toi), あ (loin des deux), ど (question).',
+        short: 'Système complet (objets, noms, lieux), これ vs この et structure de phrase は / です / か.', drillTab: 'qcm', drillTopic: 'Démonstratifs',
+        summary: 'Toute la logique démonstrative repose sur 4 préfixes de distance : こ (près de moi), そ (près de toi), あ (loin des deux), ど (question).',
         sections: [
-          { heading: 'Tableau こ・そ・あ・ど', body: 'Même logique pour objets seuls, devant un nom et lieux.', table: [['Distance','Objet seul','Devant un nom','Lieu'],['Près de moi','これ','この + nom','ここ'],['Près de toi','それ','その + nom','そこ'],['Loin des deux','あれ','あの + nom','あそこ'],['Question','どれ','どの + nom','どこ']] },
+          {
+            heading: '1. Tableau complet こ・そ・あ・ど',
+            body: 'Même logique pour les objets seuls, devant un nom, les lieux et la direction polie.',
+            table: [['Distance','Objet seul','Devant un nom','Lieu','Direction (poli)'],['Près de moi','これ','この + nom','ここ','こちら'],['Près de toi','それ','その + nom','そこ','そちら'],['Loin des deux','あれ','あの + nom','あそこ','あちら'],['Question','どれ','どの + nom','どこ','どちら']]
+          },
+          {
+            heading: '2. Les 4 piliers de la phrase nominale',
+            body: 'En japonais, le verbe est toujours à la fin. L’ordre des mots ne change pas pour une question : on ajoute simplement か.',
+            table: [['Forme','Structure','Exemple'],['Affirmative','A は B です。','これは ほん です。'],['Négative','A は B じゃないです。','それは ペン じゃないです。'],['Interrogative','A は B ですか。','あれは えき ですか。'],['Passé','A は B でした。','きのうは にちようび でした。']]
+          },
         ],
         contrasts: [
           { ok: 'これは さいふです。', bad: 'このは さいふです。', why: 'これ s’emploie seul (pronom).' },
-          { ok: 'この りょうりは まずい。', bad: 'これ りょうりは まずい。', why: 'この exige un nom derrière.' },
+          { ok: 'この りょうりは まずいです。', bad: 'これ りょうりは まずいです。', why: 'この exige obligatoirement un nom derrière.' },
+          { ok: 'どちらですか (poli) / どこですか', bad: 'どこはですか', why: 'Jamais de は après un mot interrogatif.' },
         ],
         dialogue: [
           { who: 'A', jp: 'はじめまして。これは なんですか。', fr: 'Enchanté. Qu’est-ce que c’est ?' },
           { who: 'B', jp: 'それは わたしの さいふです。', fr: 'C’est mon portefeuille.' },
+          { who: 'A', jp: 'じゃあ、あの ビルは なんですか。', fr: 'Alors, quel est cet immeuble là-bas ?' },
+          { who: 'B', jp: 'あれは ゆうびんきょくですよ。', fr: 'C’est la poste, vous savez.' },
+          { who: 'A', jp: 'えきは どこですか。', fr: 'Où est la gare ?' },
+          { who: 'B', jp: 'あそこです。', fr: 'C’est là-bas.' },
         ],
       },
       {
         id: 'interrogatives', scope: 'SEEN', icon: '❓', topic: 'Questions', title: 'Mots interrogatifs (なん/なに・どこ・だれ)',
-        short: 'Élision なに→なん, どなた poli et ordre inchangé.', drillTab: 'qcm', drillTopic: 'Interrogatifs',
-        summary: 'L’ordre des mots ne change jamais dans une question. On remplace simplement l’élément inconnu par le mot interrogatif + か.',
+        short: 'Tous les mots interrogatifs N5, élision なに→なん et règle de が en sujet.', drillTab: 'qcm', drillTopic: 'Interrogatifs',
+        summary: 'Pour poser une question ouverte, on remplace simplement l’élément inconnu par le mot interrogatif et on termine par か. L’ordre des mots ne bouge jamais.',
         sections: [
-          { heading: 'Tableau comparatif', body: 'どなた est la forme polie de だれ.', table: [['Mot','Cible','Exemple'],['なん (なに)','Objet / chose','これはなんですか？'],['どこ','Lieu','えきはどこですか？'],['だれ / どなた','Personne','あのひとはだれですか？']] },
+          {
+            heading: '1. Tous les mots interrogatifs N5',
+            body: 'どなた est la version polie de だれ. いくら sert uniquement pour demander un prix.',
+            table: [['Mot','Cible','Exemple'],['なん / なに','Quoi / quel','これは なんですか。'],['どこ / どちら','Où / quel côté','トイレは どこですか。'],['だれ / どなた','Qui','あのひとは どなたですか。'],['いつ','Quand','テストは いつですか。'],['いくら','Combien (prix)','これは いくらですか。'],['どれ','Lequel (seul)','かばんは どれですか。'],['どの + nom','Quel (devant nom)','どの ほんですか。'],['どうして / なぜ','Pourquoi','どうして いきませんか。']]
+          },
+          {
+            heading: '2. Règle なに vs なん',
+            body: 'On prononce なん devant です, devant un compteur (なんじ, なんにん, なんがい) et devant les sons た / だ / な.',
+            table: [['Contexte','Forme','Exemple'],['Devant です / d / t / n','なん','なんですか / なんじ'],['Devant un verbe (を / が)','なに','なにを たべますか']]
+          },
         ],
         contrasts: [
-          { ok: 'これは なんですか？', bad: 'これは なにですか？', why: 'Élision obligatoire devant d/t/n.' },
-          { ok: 'トイレは どこですか？', bad: 'トイレは どこはですか？', why: 'Jamais de は après un mot interrogatif.' },
+          { ok: 'これは なんですか。', bad: 'これは なにですか。', why: 'Élision obligatoire devant です.' },
+          { ok: 'だれが いきますか。', bad: 'だれは いきますか。', why: 'Un mot interrogatif en position de sujet prend toujours が, jamais は.' },
+          { ok: 'なにを のみますか。', bad: 'なんを のみますか。', why: 'Devant を, on utilise なに.' },
         ],
         dialogue: [
           { who: 'A', jp: 'すみません、うけつけは どこですか。', fr: 'Excusez-moi, où est l’accueil ?' },
           { who: 'B', jp: 'あそこですよ。', fr: 'C’est là-bas, vous savez.' },
+          { who: 'A', jp: 'あの せんせいは どなたですか。', fr: 'Qui est ce professeur là-bas ?' },
+          { who: 'B', jp: 'たなかせんせいです。', fr: 'C’est le professeur Tanaka.' },
+          { who: 'A', jp: 'つぎの クラスは いつですか。', fr: 'Quand est le prochain cours ?' },
+          { who: 'B', jp: 'ごご さんじからです。', fr: 'À partir de 15h.' },
         ],
       },
       {
-        id: 'ne-yo', scope: 'SEEN', icon: '💬', topic: 'Particules finales', title: 'Particules finales ね et よ',
-        short: 'Miroir (ね) vs Projecteur (よ).', drillTab: 'particles',
-        summary: 'ね reflète une impression ou connaissance partagée. よ apporte une info nouvelle.',
+        id: 'ne-yo', scope: 'SEEN', icon: '💬', topic: 'Particules finales', title: 'Particules finales ね et よ (et よね)',
+        short: 'Miroir (ね), projecteur (よ) et double nuance (よね) en style poli et neutre.', drillTab: 'particles',
+        summary: 'Placées tout à la fin de la phrase, ね et よ indiquent comment le locuteur perçoit l’information par rapport à son interlocuteur.',
         sections: [
-          { heading: 'ね vs よ', body: 'Poli : 〜ですね / 〜ですよ. Neutre : 〜だね / 〜だよ.', table: [['Critère','ね (Miroir)','よ (Projecteur)'],['Interlocuteur','Sait / ressent déjà','Ignore l’info'],['Sens','n’est-ce pas ? / hein ?','tu sais / je te le dis']] },
+          {
+            heading: '1. Comparaison directe : ね vs よ vs よね',
+            body: 'Poli : 〜ですね / 〜ですよ. Neutre : 〜だね / 〜だよ.',
+            table: [['Particule','Image','Intention','Exemple'],['ね','Miroir','Accord / ressenti partagé','きょうは あついですね。'],['よ','Projecteur','Info nouvelle / avertissement','この ほんは おもしろいですよ。'],['よね','Mixte','Vérifier une certitude','あしたは テストですよね。']]
+          },
+          {
+            heading: '2. Répondre naturellement',
+            body: 'À une phrase en ね, on répond souvent そうですね (Oui, tout à fait) ou そうね (neutre).',
+            table: [['Question / remarque','Réponse naturelle','Sens'],['あついですね。','そうですね。','Oui, en effet.'],['おもしろいですよ。','ほんとうですか。','Vraiment ?']]
+          },
         ],
         contrasts: [
-          { ok: '今日、暑いですね。', bad: '誕生日は5月ですね。', why: 'ね impossible si l’autre ignore l’info.' },
-          { ok: 'この本は面白いですよ。', bad: 'この本は面白いですね。(info nouvelle)', why: 'よ sert à informer.' },
+          { ok: 'きょうは あついですね。', bad: 'わたしの たんじょうびは 5がつですね。', why: 'ね est impossible si l’autre ne connaît pas l’info.' },
+          { ok: 'この みせは やすいですよ。', bad: 'この みせは やすいですね。(si l’autre ne le sait pas)', why: 'Pour informer quelqu’un, on utilise よ.' },
+          { ok: 'あぶないですよ！', bad: 'あぶないですね！', why: 'Un avertissement demande toujours よ.' },
         ],
         dialogue: [
-          { who: 'A', jp: 'きょうは あついですね。', fr: 'Il fait chaud aujourd’hui, n’est-ce pas ?' },
-          { who: 'B', jp: 'そうですね。', fr: 'Oui, c’est vrai.' },
+          { who: 'A', jp: 'きょうは とても あついですね。', fr: 'Il fait très chaud aujourd’hui, n’est-ce pas ?' },
+          { who: 'B', jp: 'そうですね。なつみたいです。', fr: 'Oui, c’est vrai. On dirait l’été.' },
+          { who: 'A', jp: 'あそこの カフェは おいしいですよ。', fr: 'Ce café là-bas est délicieux, tu sais.' },
+          { who: 'B', jp: 'ほんとうですか。いきませんか。', fr: 'Vraiment ? Et si on y allait ?' },
+          { who: 'A', jp: 'いいですね。いきましょう。', fr: 'Bonne idée ! Allons-y.' },
         ],
       },
       {
-        id: 'likes', scope: 'SEEN', icon: '❤️', topic: 'Goûts', title: 'Exprimer ses goûts (がすき)',
-        short: 'XはYがすきです, 5 degrés et petit っ.', drillTab: 'particles',
-        summary: 'L’objet du goût avec すき／きらい est TOUJOURS marqué par が.',
+        id: 'likes', scope: 'SEEN', icon: '❤️', topic: 'Goûts', title: 'Exprimer ses goûts et aptitudes (がすき・じょうず)',
+        short: 'XはYがすきです, 5 degrés, adjectifs en な (じょうず/へた) et formes négatives/passées.', drillTab: 'particles',
+        summary: 'En japonais, « aimer », « détester », « être doué » ou « vouloir » sont des adjectifs (et non des verbes transitifs) : leur objet est donc TOUJOURS marqué par が.',
         sections: [
-          { heading: '5 degrés', body: 'Adj. en な → négation じゃないです.', table: [['Expression','Sens'],['だいすきです','J’adore'],['すきです','J’aime'],['すきじゃないです','Je n’aime pas'],['きらいです','Je déteste'],['だいきらいです','Je déteste vraiment']] },
-        ],
-        contrasts: [{ ok: 'ラーメンが すきです。', bad: 'ラーメンを すきです。', why: 'Avec すき／きらい, toujours が.' }],
-        dialogue: [
-          { who: 'A', jp: 'ぼくは にほんりょうりが すきです。', fr: 'J’aime la cuisine japonaise.' },
-          { who: 'B', jp: 'わたしも ラーメンが だいすきです。', fr: 'Moi aussi, j’adore les ramen.' },
-        ],
-      },
-      {
-        id: 'ni-de', scope: 'SEEN', icon: '📍', topic: 'Lieu & Temps', title: 'Particules に et で (Lieu & Temps)',
-        short: 'Statique/destination (に) vs action/moyen (で).', drillTab: 'particles',
-        summary: 'に = destination, présence, résidence, heure précise. で = lieu d’action, moyen, outil, langue.',
-        sections: [
-          { heading: 'Décision rapide', body: 'Repères relatifs (昨日, 明日, 毎朝, 今) = aucune particule.', table: [['Cas','Particule'],['Destination / présence / résidence','に'],['Action active / transport / langue','で'],['Heure / date chiffrée','に (obligatoire)'],['昨日・明日・毎朝・今','∅ (aucune)']] },
+          {
+            heading: '1. Échelle des 5 degrés (すき / きらい)',
+            body: 'すき et きらい sont des adjectifs en な : au négatif, on dit じゃないです (jamais すくない).',
+            table: [['Expression','Sens','Exemple'],['だいすきです','J’adore','ラーメンが だいすきです。'],['すきです','J’aime','おんがくが すきです。'],['すきじゃないです','Je n’aime pas','さかなは すきじゃないです。'],['きらいです','Je déteste','なっとうが きらいです。'],['だいきらいです','Je déteste vraiment','むしが だいきらいです。']]
+          },
+          {
+            heading: '2. Même construction avec ほしい / じょうず / へた',
+            body: 'Tous ces mots suivent le schéma : [Personne] は [Objet/Domaine] が [Mot] です。',
+            table: [['Mot','Type','Sens','Exemple'],['ほしい','Adj. い','vouloir (objet)','かばんが ほしいです。'],['じょうず','Adj. な','être doué','にほんごが じょうずです。'],['へた','Adj. な','être maladroit','うたが へたです。'],['わかる','Verbe','comprendre','えいごが わかります。']]
+          },
         ],
         contrasts: [
-          { ok: '図書館で べんきょうします。', bad: '図書館に べんきょうします。', why: 'Action active → で.' },
-          { ok: '毎朝 コーヒーを 飲みます。', bad: '毎朝に コーヒーを 飲みます。', why: 'Jamais に après 毎〜.' },
+          { ok: 'ラーメンが すきです。', bad: 'ラーメンを すきです。', why: 'Avec すき／きらい, toujours が.' },
+          { ok: 'すきじゃないです。', bad: 'すくないです。', why: 'すき est un adjectif en な (pas en い).' },
+          { ok: 'にほんごが わかります。', bad: 'にほんごを わかります。', why: 'わかる prend toujours が.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'どんな りょうりが すきですか。', fr: 'Quel genre de cuisine aimes-tu ?' },
+          { who: 'B', jp: 'にほんりょうりが だいすきです。', fr: 'J’adore la cuisine japonaise.' },
+          { who: 'A', jp: 'からい たべものは どうですか。', fr: 'Et la nourriture épicée ?' },
+          { who: 'B', jp: 'あまり すきじゃないです。', fr: 'Je n’aime pas trop.' },
+          { who: 'A', jp: 'わたしは あまい ケーキが すきですよ。', fr: 'Moi j’aime les gâteaux sucrés.' },
+        ],
+      },
+      {
+        id: 'ni-de', scope: 'SEEN', icon: '📍', topic: 'Lieu & Temps', title: 'Particules に et で (Lieu, Temps & Moyen)',
+        short: 'Statique/destination/heure (に) vs action/transport/outil/langue (で) et absence de particule (∅).', drillTab: 'particles',
+        summary: 'Pour choisir entre に et で : に = point fixe, destination, résidence ou heure précise. で = scène d’une action active, moyen de transport, outil ou langue.',
+        sections: [
+          {
+            heading: '1. Tableau de décision rapide (に vs で vs ∅)',
+            body: 'Les repères temporels relatifs à maintenant (きょう, あした, きのう, まいあさ, いま) ne prennent jamais de particule.',
+            table: [['Fonction','Particule','Exemple'],['Destination (いく/くる/かえる)','に','がっこうに いきます。'],['Présence (ある/いる)','に','へやに ねこが います。'],['Résidence (すむ)','に','とうきょうに すんでいます。'],['Heure / date chiffrée','に','はちじに おきます。'],['Lieu d’une action active','で','としょかんで べんきょうします。'],['Moyen de transport','で','でんしゃで いきます。'],['Outil / langue','で','にほんごで はなします。'],['Repère relatif (きのう・まい〜)','∅ (rien)','あした テストが あります。']]
+          },
+          {
+            heading: '2. Verbes qui demandent toujours に',
+            body: 'Certains verbes s’associent systématiquement à に pour la cible ou le lieu d’arrivée.',
+            table: [['Verbe','Sens','Exemple'],['はいる','entrer dans','へやに はいります。'],['のる','monter dans','バスに のります。'],['あう','rencontrer','ともだちに あいます。'],['すわる','s’asseoir sur','いすに すわります。']]
+          },
+        ],
+        contrasts: [
+          { ok: 'としょかんで べんきょうします。', bad: 'としょかんに べんきょうします。', why: 'Étudier est une action active → で.' },
+          { ok: 'まいあさ コーヒーを のみます。', bad: 'まいあさに コーヒーを のみます。', why: 'Jamais de に après 毎〜.' },
+          { ok: 'ともだちに あいます。', bad: 'ともだちを あいます。', why: '会う demande toujours に (ou と).' },
         ],
         dialogue: [
           { who: 'A', jp: 'あした どこに いきますか。', fr: 'Où vas-tu demain ?' },
           { who: 'B', jp: 'とうきょうに いきます。', fr: 'Je vais à Tokyo.' },
+          { who: 'A', jp: 'なにで いきますか。', fr: 'Tu y vas comment ?' },
+          { who: 'B', jp: 'しんかんせんで いきます。', fr: 'J’y vais en Shinkansen.' },
+          { who: 'A', jp: 'とうきょうで なにを しますか。', fr: 'Qu’est-ce que tu vas faire à Tokyo ?' },
+          { who: 'B', jp: 'カフェで ともだちに あいます。', fr: 'Je retrouve un ami au café.' },
         ],
       },
       {
         id: 'verbs', scope: 'SEEN', icon: '⚙️', topic: 'Conjugaison', title: 'Le système verbal & les formes polies',
-        short: 'Ichidan, Godan, 5 pièges et formes 〜ます.', drillTab: 'verbs',
-        summary: 'Une fois le radical 〜ます obtenu, la conjugaison est strictement identique pour tous les verbes.',
+        short: 'Les 3 groupes, table complète Godan (-u → -i), 6 verbes pièges et 〜ませんか / 〜ましょう.', drillTab: 'verbs',
+        summary: 'Une fois que tu connais le radical 〜ます d’un verbe, la conjugaison polie est 100 % identique pour les 3 groupes : 〜ます / 〜ません / 〜ました / 〜ませんでした.',
         sections: [
-          { heading: 'Table Godan (-u → -i)', body: 'Ichidan : retire る + ます. Irréguliers : する→します, くる→きます.', table: [['Fin','→ -i','Exemple'],['〜う','〜い','かう→かいます'],['〜く','〜き','きく→ききます'],['〜ぐ','〜ぎ','およぐ→およぎます'],['〜す','〜し','はなす→はなします'],['〜つ','〜ち','まつ→まちます'],['〜ぶ','〜び','あそぶ→あそびます'],['〜む','〜み','のむ→のみます'],['〜る','〜り','とる→とります']] },
+          {
+            heading: '1. Les 3 groupes verbaux',
+            body: 'Ichidan (G2) : finit en -iru ou -eru, on retire る et on ajoute ます.\nGodan (G1) : la dernière syllabe passe de la colonne -u à la colonne -i + ます.\nIrréguliers (G3) : する → します, くる → きます.',
+            table: [['Fin (Godan G1)','→ Colonne -i','Exemple'],['〜う','〜い','かう → かいます'],['〜く','〜き','きく → ききます'],['〜ぐ','〜ぎ','およぐ → およぎます'],['〜す','〜し','はなす → はなします'],['〜つ','〜ち','まつ → まちます'],['〜ぬ','〜に','しぬ → しにます'],['〜ぶ','〜び','あそぶ → あそびます'],['〜む','〜み','のむ → のみます'],['〜る','〜り','とる → とります']]
+          },
+          {
+            heading: '2. Les 6 verbes pièges (Godan déguisés en Ichidan)',
+            body: 'Ils finissent en -iru ou -eru, mais appartiennent quand même au groupe Godan (G1).',
+            table: [['Verbe','Sens','Forme polie'],['かえる (帰る)','rentrer','かえります'],['はいる (入る)','entrer','はいります'],['はしる (走る)','courir','はしります'],['いる (要る)','avoir besoin','いります'],['しる (知る)','savoir','しります'],['きる (切る)','couper','きります']]
+          },
+          {
+            heading: '3. Formes polies, invitation et proposition',
+            body: 'À partir du radical 〜ます, on construit aussi l’invitation (〜ませんか) et la proposition (〜ましょう).',
+            table: [['Forme','Terminaison','Sens (avec たべる)'],['Présent aff.','〜ます','たべます (je mange)'],['Présent nég.','〜ません','たべません (je ne mange pas)'],['Passé aff.','〜ました','たべました (j’ai mangé)'],['Passé nég.','〜ませんでした','たべませんでした (je n’ai pas mangé)'],['Invitation','〜ませんか','たべませんか (on mange ?)'],['Proposition','〜ましょう','たべましょう (mangeons !)']]
+          },
         ],
         contrasts: [
           { ok: 'かえる → かえります', bad: 'かえます', why: 'Piège Godan en -eru.' },
           { ok: 'はいる → はいります', bad: 'はいます', why: 'Piège Godan en -iru.' },
+          { ok: 'きる (着る, porter) → きます', bad: 'きる (切る, couper) → きます', why: '着る est G2, 切る est G1 (きります).' },
         ],
         dialogue: [
-          { who: 'A', jp: 'きのう、さんぽしましたか。', fr: 'Hier, vous êtes-vous promené ?' },
-          { who: 'B', jp: 'いいえ、さんぽしませんでした。', fr: 'Non, je ne me suis pas promené.' },
+          { who: 'A', jp: 'きのう、こうえんで さんぽしましたか。', fr: 'Hier, vous êtes-vous promené au parc ?' },
+          { who: 'B', jp: 'いいえ、あめでしたから さんぽしませんでした。', fr: 'Non, comme il pleuvait je ne me suis pas promené.' },
+          { who: 'A', jp: 'じゃあ、あした いっしょに いきませんか。', fr: 'Alors, voulez-vous y aller ensemble demain ?' },
+          { who: 'B', jp: 'いいですね。いきましょう。', fr: 'Bonne idée ! Allons-y.' },
         ],
       },
       {
         id: 'adj', scope: 'SEEN', icon: '✨', topic: 'Adjectifs', title: 'Les adjectifs en い et な',
-        short: 'Conjugaison complète & faux amis きれい/ゆうめい/いい.', drillTab: 'adj',
-        summary: 'Les adj. en い varient eux-mêmes. Les adj. en な restent invariables et conjuguent です.',
+        short: 'Conjugaison complète (aff., nég., passé, passé nég.), devant un nom et faux amis きれい / ゆうめい / いい.', drillTab: 'adj',
+        summary: 'Les adjectifs en い se conjuguent directement en remplaçant le い final. Les adjectifs en な restent invariables : c’est です qui se conjugue.',
         sections: [
-          { heading: 'Tableau comparatif', body: 'Exceptions : いい→よくない/よかった. Faux amis な : きれい, ゆうめい.', table: [['Forme','Adj. い (たかい)','Adj. な (しずか)'],['Présent nég.','たかくないです','しずかじゃないです'],['Passé aff.','たかかったです','しずかでした'],['Passé nég.','たかくなかったです','しずかじゃなかったです']] },
+          {
+            heading: '1. Tableau complet de conjugaison',
+            body: 'Pour relier devant un nom : adj. い + nom (たかい ほん). Adj. な + な + nom (しずかな へや).',
+            table: [['Forme','Adj. い (たかい)','Adj. な (しずか)'],['Présent aff.','たかいです','しずかです'],['Présent nég.','たかくないです','しずかじゃないです'],['Passé aff.','たかかったです','しずかでした'],['Passé nég.','たかくなかったです','しずかじゃなかったです'],['Devant un nom','たかい + nom','しずかな + nom']]
+          },
+          {
+            heading: '2. Exceptions et faux amis incontournables',
+            body: 'いい (bon) et かっこいい (stylé) se conjuguent sur la base よ-. きれい, ゆうめい et きらい finissent en い mais sont des adjectifs en な.',
+            table: [['Mot','Type','Présent nég.','Passé aff.'],['いい (bon)','い (exc.)','よくないです','よかったです'],['かっこいい (stylé)','い (exc.)','かっこよくないです','かっこよかったです'],['きれい (propre/joli)','な (faux ami)','きれいじゃないです','きれいでした'],['ゆうめい (célèbre)','な (faux ami)','ゆうめいじゃないです','ゆうめいでした'],['きらい (détester)','な (faux ami)','きらいじゃないです','きらいでした']]
+          },
         ],
         contrasts: [
           { ok: 'きれいじゃないです', bad: 'きれくないです', why: 'きれい est un adjectif en な !' },
-          { ok: 'いい → よくないです', bad: 'いくないです', why: 'Conjugaison sur よい.' },
+          { ok: 'いい → よくないです / よかったです', bad: 'いくないです / いかったです', why: 'Conjugaison obligatoire sur la base よい.' },
+          { ok: 'しずかな まちです', bad: 'しずか まちです', why: 'Un adjectif en な exige な devant un nom.' },
         ],
         dialogue: [
           { who: 'A', jp: 'その ケーキは おいしかったですか。', fr: 'Ce gâteau était bon ?' },
           { who: 'B', jp: 'はい、とても おいしかったです。', fr: 'Oui, il était très bon.' },
+          { who: 'A', jp: 'おみせは きれいでしたか。', fr: 'La boutique était jolie ?' },
+          { who: 'B', jp: 'はい、しずかで きれいでしたよ。', fr: 'Oui, elle était calme et jolie.' },
+          { who: 'A', jp: 'あしたの てんきも いいですかね。', fr: 'Est-ce qu’il fera beau demain aussi ?' },
+          { who: 'B', jp: 'たぶん いいですよ。', fr: 'Probablement oui.' },
         ],
       },
       {
         id: 'bonus-particles', scope: 'BONUS', icon: '🧩', topic: 'Bonus N5', title: 'Autres particules (を・の・も・と・や・へ・から/まで)',
-        short: 'Les 7 particules indispensables du N5.', drillTab: 'particles',
-        summary: 'を (o) = COD, の = possession, も = aussi, と = avec/et, や = et (entre autres), へ (e) = direction, から/まで = depuis/jusqu’à.',
-        sections: [{ heading: 'Tableau', body: 'Compare と (fermé) et や (ouvert).', table: [['Particule','Rôle','Exemple'],['を','COD','みずを のみます'],['の','Possession','わたしの ほん'],['も','Aussi','わたしも いきます'],['と','Avec / et','ともだちと はなします'],['や','Et (etc.)','りんごや バナナ'],['へ','Direction','とうきょうへ いきます'],['から/まで','De ... à ...','くじから ごじまで']] }],
-        contrasts: [{ ok: 'わたしも いきます。', bad: 'わたしはも いきます。', why: 'も remplace は / が.' }],
-        dialogue: [{ who: 'A', jp: 'くじから ごじまで はたらきます。', fr: 'Je travaille de 9h à 17h.' }],
+        short: 'Les 7 particules indispensables du N5 avec comparaisons と vs や et に vs へ.', drillTab: 'particles',
+        summary: 'En complément de は, が, に et で, ces 7 particules couvrent 100 % des besoins du JLPT N5.',
+        sections: [
+          {
+            heading: '1. Tableau complet des 7 particules',
+            body: 'を se prononce « お » et へ se prononce « え » uniquement quand ils servent de particules.',
+            table: [['Particule','Rôle','Exemple'],['を','COD','みずを のみます。'],['の','Possession / lien','わたしの ほんです。'],['も','Aussi / même','わたしも いきます。'],['と','Avec / et (liste fermée)','ともだちと はなします。'],['や','Et (liste ouverte, etc.)','りんごや バナナ。'],['へ','Direction','とうきょうへ いきます。'],['から / まで','De ... à ...','くじから ごじまで。']]
+          },
+          {
+            heading: '2. と vs や',
+            body: 'と cite TOUS les éléments (A et B, point final). や donne des exemples parmi d’autres (A, B, etc.).',
+            table: [['Phrase','Nuance'],['パンと 卵を かいました。','Uniquement du pain et des œufs.'],['パンや 卵を かいました。','Du pain, des œufs (entre autres).']]
+          },
+        ],
+        contrasts: [
+          { ok: 'わたしも いきます。', bad: 'わたしはも いきます。', why: 'も remplace toujours は / が / を.' },
+          { ok: 'でんしゃで いきます。', bad: 'でんしゃと いきます。', why: 'と = avec quelqu’un. Moyen de transport = で.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'まいにち なんじから はたらきますか。', fr: 'À partir de quelle heure travailles-tu ?' },
+          { who: 'B', jp: 'くじから ごじまで はたらきます。', fr: 'Je travaille de 9h à 17h.' },
+          { who: 'A', jp: 'おひるは だれと たべますか。', fr: 'Avec qui déjeunes-tu ?' },
+          { who: 'B', jp: 'かいしゃの ともだちと たべます。', fr: 'Je déjeune avec des amis du travail.' },
+        ],
       },
       {
         id: 'bonus-existence', scope: 'BONUS', icon: '🏠', topic: 'Bonus N5', title: 'Existence (あります vs います) & positions',
-        short: 'Inanimé vs animé et mots de position.', drillTab: 'qcm', drillTopic: 'Bonus Existence & 〜て',
-        summary: 'あります (objets/plantes) vs います (humains/animaux). Structure : [Lieu]に[Sujet]が.',
-        sections: [{ heading: 'Mots de position', body: 'Reliés au nom avec の.', table: [['Japonais','Sens','Japonais','Sens'],['うえ','sur','まえ','devant'],['した','sous','うしろ','derrière'],['なか','dans','となり','à côté']] }],
-        contrasts: [{ ok: 'こうえんに いぬが います。', bad: 'こうえんに いぬが あります。', why: 'Animal = animé → います.' }],
-        dialogue: [{ who: 'A', jp: 'へやに ねこが いますか。', fr: 'Y a-t-il un chat dans la chambre ?' }],
+        short: 'Inanimé vs animé, structure [Lieu]に[Sujet]が et tous les mots de position.', drillTab: 'qcm', drillTopic: 'Bonus Existence & 〜て',
+        summary: 'On choisit あります pour les objets/plantes/événements et います pour les humains et les animaux. Structure de base : [Lieu] に [Sujet] が あります/います。',
+        sections: [
+          {
+            heading: '1. あります vs います',
+            body: 'Les véhicules, les arbres et les fleurs sont considérés comme inanimés (あります).',
+            table: [['Verbe','Catégorie','Exemples'],['あります','Objets, plantes, événements','ほん / くるま / テスト'],['います','Humains, animaux','ひと / ねこ / いぬ / とり']]
+          },
+          {
+            heading: '2. Mots de position (nom + の + position)',
+            body: 'On relie toujours le nom repère au mot de position avec の.',
+            table: [['Mot','Sens','Mot','Sens'],['うえ','sur / au-dessus','まえ','devant'],['した','sous / en dessous','うしろ','derrière'],['なか','dans / à l’intérieur','となり','juste à côté'],['そと','dehors / à l’extérieur','あいだ','entre (A と B の あいだ)']]
+          },
+        ],
+        contrasts: [
+          { ok: 'こうえんに いぬが います。', bad: 'こうえんに いぬが あります。', why: 'Animal = être vivant → います.' },
+          { ok: 'つくえの うえに ほんが あります。', bad: 'つくえの うえは ほんが あります。', why: 'Lieu d’existence = に.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'へやに ねこが いますか。', fr: 'Y a-t-il un chat dans la chambre ?' },
+          { who: 'B', jp: 'はい、ベッドの したに いますよ。', fr: 'Oui, il est sous le lit.' },
+          { who: 'A', jp: 'かばんは どこに ありますか。', fr: 'Où est le sac ?' },
+          { who: 'B', jp: 'いすの うえに あります。', fr: 'Il est sur la chaise.' },
+        ],
       },
       {
         id: 'bonus-te', scope: 'BONUS', icon: '🔗', topic: 'Bonus N5', title: 'La forme en 〜て et ses 4 emplois N5',
-        short: 'って/んで/いて/いで/して, ください, もいい, はいけない, います.', drillTab: 'qcm', drillTopic: 'Bonus Existence & 〜て',
-        summary: 'La forme en 〜て sert à demander poliment, autoriser, interdire et décrire une action en cours.',
-        sections: [{ heading: 'Formation Godan', body: 'Ichidan : retire る + て. する→して, くる→きて.', table: [['Fin','→'],['〜う・つ・る','って'],['〜ぬ・ぶ・む','んで'],['〜く','いて (いく→いって)'],['〜ぐ','いで'],['〜す','して']] }],
-        contrasts: [{ ok: 'いく → いって', bad: 'いいて', why: 'Seule exception Godan en 〜く.' }],
-        dialogue: [{ who: 'A', jp: 'しゃしんを とっても いいですか。', fr: 'Puis-je prendre une photo ?' }],
+        short: 'Formation complète Godan/Ichidan/G3, exception いく→いって et les 4 structures N5.', drillTab: 'qcm', drillTopic: 'Bonus Existence & 〜て',
+        summary: 'La forme en 〜て est la clé pour enchaîner les verbes, demander poliment (〜てください), demander la permission (〜てもいい), interdire (〜てはいけない) et exprimer l’action en cours (〜ています).',
+        sections: [
+          {
+            heading: '1. Formation de la forme en 〜て',
+            body: 'Ichidan (G2) : retire る + て (たべる → たべて).\nIrréguliers (G3) : する → して, くる → きて.',
+            table: [['Fin (Godan G1)','→','Exemples'],['〜う・つ・る','って','かう → かって / まつ → まって / とる → とって'],['〜ぬ・ぶ・む','んで','しぬ → しんで / あそぶ → あそんで / のむ → のんで'],['〜く','いて','きく → きいて / かく → かいて (いく → いって ★)'],['〜ぐ','いで','およぐ → およいで / いそぐ → いそいで'],['〜す','して','はなす → はなして / だす → だして']]
+          },
+          {
+            heading: '2. Les 4 emplois essentiels au N5',
+            body: 'Une fois le verbe en 〜て, on ajoute directement la structure voulue.',
+            table: [['Structure','Sens','Exemple'],['〜てください','Demande polie (SVP)','ここに なまえを かいて ください。'],['〜てもいいですか','Permission','しゃしんを とっても いいですか。'],['〜てはいけません','Interdiction','ここで たべては いけません。'],['〜ています','Action en cours / état','いま にほんごを べんきょうして います。']]
+          },
+        ],
+        contrasts: [
+          { ok: 'いく → いって', bad: 'いいて', why: 'Seule exception Godan en 〜く.' },
+          { ok: 'たべては いけません', bad: 'たべないで いいです', why: 'Interdiction formelle = 〜てはいけません.' },
+        ],
+        dialogue: [
+          { who: 'A', jp: 'すみません、ここで しゃしんを とっても いいですか。', fr: 'Excusez-moi, puis-je prendre une photo ici ?' },
+          { who: 'B', jp: 'すみません、ここでは とっては いけません。', fr: 'Désolé, il est interdit de photographier ici.' },
+          { who: 'A', jp: 'わかりました。', fr: 'J’ai compris.' },
+          { who: 'B', jp: 'あちらの にわで とって ください。', fr: 'Prenez-en dans le jardin là-bas, s’il vous plaît.' },
+        ],
       },
     ];
 
@@ -718,7 +913,6 @@
     }
 
     const ADJ_ITEMS = [
-      // い (46)
       buildIAdj('a1', 'おいしい', 'おいしい', 'délicieux', 'SEEN'),
       buildIAdj('a2', '大きい', 'おおきい', 'grand', 'SEEN'),
       buildIAdj('a3', '小さい', 'ちいさい', 'petit', 'SEEN'),
@@ -779,7 +973,6 @@
       buildIAdj('a44', '涼しい', 'すずしい', 'frais', 'BONUS'),
       buildIAdj('a45', '狭い', 'せまい', 'étroit', 'BONUS'),
       buildIAdj('a46', '忙しい', 'いそがしい', 'occupé', 'BONUS'),
-      // な (18)
       buildNaAdj('a47', '好き', 'すき', 'aimer', 'な', 'SEEN', true),
       buildNaAdj('a48', '大好き', 'だいすき', 'adorer', 'な', 'SEEN'),
       buildNaAdj('a49', '嫌い', 'きらい', 'détester', 'な (faux ami)', 'SEEN', true),
@@ -1519,7 +1712,7 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'tap-scale text-left bg-zinc-900/90 hover:bg-zinc-900 border border-zinc-800 hover:border-rose-500/40 rounded-2xl p-4 flex flex-col justify-between gap-2.5 transition-colors';
-        card.innerHTML = `<div class="flex items-center justify-between gap-2 w-full"><span class="text-xl">${lesson.icon}</span>${badge}</div><div class="space-y-1"><div class="text-[10px] uppercase tracking-wider text-zinc-500">${lesson.topic}</div><h2 class="text-sm font-bold text-white leading-snug">${lesson.title}</h2><p class="text-xs text-zinc-400 leading-relaxed">${lesson.short}</p></div><div class="text-[11px] font-semibold text-rose-400">Ouvrir le mémo + dialogue →</div>`;
+        card.innerHTML = `<div class="flex items-center justify-between gap-2 w-full"><span class="text-xl">${lesson.icon}</span>${badge}</div><div class="space-y-1"><div class="text-[10px] uppercase tracking-wider text-zinc-500">${lesson.topic}</div><h2 class="text-sm font-bold text-white leading-snug">${lesson.title}</h2><p class="text-xs text-zinc-400 leading-relaxed">${lesson.short}</p></div><div class="text-[11px] font-semibold text-rose-400">Ouvrir le cours complet →</div>`;
         card.addEventListener('click', () => openLessonSheet(lesson));
         grid.appendChild(card);
       });
